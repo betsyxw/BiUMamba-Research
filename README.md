@@ -1,6 +1,6 @@
 # BiUMamba Research
 
-**Last updated: 20261128**
+**Last updated: 20261201**
 
 **20261015 — Six-model source-completeness repair.** Explicit E1, E2,
 E2_modify_1, E2_modify_2, E3 and E4-v1 source/config selection is now available
@@ -94,6 +94,8 @@ and [final paper evidence package](research/paper_evidence_20260912/).
   [NSD–memory Pareto figure](research/result_img/paper_evidence_20260912/Figure_pareto_NSD_vs_memory.png),
   and [patient-level forest plot](research/result_img/paper_evidence_20260912/Figure_patient_level_forest_plot.png).
   The corresponding PDF files remain in the same directory.
+
+- **20261201** — Marked the Synapse rows of the public Table 7 CSV as superseded. Added a corrected Table 7 file. The corrected Synapse statistics come from the 20260909 Step 20 correction report. The ACDC and BUSI rows are unchanged. Added a unit note. Corrected Synapse table headers that wrongly said "HD95 (mm)" or "NSD@1mm". Those Synapse values are protocol units. No experimental numbers in the header-only files were changed. `reproducibility/SOURCE_RECOVERY_AUDIT.md` was not edited.
 
 For every future README update, update the `Last updated` date and append a
 new entry here using `YYYYMMDD`. Preserve earlier entries; updates made on the
@@ -465,3 +467,13 @@ On the validation set, E1 (VM-UNet) has the best Dice (0.7995 ± 0.0078) and the
 The repository `.gitignore` contains `results/**`. The three files were added with `git add -f`. The `.gitignore` file was not changed.
 
 - We also updated the "Last updated" date at the top of this README to 20261128.
+
+### 2026-12-01: Table 7 Synapse correction and unit labels
+
+The Synapse rows in `research/paper_evidence_20260912/paper_tables/csv/Table7_paired_statistical_tests.csv` were outdated. They used an earlier aggregation that dropped six valid empty-gallbladder penalty rows.
+
+We did not rewrite that old file in place. We added a SUPERSEDED notice next to it. We also added a corrected CSV. The corrected Synapse numbers come from `research/hakusan/STEP20_CORRECTION_REPORT_20260909.md`. The ACDC and BUSI rows are the same as before.
+
+We also added a unit note. Some Synapse table headers still said "HD95 (mm)" or "NSD@1mm". The evaluation uses spacing (1,1,1), so these values are protocol units, not verified CT millimetres. We corrected those headers in the listed report and table files. We did not change the numeric values in those files. We did not edit `reproducibility/SOURCE_RECOVERY_AUDIT.md`.
+
+- We also updated the "Last updated" date at the top of this README to 20261201.

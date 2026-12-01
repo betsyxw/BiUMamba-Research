@@ -18,12 +18,12 @@
 ## Isolated 12-case test results
 
 - Mean Dice: **75.38%**
-- Mean HD95: **37.21 mm**
-- Mean NSD@1 mm: **69.74%**
+- Mean HD95: **37.21 protocol units**
+- Mean NSD@1 protocol unit: **69.74%**
 
 ## Per-organ results
 
-| Organ | Dice (%) | HD95 (mm) | NSD@1 mm (%) |
+| Organ | Dice (%) | HD95 (protocol units) | NSD@1 protocol unit (%) |
 |---|---:|---:|---:|
 | Aorta | 85.15 | 17.49 | 80.36 |
 | Gallbladder | 53.10 | 104.46 | 55.24 |

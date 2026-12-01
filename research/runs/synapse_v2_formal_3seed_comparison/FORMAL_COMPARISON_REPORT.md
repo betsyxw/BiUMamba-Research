@@ -3,18 +3,20 @@
 **Research Author and Repository Maintainer:** xuwen  
 **Affiliation:** Japan Advanced Institute of Science and Technology (JAIST)
 
+**Unit correction (2026-12-01):** Synapse HD95 and NSD in this report are protocol units, not verified CT millimetres. The labels below were corrected on 2026-12-01. The numbers were not changed. See `research/paper_evidence_20260912/paper_tables/UNITS_NOTE.md` and `research/hakusan/STEP20_CORRECTION_REPORT_20260909.md`.
+
 All values use the frozen 14/4/12 Synapse v2 protocol. Checkpoints were selected only by validation Dice (HD95 tie-breaker), and the isolated 12-case test set was evaluated once after training.
 
 ## Overall test results
 
-| Method | Dice (%) | HD95 (mm) | NSD@1 mm (%) |
+| Method | Dice (%) | HD95 (protocol units) | NSD@1 protocol unit (%) |
 |---|---:|---:|---:|
 | E1 | 76.84 ± 1.15 | 32.13 ± 4.95 | 71.59 ± 2.25 |
 | E2_modify_2 | 76.66 ± 1.22 | 33.12 ± 5.06 | 71.59 ± 1.73 |
 
 ## Per-organ mean changes (E2_modify_2 − E1)
 
-| Organ | Dice (pp) | HD95 (mm) | NSD (pp) |
+| Organ | Dice (pp) | HD95 (protocol units) | NSD (pp) |
 |---|---:|---:|---:|
 | Aorta | -0.44 | -0.85 | -0.46 |
 | Gallbladder | +1.58 | +3.28 | +0.44 |
@@ -28,8 +30,8 @@ All values use the frozen 14/4/12 Synapse v2 protocol. Checkpoints were selected
 ## Paired mean differences (E2_modify_2 − E1)
 
 - Dice: -0.18 percentage points
-- HD95: +1.00 mm (lower is better)
-- NSD@1 mm: -0.00 percentage points
+- HD95: +1.00 protocol units (lower is better)
+- NSD@1 protocol unit: -0.00 percentage points
 
 ## Same-hardware efficiency comparison (seed 42, RTX 4090)
 
@@ -48,7 +50,7 @@ The reported standard deviation is the sample standard deviation across the prer
 
 ## Audit notes
 
-- Test metrics: Dice, physical HD95 in mm, and NSD at 1 mm.
+- Test metrics: Dice, HD95 in protocol units, and NSD at 1 protocol unit.
 - Eight organs are aggregated by organ and then macro-averaged.
 - E2_modify_2 inference used `grouped_2d_bidirectional_sum`; an earlier wrong-mode dry run was excluded and recorded in `FORMAL_TEST_CORRECTION_AUDIT.md`.
 - Cross-platform source differences were audited as comments/whitespace only; no executable model difference was found.

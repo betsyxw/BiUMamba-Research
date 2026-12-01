@@ -2,6 +2,8 @@
 
 **Research Author and Repository Maintainer:** xuwen  
 **Affiliation:** Japan Advanced Institute of Science and Technology (JAIST)  
+**单位更正（2026-12-01）：** 本报告中的 Synapse HD95 与 NSD 为 protocol units，不是已核实的 CT 毫米。本次只改正单位措辞，没有改任何数字。详见 `research/paper_evidence_20260912/paper_tables/UNITS_NOTE.md`。
+
 **报告日期：** 2026-09-02
 
 ## 1. 实验目的
@@ -21,23 +23,23 @@
 - 训练轮数：300 epochs；
 - 最佳 checkpoint：仅根据 validation Dice 选择；Dice 相同时，以较低 validation HD95 为准；
 - 测试集：训练与 checkpoint 选择期间完全隔离，只在训练完成后统一离线评估一次；
-- 正式指标：Mean Dice、physical HD95（mm）、NSD@1 mm；
+- 正式指标：Mean Dice、HD95（protocol units）、NSD@1 protocol unit；
 - 汇总方式：报告三个预注册种子的 mean ± sample standard deviation；
 - 效率比较：只使用相同 RTX 4090 环境下的 seed 42，避免跨平台时间比较。
 
 ## 3. 三种子总体测试结果
 
-| 模型 | Mean Dice (%) ↑ | Mean HD95 (mm) ↓ | Mean NSD@1 mm (%) ↑ |
+| 模型 | Mean Dice (%) ↑ | Mean HD95 (protocol units) ↓ | Mean NSD@1 protocol unit (%) ↑ |
 |---|---:|---:|---:|
 | E1 | **76.84 ± 1.15** | **32.13 ± 4.95** | **71.59 ± 2.25** |
 | E2_modify_2 | 76.66 ± 1.22 | 33.12 ± 5.06 | 71.59 ± 1.73 |
-| E2_modify_2 − E1 | **−0.18 pp** | **+1.00 mm** | **约 0.00 pp** |
+| E2_modify_2 − E1 | **−0.18 pp** | **+1.00 protocol units** | **约 0.00 pp** |
 
 解释：
 
 - E2_modify_2 的平均 Dice 比 E1 低 0.18 个百分点，差距很小，但没有形成精度提升；
-- E2_modify_2 的 HD95 高 1.00 mm，说明最差边界距离略有恶化；
-- 两者的 NSD@1 mm 基本相同；
+- E2_modify_2 的 HD95 高 1.00 protocol units，说明最差边界距离略有恶化；
+- 两者的 NSD@1 protocol unit 基本相同；
 - 三个指标共同表明：E2_modify_2 基本保持了 E1 的分割性能，但不能声称整体精度优于 E1。
 
 ## 4. 各随机种子结果
@@ -54,7 +56,7 @@ E2_modify_2 只在 seed 42 上取得 Dice 提升；在 seed 2026 和 3407 上略
 
 下表为 `E2_modify_2 − E1`。Dice 与 NSD 为正代表改善；HD95 为负代表改善。
 
-| 器官 | Dice变化 (pp) | HD95变化 (mm) | NSD变化 (pp) | 综合观察 |
+| 器官 | Dice变化 (pp) | HD95变化 (protocol units) | NSD变化 (pp) | 综合观察 |
 |---|---:|---:|---:|---|
 | Aorta | −0.44 | −0.85 | −0.46 | 边界距离改善，但重叠率略降 |
 | Gallbladder | +1.58 | +3.28 | +0.44 | Dice改善，但极端边界误差增加 |
@@ -105,7 +107,7 @@ E2_modify_2 只在 seed 42 上取得 Dice 提升；在 seed 2026 和 3407 上略
 
 它成功修复了原始 E2 因丢失垂直覆盖造成的明显精度下降，并在三种子实验中基本保持 E1 的 Dice 和 NSD。同时，它将 RTX 4090 上的训练峰值显存降低约 24.4%，证明覆盖保持型通道分组扫描具有实际资源优势。
 
-但是，E2_modify_2 的平均 Dice 仍比 E1 低 0.18 个百分点，HD95 高 1.00 mm，而且训练与推理速度更慢。因此目前不能声称它在精度和速度上全面优于 VM-UNet。
+但是，E2_modify_2 的平均 Dice 仍比 E1 低 0.18 个百分点，HD95 高 1.00 protocol units，而且训练与推理速度更慢。因此目前不能声称它在精度和速度上全面优于 VM-UNet。
 
 ## 9. 论文中的推荐表述
 
