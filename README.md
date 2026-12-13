@@ -1,6 +1,6 @@
 # BiUMamba Research
 
-**Last updated: 20261201**
+**Last updated: 20261213**
 
 **20261015 — Six-model source-completeness repair.** Explicit E1, E2,
 E2_modify_1, E2_modify_2, E3 and E4-v1 source/config selection is now available
@@ -477,3 +477,19 @@ We did not rewrite that old file in place. We added a SUPERSEDED notice next to 
 We also added a unit note. Some Synapse table headers still said "HD95 (mm)" or "NSD@1mm". The evaluation uses spacing (1,1,1), so these values are protocol units, not verified CT millimetres. We corrected those headers in the listed report and table files. We did not change the numeric values in those files. We did not edit `reproducibility/SOURCE_RECOVERY_AUDIT.md`.
 
 - We also updated the "Last updated" date at the top of this README to 20261201.
+
+### 2026-12-13: FractalDB-1k pre-training and interim downstream results
+
+We added a new file, `results/fdb1k_interim_20261213/FDB1K_INTERIM_RECORD_20261213.md`. It records the finished FractalDB-1k pre-training on Hakusan A100 and the interim downstream results of the FractalDB-1k fine-tuning jobs.
+
+The FractalDB-1k pre-training (official FractalDB-1k subset B_sub300, 1000 classes, seed 42, 90 epochs) finished on 2026-12-10. The final train loss was 0.0529 and the final train accuracy was 98.92%.
+
+As of 2026-12-13 15:43 JST, 9 of the 15 fine-tuning jobs had finished, 2 were running, and 4 were pending. The new file lists the finished results for ACDC 100%, ACDC 50%, ACDC 25%, Synapse CT and BUSI, with the job IDs.
+
+All new results were run on A100 GPUs. They are compared only with earlier A100 results. RTX 4090 results are not mixed with A100 results in the same table. The Synapse and BUSI FractalDB-1k results are validation only, and the BUSI test set was not used. ACDC 25% and BUSI have no A100 FractalDB-60 control.
+
+On the same A100 hardware, FractalDB-1k gives similar validation Dice to FractalDB-60 on ACDC 100%, ACDC 50% and Synapse, and remains below ImageNet. On BUSI, FractalDB-1k is higher than the matched A100 ImageNet baseline on the two finished seeds, but seed 2026 is still pending. These are interim results. The 3-seed mean and standard deviation will be added after all 15 jobs finish.
+
+The repository `.gitignore` contains `results/**`. The new file was added with `git add -f`. The `.gitignore` file was not changed.
+
+- We also updated the "Last updated" date at the top of this README to 20261213.
