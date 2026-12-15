@@ -2,6 +2,115 @@
 
 **Last updated: 20261215**
 
+## Latest updates
+
+Newest first. New dates are written as YYYYMMDD. Older entries keep their original headings. The 20261015 and 20261007 notes and the earlier dated project history ([Update history](#update-history)) are further down.
+
+### 20261215
+
+We uploaded the results, scripts and thesis figures that were on Hakusan or on the working box but not yet in this repository. No new training was done today. The new folders are:
+
+- `results/fdb1k_final_20261213/`: final record of FractalDB-1k pre-training and all 15 downstream jobs, with 3-seed mean ± sample SD tables, per-run files, and the ACDC paired-delta file.
+- `results/a100_supplementary_20261127_20261201/`: A100 control runs (ACDC label fractions, Synapse transfer seeds, BUSI matched runs) and an A100 profiling run.
+- `results/gpu_unverified_or_rtx4090_trained_checkpoints_20261127_20261128/`: results whose checkpoints were trained on an RTX 4090 or whose training GPU is not recorded. They are kept apart on purpose.
+- `results/exploratory_busi_boundary_loss_20261128/`: one exploratory BUSI validation run.
+- `experiments/FractalDB1k/`: pre-training, fine-tuning and encoder-guard scripts and slurm files.
+- `research/investigations_20261202_20261207/`: investigation notes. `research/thesis_figures_20261215/`: thesis figure files, scripts and source records.
+
+Key result: with all three seeds, FractalDB-1k gives validation Dice of 89.09 ± 0.17 (ACDC 100%), 87.96 ± 0.35 (ACDC 50%), 86.55 ± 0.18 (ACDC 25%), 77.71 ± 0.40 (BUSI) and 75.53 ± 0.96 (Synapse). See the 20261213 entry for the controls. The A100 tables contain Hakusan A100 runs only; results from RTX 4090-trained checkpoints are in a separate, labeled folder and are not mixed in. We did not upload any checkpoint, BUSI image, mask or prediction, and we did not use the BUSI test set. The 15 new ACDC A100 control jobs (1275903-1275908 and 1279705-1279713) are still pending, so there are no results for them yet.
+
+- Thesis Figures 1.1 to 1.3 were added under `research/thesis_figures_20261215/` (folders `fig1_1_modalities_v2`, `fig1_2_challenges_v2`, `fig1_3_ss2d`). Each folder has the generating script and the source record. Figures 1.1 and 1.2 (and Figure 1.3 v2) show real Synapse, ACDC or BUSI images, so their finished PDF and PNG files are not uploaded. Figure 1.3 v1, a vector schematic without any medical image, is uploaded as PDF and PNG.
+
+- We also updated the "Last updated" date at the top of this README to 20261215.
+
+### 20261214
+
+We made the Chapter 1, 2 and 6 figures for the thesis (Figure 1.4 v5, Figure 2.3 v1, and the Chapter 6 figures). We also computed ACDC paired differences between FractalDB-1k and the same-A100 controls on seeds 3407 and 2026 (`results/fdb1k_final_20261213/data/acdc_paired_deltas_20261214.json`). On the ACDC isolated test split, the matched-seed Dice (%) values (mean ± SD) in that file are:
+
+- 100% labels: Scratch 90.18 ± 0.23, ImageNet 90.63 ± 0.08, FractalDB-60 90.14 ± 0.47, FractalDB-1k 90.15 ± 0.49.
+- 50% labels: Scratch 86.73 ± 1.92, ImageNet 89.84 ± 0.31, FractalDB-60 88.64 ± 0.17, FractalDB-1k 89.16 ± 0.05.
+- 25% labels: FractalDB-1k 87.30 ± 0.25 (no same-A100 control).
+
+With two seeds the SD is only a rough spread, and no significance test was run. The 15 ACDC A100 control jobs were submitted on this day and are pending.
+
+### 20261213
+
+All 15 FractalDB-1k downstream jobs (1228678 to 1228692) finished with exit code 0 on Hakusan A100-PCIE-40GB; the last one (job 1228688, Synapse seed 2026) ended at 22:08 JST. The final record is `results/fdb1k_final_20261213/FDB1K_FINAL_RECORD_20261215.md`. The interim record from earlier today is unchanged. Validation results, mean ± sample SD over 3 seeds (42, 3407, 2026) for FractalDB-1k:
+
+- ACDC 100% labels: val Dice 89.09 ± 0.17, isolated-test Dice 90.17 ± 0.35.
+- ACDC 50% labels: val Dice 87.96 ± 0.35, isolated-test Dice 88.89 ± 0.47.
+- ACDC 25% labels: val Dice 86.55 ± 0.18, isolated-test Dice 87.41 ± 0.25.
+- BUSI (validation only): lesion-positive Dice 77.71 ± 0.40.
+- Synapse CT (validation only): Dice 75.53 ± 0.96.
+
+Same-A100 controls (validation Dice; the ACDC controls have 2 seeds): ACDC 100%: Scratch 89.32, ImageNet 90.00, FractalDB-60 89.02. ACDC 50%: Scratch 85.84, ImageNet 89.20, FractalDB-60 87.65. BUSI ImageNet 77.47 ± 4.37 (3 seeds). Synapse (3 seeds): Scratch 74.85 ± 4.44, ImageNet 78.66 ± 2.14, FractalDB-60 76.29 ± 0.77. No significance test was run. The pre-training encoder checkpoint (SHA256 fbfb77ff54e0159c37b4cb33abdbe980f7e55f3c5e40e8c2e4ab119f41f262a0) is not uploaded.
+
+### 2026-12-13: FractalDB-1k pre-training and interim downstream results
+
+We added a new file, `results/fdb1k_interim_20261213/FDB1K_INTERIM_RECORD_20261213.md`. It records the finished FractalDB-1k pre-training on Hakusan A100 and the interim downstream results of the FractalDB-1k fine-tuning jobs.
+
+The FractalDB-1k pre-training (official FractalDB-1k subset B_sub300, 1000 classes, seed 42, 90 epochs) finished on 2026-12-10. The final train loss was 0.0529 and the final train accuracy was 98.92%.
+
+As of 2026-12-13 15:43 JST, 9 of the 15 fine-tuning jobs had finished, 2 were running, and 4 were pending. The new file lists the finished results for ACDC 100%, ACDC 50%, ACDC 25%, Synapse CT and BUSI, with the job IDs.
+
+All new results were run on A100 GPUs. They are compared only with earlier A100 results. RTX 4090 results are not mixed with A100 results in the same table. The Synapse and BUSI FractalDB-1k results are validation only, and the BUSI test set was not used. ACDC 25% and BUSI have no A100 FractalDB-60 control.
+
+On the same A100 hardware, FractalDB-1k gives similar validation Dice to FractalDB-60 on ACDC 100%, ACDC 50% and Synapse, and remains below ImageNet. On BUSI, FractalDB-1k is higher than the matched A100 ImageNet baseline on the two finished seeds, but seed 2026 is still pending. These are interim results. The 3-seed mean and standard deviation will be added after all 15 jobs finish.
+
+The repository `.gitignore` contains `results/**`. The new file was added with `git add -f`. The `.gitignore` file was not changed.
+
+- We also updated the "Last updated" date at the top of this README to 20261213.
+
+### 20261207
+
+We prepared the FractalDB-1k fine-tuning code: the ACDC, Synapse and BUSI training scripts, the encoder guard script (guard_fdb1k_encoder.py), the evaluation script and the slurm files, each with a diff against the FractalDB-60 version. The preparation record is `research/investigations_20261202_20261207/finetune_fdb1k_prep_20261207/RECORD_20261207.md`. The code is in `experiments/FractalDB1k/`.
+
+### 20261202
+
+We investigated why the 100-class pre-training job 1145824 (our own ultrasound-like fractal data, not the official FractalDB) did not learn. The read-only report says its output was constant from epoch 1 to 2 and the gradient was almost zero, while a small CNN on the same images reached 54.6% validation accuracy on 100 classes after 15 epochs (chance is 1%). We also compared the FractalDB-60, FDB-100 and FractalDB-1k configurations. Both reports (written in Chinese) are in `research/investigations_20261202_20261207/`.
+
+### 20261201
+
+The three BUSI A100 runs of BiUMamba (E2_modify_2, ImageNet initialization; jobs 1145350, 1145351, 1145352) finished on 2026-12-01. Validation lesion-positive Dice is 73.93, 76.14 and 82.35 for seeds 42, 3407 and 2026; the mean is 77.47 ± 4.37 and the validation HD95 is 32.75 ± 8.69 px. These are validation numbers only (BUSI test set not used). The last ACDC label-fraction control run (seeds 3407 and 2026, jobs 1108378-1108383 and 1144973-1144978) also finished on 2026-12-01 (03:04 JST). Files: `results/a100_supplementary_20261127_20261201/`.
+
+### 2026-12-01: Table 7 Synapse correction and unit labels
+
+The Synapse rows in `research/paper_evidence_20260912/paper_tables/csv/Table7_paired_statistical_tests.csv` were outdated. They used an earlier aggregation that dropped six valid empty-gallbladder penalty rows.
+
+We did not rewrite that old file in place. We added a SUPERSEDED notice next to it. We also added a corrected CSV. The corrected Synapse numbers come from `research/hakusan/STEP20_CORRECTION_REPORT_20260909.md`. The ACDC and BUSI rows are the same as before.
+
+We also added a unit note. Some Synapse table headers still said "HD95 (mm)" or "NSD@1mm". The evaluation uses spacing (1,1,1), so these values are protocol units, not verified CT millimetres. We corrected those headers in the listed report and table files. We did not change the numeric values in those files. We did not edit `reproducibility/SOURCE_RECOVERY_AUDIT.md`.
+
+- We also updated the "Last updated" date at the top of this README to 20261201.
+
+### 20261130
+
+The Synapse transfer runs for seeds 3407 and 2026 (jobs 1107921 to 1107926; Scratch, ImageNet, FractalDB-60) finished on Hakusan A100 by 2026-11-30 18:17 JST. With the seed-42 runs (jobs 903184-903186), the 3-seed validation Dice is 74.85 ± 4.44 (Scratch), 78.66 ± 2.14 (ImageNet) and 76.29 ± 0.77 (FractalDB-60). The official FractalDB-1k archive was downloaded on 2026-11-29 (SHA256 1afb2d72187f2fb6fb03fedb782d8b0227e9e050a893c02febc362393754205b); on 2026-11-30 the CPU extraction and 256 px conversion were submitted (records in `experiments/FractalDB1k/records/`).
+
+### 20261129
+
+A100 profiling job 1107489 ran at 02:43 JST (batch 32): training peak_alloc_GB is 12.7913 for VM-UNet (E1) and 9.649 for BiUMamba (E2_modify_2). One exploratory BUSI boundary-loss run (job 1128383, seed 42, A100, validation only) gave lesion-positive Dice 0.6190241461027919 and HD95 52.46012342128524 px, which does not meet the go/no-go condition written in its protocol. The ACDC 25% test evaluation (job 1107875) of six checkpoints that were trained on an RTX 4090 was also done; it is stored in a separate folder and is not an A100 result.
+
+### 20261128
+
+We ran a CPU-only post-processing study on BUSI validation predictions of the existing E1 and E2_modify_2 checkpoints (job 1127225; validation only; exploratory). The selected variants were rm_lt10 for E1 (mean Dice 0.8129692479390439, mean HD95 28.038125007252905 px) and rm_lt50 for E2_modify_2 (mean Dice 0.7859063122185989, mean HD95 30.098254638304805 px). The training GPU of these checkpoints is not recorded, so the files are in the GPU-unverified folder.
+
+### 2026-11-28: Synapse v2 validation results table
+
+We added three files under `results/val_table_20261128/`: `RESULTS_TABLE_VAL.md`, `RESULTS_TABLE_VAL.csv`, and `SOURCES.txt`.
+
+The table reports validation results only. It uses the Synapse v2 protocol, with 4 validation cases. The three seeds (42, 3407, and 2026) were fixed in advance. This table does not include test-set results.
+
+The G4-Single row is incomplete (2 of 3 seeds finished). The G4-Paired row is incomplete (0 of 3 seeds finished).
+
+On the validation set, E1 (VM-UNet) has the best Dice (0.7995 ± 0.0078) and the best HD95. BiUMamba has a lower validation Dice (0.7878 ± 0.0145). BiUMamba uses half the scan budget (2HWC vs 4HWC). On the same RTX 4090, it also uses less training memory (9.71 GB vs 12.85 GB). With only 4 validation cases, these differences may be within noise.
+
+The repository `.gitignore` contains `results/**`. The three files were added with `git add -f`. The `.gitignore` file was not changed.
+
+- We also updated the "Last updated" date at the top of this README to 20261128.
+
+### 20261015
+
 **20261015 — Six-model source-completeness repair.** Explicit E1, E2,
 E2_modify_1, E2_modify_2, E3 and E4-v1 source/config selection is now available
 in the [reproduction guide](reproducibility/README.md). Missing E3 and E4-v1
@@ -10,6 +119,8 @@ BiUMamba requires `grouped_2d_bidirectional_sum`; `bidirectional_sum` is E2.
 This update repairs public source coverage and adds maintained training and
 evaluation entry points; it does not claim recovery of every original training
 commit or numerical retraining. See the [source audit](reproducibility/SOURCE_RECOVERY_AUDIT.md).
+
+### 20261007
 
 **20261007 — Memory and model-file sizes are now reported in decimal GB
 (`1 GB = 1,000,000,000 bytes`).** Published reports, tables, workbooks and
@@ -454,105 +565,4 @@ python train_synapse.py  # Train and test VM-UNet on the Synapse dataset.
 
 ## Update log
 
-### 20261215
-
-We uploaded the results, scripts and thesis figures that were on Hakusan or on the working box but not yet in this repository. No new training was done today. The new folders are:
-
-- `results/fdb1k_final_20261213/`: final record of FractalDB-1k pre-training and all 15 downstream jobs, with 3-seed mean ± sample SD tables, per-run files, and the ACDC paired-delta file.
-- `results/a100_supplementary_20261127_20261201/`: A100 control runs (ACDC label fractions, Synapse transfer seeds, BUSI matched runs) and an A100 profiling run.
-- `results/gpu_unverified_or_rtx4090_trained_checkpoints_20261127_20261128/`: results whose checkpoints were trained on an RTX 4090 or whose training GPU is not recorded. They are kept apart on purpose.
-- `results/exploratory_busi_boundary_loss_20261128/`: one exploratory BUSI validation run.
-- `experiments/FractalDB1k/`: pre-training, fine-tuning and encoder-guard scripts and slurm files.
-- `research/investigations_20261202_20261207/`: investigation notes. `research/thesis_figures_20261215/`: thesis figure files, scripts and source records.
-
-Key result: with all three seeds, FractalDB-1k gives validation Dice of 89.09 ± 0.17 (ACDC 100%), 87.96 ± 0.35 (ACDC 50%), 86.55 ± 0.18 (ACDC 25%), 77.71 ± 0.40 (BUSI) and 75.53 ± 0.96 (Synapse). See the 20261213 entry for the controls. The A100 tables contain Hakusan A100 runs only; results from RTX 4090-trained checkpoints are in a separate, labeled folder and are not mixed in. We did not upload any checkpoint, BUSI image, mask or prediction, and we did not use the BUSI test set. The 15 new ACDC A100 control jobs (1275903-1275908 and 1279705-1279713) are still pending, so there are no results for them yet.
-
-- Thesis Figures 1.1 to 1.3 were added under `research/thesis_figures_20261215/` (folders `fig1_1_modalities_v2`, `fig1_2_challenges_v2`, `fig1_3_ss2d`). Each folder has the generating script and the source record. Figures 1.1 and 1.2 (and Figure 1.3 v2) show real Synapse, ACDC or BUSI images, so their finished PDF and PNG files are not uploaded. Figure 1.3 v1, a vector schematic without any medical image, is uploaded as PDF and PNG.
-
-- We also updated the "Last updated" date at the top of this README to 20261215.
-
-### 20261214
-
-We made the Chapter 1, 2 and 6 figures for the thesis (Figure 1.4 v5, Figure 2.3 v1, and the Chapter 6 figures). We also computed ACDC paired differences between FractalDB-1k and the same-A100 controls on seeds 3407 and 2026 (`results/fdb1k_final_20261213/data/acdc_paired_deltas_20261214.json`). On the ACDC isolated test split, the matched-seed Dice (%) values (mean ± SD) in that file are:
-
-- 100% labels: Scratch 90.18 ± 0.23, ImageNet 90.63 ± 0.08, FractalDB-60 90.14 ± 0.47, FractalDB-1k 90.15 ± 0.49.
-- 50% labels: Scratch 86.73 ± 1.92, ImageNet 89.84 ± 0.31, FractalDB-60 88.64 ± 0.17, FractalDB-1k 89.16 ± 0.05.
-- 25% labels: FractalDB-1k 87.30 ± 0.25 (no same-A100 control).
-
-With two seeds the SD is only a rough spread, and no significance test was run. The 15 ACDC A100 control jobs were submitted on this day and are pending.
-
-### 20261213
-
-All 15 FractalDB-1k downstream jobs (1228678 to 1228692) finished with exit code 0 on Hakusan A100-PCIE-40GB; the last one (job 1228688, Synapse seed 2026) ended at 22:08 JST. The final record is `results/fdb1k_final_20261213/FDB1K_FINAL_RECORD_20261215.md`. The interim record from earlier today is unchanged. Validation results, mean ± sample SD over 3 seeds (42, 3407, 2026) for FractalDB-1k:
-
-- ACDC 100% labels: val Dice 89.09 ± 0.17, isolated-test Dice 90.17 ± 0.35.
-- ACDC 50% labels: val Dice 87.96 ± 0.35, isolated-test Dice 88.89 ± 0.47.
-- ACDC 25% labels: val Dice 86.55 ± 0.18, isolated-test Dice 87.41 ± 0.25.
-- BUSI (validation only): lesion-positive Dice 77.71 ± 0.40.
-- Synapse CT (validation only): Dice 75.53 ± 0.96.
-
-Same-A100 controls (validation Dice; the ACDC controls have 2 seeds): ACDC 100%: Scratch 89.32, ImageNet 90.00, FractalDB-60 89.02. ACDC 50%: Scratch 85.84, ImageNet 89.20, FractalDB-60 87.65. BUSI ImageNet 77.47 ± 4.37 (3 seeds). Synapse (3 seeds): Scratch 74.85 ± 4.44, ImageNet 78.66 ± 2.14, FractalDB-60 76.29 ± 0.77. No significance test was run. The pre-training encoder checkpoint (SHA256 fbfb77ff54e0159c37b4cb33abdbe980f7e55f3c5e40e8c2e4ab119f41f262a0) is not uploaded.
-
-### 20261207
-
-We prepared the FractalDB-1k fine-tuning code: the ACDC, Synapse and BUSI training scripts, the encoder guard script (guard_fdb1k_encoder.py), the evaluation script and the slurm files, each with a diff against the FractalDB-60 version. The preparation record is `research/investigations_20261202_20261207/finetune_fdb1k_prep_20261207/RECORD_20261207.md`. The code is in `experiments/FractalDB1k/`.
-
-### 20261202
-
-We investigated why the 100-class pre-training job 1145824 (our own ultrasound-like fractal data, not the official FractalDB) did not learn. The read-only report says its output was constant from epoch 1 to 2 and the gradient was almost zero, while a small CNN on the same images reached 54.6% validation accuracy on 100 classes after 15 epochs (chance is 1%). We also compared the FractalDB-60, FDB-100 and FractalDB-1k configurations. Both reports (written in Chinese) are in `research/investigations_20261202_20261207/`.
-
-### 20261201
-
-The three BUSI A100 runs of BiUMamba (E2_modify_2, ImageNet initialization; jobs 1145350, 1145351, 1145352) finished on 2026-12-01. Validation lesion-positive Dice is 73.93, 76.14 and 82.35 for seeds 42, 3407 and 2026; the mean is 77.47 ± 4.37 and the validation HD95 is 32.75 ± 8.69 px. These are validation numbers only (BUSI test set not used). The last ACDC label-fraction control run (seeds 3407 and 2026, jobs 1108378-1108383 and 1144973-1144978) also finished on 2026-12-01 (03:04 JST). Files: `results/a100_supplementary_20261127_20261201/`.
-
-### 20261130
-
-The Synapse transfer runs for seeds 3407 and 2026 (jobs 1107921 to 1107926; Scratch, ImageNet, FractalDB-60) finished on Hakusan A100 by 2026-11-30 18:17 JST. With the seed-42 runs (jobs 903184-903186), the 3-seed validation Dice is 74.85 ± 4.44 (Scratch), 78.66 ± 2.14 (ImageNet) and 76.29 ± 0.77 (FractalDB-60). The official FractalDB-1k archive was downloaded on 2026-11-29 (SHA256 1afb2d72187f2fb6fb03fedb782d8b0227e9e050a893c02febc362393754205b); on 2026-11-30 the CPU extraction and 256 px conversion were submitted (records in `experiments/FractalDB1k/records/`).
-
-### 20261129
-
-A100 profiling job 1107489 ran at 02:43 JST (batch 32): training peak_alloc_GB is 12.7913 for VM-UNet (E1) and 9.649 for BiUMamba (E2_modify_2). One exploratory BUSI boundary-loss run (job 1128383, seed 42, A100, validation only) gave lesion-positive Dice 0.6190241461027919 and HD95 52.46012342128524 px, which does not meet the go/no-go condition written in its protocol. The ACDC 25% test evaluation (job 1107875) of six checkpoints that were trained on an RTX 4090 was also done; it is stored in a separate folder and is not an A100 result.
-
-### 20261128
-
-We ran a CPU-only post-processing study on BUSI validation predictions of the existing E1 and E2_modify_2 checkpoints (job 1127225; validation only; exploratory). The selected variants were rm_lt10 for E1 (mean Dice 0.8129692479390439, mean HD95 28.038125007252905 px) and rm_lt50 for E2_modify_2 (mean Dice 0.7859063122185989, mean HD95 30.098254638304805 px). The training GPU of these checkpoints is not recorded, so the files are in the GPU-unverified folder.
-
-### 2026-11-28: Synapse v2 validation results table
-
-We added three files under `results/val_table_20261128/`: `RESULTS_TABLE_VAL.md`, `RESULTS_TABLE_VAL.csv`, and `SOURCES.txt`.
-
-The table reports validation results only. It uses the Synapse v2 protocol, with 4 validation cases. The three seeds (42, 3407, and 2026) were fixed in advance. This table does not include test-set results.
-
-The G4-Single row is incomplete (2 of 3 seeds finished). The G4-Paired row is incomplete (0 of 3 seeds finished).
-
-On the validation set, E1 (VM-UNet) has the best Dice (0.7995 ± 0.0078) and the best HD95. BiUMamba has a lower validation Dice (0.7878 ± 0.0145). BiUMamba uses half the scan budget (2HWC vs 4HWC). On the same RTX 4090, it also uses less training memory (9.71 GB vs 12.85 GB). With only 4 validation cases, these differences may be within noise.
-
-The repository `.gitignore` contains `results/**`. The three files were added with `git add -f`. The `.gitignore` file was not changed.
-
-- We also updated the "Last updated" date at the top of this README to 20261128.
-
-### 2026-12-01: Table 7 Synapse correction and unit labels
-
-The Synapse rows in `research/paper_evidence_20260912/paper_tables/csv/Table7_paired_statistical_tests.csv` were outdated. They used an earlier aggregation that dropped six valid empty-gallbladder penalty rows.
-
-We did not rewrite that old file in place. We added a SUPERSEDED notice next to it. We also added a corrected CSV. The corrected Synapse numbers come from `research/hakusan/STEP20_CORRECTION_REPORT_20260909.md`. The ACDC and BUSI rows are the same as before.
-
-We also added a unit note. Some Synapse table headers still said "HD95 (mm)" or "NSD@1mm". The evaluation uses spacing (1,1,1), so these values are protocol units, not verified CT millimetres. We corrected those headers in the listed report and table files. We did not change the numeric values in those files. We did not edit `reproducibility/SOURCE_RECOVERY_AUDIT.md`.
-
-- We also updated the "Last updated" date at the top of this README to 20261201.
-
-### 2026-12-13: FractalDB-1k pre-training and interim downstream results
-
-We added a new file, `results/fdb1k_interim_20261213/FDB1K_INTERIM_RECORD_20261213.md`. It records the finished FractalDB-1k pre-training on Hakusan A100 and the interim downstream results of the FractalDB-1k fine-tuning jobs.
-
-The FractalDB-1k pre-training (official FractalDB-1k subset B_sub300, 1000 classes, seed 42, 90 epochs) finished on 2026-12-10. The final train loss was 0.0529 and the final train accuracy was 98.92%.
-
-As of 2026-12-13 15:43 JST, 9 of the 15 fine-tuning jobs had finished, 2 were running, and 4 were pending. The new file lists the finished results for ACDC 100%, ACDC 50%, ACDC 25%, Synapse CT and BUSI, with the job IDs.
-
-All new results were run on A100 GPUs. They are compared only with earlier A100 results. RTX 4090 results are not mixed with A100 results in the same table. The Synapse and BUSI FractalDB-1k results are validation only, and the BUSI test set was not used. ACDC 25% and BUSI have no A100 FractalDB-60 control.
-
-On the same A100 hardware, FractalDB-1k gives similar validation Dice to FractalDB-60 on ACDC 100%, ACDC 50% and Synapse, and remains below ImageNet. On BUSI, FractalDB-1k is higher than the matched A100 ImageNet baseline on the two finished seeds, but seed 2026 is still pending. These are interim results. The 3-seed mean and standard deviation will be added after all 15 jobs finish.
-
-The repository `.gitignore` contains `results/**`. The new file was added with `git add -f`. The `.gitignore` file was not changed.
-
-- We also updated the "Last updated" date at the top of this README to 20261213.
+The update log is now at the top of this README, in [Latest updates](#latest-updates).
