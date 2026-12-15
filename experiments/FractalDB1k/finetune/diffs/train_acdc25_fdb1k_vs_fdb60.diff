@@ -1,0 +1,27 @@
+--- reference_fdb60/train_acdc25.py	2026-11-27 11:09:53.580656000 +0900
++++ train_acdc25_fdb1k.py	2026-12-07 11:30:36.784355000 +0900
+@@ -111,7 +111,7 @@
+ 
+ def main():
+     parser = argparse.ArgumentParser()
+-    parser.add_argument("--condition", choices=["scratch", "imagenet", "fractaldb60"], required=True)
++    parser.add_argument("--condition", choices=["scratch", "imagenet", "fractaldb60", "fractaldb1k_B_sub300"], required=True)
+     parser.add_argument("--epochs", type=int, required=True)
+     parser.add_argument("--label-fraction", type=int, choices=[25, 50, 100], default=25)
+     parser.add_argument("--seed", type=int, default=42, choices=[42, 3407, 2026])
+@@ -120,6 +120,7 @@
+     parser.add_argument("--protocol-dir", type=Path, default=Path("research/protocols/acdc_fractaldb60_pilot_v1"))
+     parser.add_argument("--imagenet-checkpoint", type=Path)
+     parser.add_argument("--fractaldb60-checkpoint", type=Path)
++    parser.add_argument("--fractaldb1k-checkpoint", type=Path)
+     args = parser.parse_args()
+ 
+     repo_root = Path.cwd().resolve()
+@@ -157,6 +158,7 @@
+         "scratch": None,
+         "imagenet": args.imagenet_checkpoint,
+         "fractaldb60": args.fractaldb60_checkpoint,
++        "fractaldb1k_B_sub300": args.fractaldb1k_checkpoint,
+     }[args.condition]
+     load_report = load_audited_initialization(model, args.condition, source_path)
+     (args.work_dir / "initialization_audit.json").write_text(

@@ -1,0 +1,251 @@
+{
+ "title": "Fig 2.3 v1 - FractalDB-1k vs BUSI malignant comparison - source record",
+ "created": "2026-12-14T22:05:32+09:00",
+ "selection": "Pairs chosen by Betsy from the candidate sheets in /workspace/figures/fig2_3_candidates_20261214/ (busi_malignant_candidates, fractaldb_b_sub300_candidates).",
+ "layout": "3 rows x 3 columns; titles (a) FractalDB-1k, (b) BUSI Ultrasound, (c) Ground Truth Overlay; row labels give the real FractalDB class ID and BUSI case ID; no figure number or caption in the image; pure white background; DejaVu Sans, pdf.fonttype 42, title style as Figure 1.4 (bold, navy #16334c).",
+ "figure_size_in": [
+  9.03,
+  7.71
+ ],
+ "panel_side_in": 2.35,
+ "rows": [
+  {
+   "row": 1,
+   "fractal": {
+    "candidate": "F03",
+    "class_id": "00255",
+    "file": "00255_00_count_0_flip0.png",
+    "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00255/00255_00_count_0_flip0.png",
+    "box_copy": "data_fig2_3_v1/fractaldb/00255_00_count_0_flip0.png",
+    "sha256_hakusan": "f7056d86e441a8cd0cae172198e27e7b65e6ce59a55bd1bc7fccb4574ff25a18",
+    "sha256_box_copy": "f7056d86e441a8cd0cae172198e27e7b65e6ce59a55bd1bc7fccb4574ff25a18",
+    "match": true,
+    "b_sub300_member": true,
+    "size_px": [
+     362,
+     362
+    ],
+    "crop": "none (full image)",
+    "display": "linear window 0..127 -> black..white"
+   },
+   "busi": {
+    "candidate": "B08",
+    "case_id": "malignant (179)",
+    "group_id": "group_0465",
+    "split": "train",
+    "class_name": "malignant",
+    "image": {
+     "file": "malignant (179).png",
+     "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (179).png",
+     "box_copy": "data_fig2_3_v1/busi/malignant (179).png",
+     "sha256_hakusan": "1710726133e5ecdd310e6cd9acf9c59bb4bbd1d0aa7cbd5e2f4275be9bcb7abd",
+     "sha256_box_copy": "1710726133e5ecdd310e6cd9acf9c59bb4bbd1d0aa7cbd5e2f4275be9bcb7abd",
+     "match": true
+    },
+    "mask": {
+     "file": "malignant (179)_mask.png",
+     "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (179)_mask.png",
+     "box_copy": "data_fig2_3_v1/busi/malignant (179)_mask.png",
+     "sha256_hakusan": "3a4206216bf2ec391280f4c61c54eda9916df62edce9d431d38e58ef8c2bbecf",
+     "sha256_box_copy": "3a4206216bf2ec391280f4c61c54eda9916df62edce9d431d38e58ef8c2bbecf",
+     "match": true
+    },
+    "image_size_wh": [
+     432,
+     476
+    ],
+    "crop_xyxy_exclusive": {
+     "left": 52,
+     "top": 0,
+     "right": 426,
+     "bottom": 374
+    },
+    "crop_details": {
+     "left": 52,
+     "top": 0,
+     "right": 426,
+     "bottom": 374,
+     "side": 374,
+     "mask_bbox_xyxy_exclusive": [
+      95,
+      86,
+      383,
+      263
+     ],
+     "pad_px": 43,
+     "image_size_wh": [
+      432,
+      476
+     ]
+    },
+    "same_crop_for_b_and_c": true
+   }
+  },
+  {
+   "row": 2,
+   "fractal": {
+    "candidate": "F02",
+    "class_id": "00253",
+    "file": "00253_00_count_1_flip0.png",
+    "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00253/00253_00_count_1_flip0.png",
+    "box_copy": "data_fig2_3_v1/fractaldb/00253_00_count_1_flip0.png",
+    "sha256_hakusan": "1d241613a2692a9bc2664bb077bd432465e7c6375ac76475f7d97d3fa637f894",
+    "sha256_box_copy": "1d241613a2692a9bc2664bb077bd432465e7c6375ac76475f7d97d3fa637f894",
+    "match": true,
+    "b_sub300_member": true,
+    "size_px": [
+     362,
+     362
+    ],
+    "crop": "none (full image)",
+    "display": "linear window 0..127 -> black..white"
+   },
+   "busi": {
+    "candidate": "B04",
+    "case_id": "malignant (16)",
+    "group_id": "group_0330",
+    "split": "train",
+    "class_name": "malignant",
+    "image": {
+     "file": "malignant (16).png",
+     "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (16).png",
+     "box_copy": "data_fig2_3_v1/busi/malignant (16).png",
+     "sha256_hakusan": "daadc9f5904895a217f1474daade2c4522d62d3de45683d460c07a0c5fb6015c",
+     "sha256_box_copy": "daadc9f5904895a217f1474daade2c4522d62d3de45683d460c07a0c5fb6015c",
+     "match": true
+    },
+    "mask": {
+     "file": "malignant (16)_mask.png",
+     "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (16)_mask.png",
+     "box_copy": "data_fig2_3_v1/busi/malignant (16)_mask.png",
+     "sha256_hakusan": "a0a3c64e64c55e9a6e7757a689eafd3671aa8310db268d6285e7afbdb4fc9ae3",
+     "sha256_box_copy": "a0a3c64e64c55e9a6e7757a689eafd3671aa8310db268d6285e7afbdb4fc9ae3",
+     "match": true
+    },
+    "image_size_wh": [
+     511,
+     472
+    ],
+    "crop_xyxy_exclusive": {
+     "left": 0,
+     "top": 0,
+     "right": 472,
+     "bottom": 472
+    },
+    "crop_details": {
+     "left": 0,
+     "top": 0,
+     "right": 472,
+     "bottom": 472,
+     "side": 472,
+     "mask_bbox_xyxy_exclusive": [
+      6,
+      78,
+      423,
+      273
+     ],
+     "pad_px": 63,
+     "image_size_wh": [
+      511,
+      472
+     ]
+    },
+    "same_crop_for_b_and_c": true
+   }
+  },
+  {
+   "row": 3,
+   "fractal": {
+    "candidate": "F09",
+    "class_id": "00912",
+    "file": "00912_00_count_4_flip0.png",
+    "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00912/00912_00_count_4_flip0.png",
+    "box_copy": "data_fig2_3_v1/fractaldb/00912_00_count_4_flip0.png",
+    "sha256_hakusan": "8fd21157887175582675b91c7c13b2e9a435c9617c9c2a1e5ed22794a46320e6",
+    "sha256_box_copy": "8fd21157887175582675b91c7c13b2e9a435c9617c9c2a1e5ed22794a46320e6",
+    "match": true,
+    "b_sub300_member": true,
+    "size_px": [
+     362,
+     362
+    ],
+    "crop": "none (full image)",
+    "display": "linear window 0..127 -> black..white"
+   },
+   "busi": {
+    "candidate": "B12",
+    "case_id": "malignant (59)",
+    "group_id": "group_0369",
+    "split": "train",
+    "class_name": "malignant",
+    "image": {
+     "file": "malignant (59).png",
+     "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (59).png",
+     "box_copy": "data_fig2_3_v1/busi/malignant (59).png",
+     "sha256_hakusan": "9199b3a650d45fe2c6ff35d020252284c9730a65dbdcdd5d24284fc2ab0092f6",
+     "sha256_box_copy": "9199b3a650d45fe2c6ff35d020252284c9730a65dbdcdd5d24284fc2ab0092f6",
+     "match": true
+    },
+    "mask": {
+     "file": "malignant (59)_mask.png",
+     "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (59)_mask.png",
+     "box_copy": "data_fig2_3_v1/busi/malignant (59)_mask.png",
+     "sha256_hakusan": "9b5a14016656a7b703d2b020e171795d829767afc1c049eb55dd6aa3830d52c4",
+     "sha256_box_copy": "9b5a14016656a7b703d2b020e171795d829767afc1c049eb55dd6aa3830d52c4",
+     "match": true
+    },
+    "image_size_wh": [
+     682,
+     561
+    ],
+    "crop_xyxy_exclusive": {
+     "left": 0,
+     "top": 0,
+     "right": 561,
+     "bottom": 561
+    },
+    "crop_details": {
+     "left": 0,
+     "top": 0,
+     "right": 561,
+     "bottom": 561,
+     "side": 561,
+     "mask_bbox_xyxy_exclusive": [
+      41,
+      152,
+      517,
+      427
+     ],
+     "pad_px": 71,
+     "image_size_wh": [
+      682,
+      561
+     ]
+    },
+    "same_crop_for_b_and_c": true
+   }
+  }
+ ],
+ "fractaldb": {
+  "dataset": "FractalDB-1k official archive, B_sub300 subset (1,000 classes x 300, select_seed 42)",
+  "membership": "checked against the recomputed B_sub300 list (select_per_class rule: sorted(random.Random('42:<class>').sample(range(n), 300)) over the path-sorted class file list): 00255_00_count_0_flip0, 00253_00_count_1_flip0 and 00912_00_count_4_flip0 are all members. The requested names 00255_00_count_0 and 00912_00_count_4 are the flip0 files, as shown on the candidate sheet.",
+  "files_already_copied": "all three requested files were already among the read-only copies made for the candidate sheets; SHA256 re-computed on Hakusan now and compared with the copies",
+  "crop": "none: the full 362x362 image is shown for all three (one uniform rule)",
+  "display_window": "one uniform linear gray window for all three: stored value 0 -> black, 127 -> white (vmin=0, vmax=127); display only, files unchanged",
+  "geometry": "no rotation, mirroring, stretching or warping; aspect ratio 1:1 preserved"
+ },
+ "busi": {
+  "dataset": "BUSI, Hakusan copy /home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant",
+  "split_evidence_reference": "see /workspace/figures/fig2_3_candidates_20261214/fig2_3_candidates_source_record.json (busi.split_evidence): protocol busi_v1_clean, clean_manifest.csv sha256 33c4b57e8c48c86ba8ec9efdc5ee88cea07d6d6fa27c2c3bba8b3a1aa45fdd44, splits/train_groups.txt sha256 bcd469e897e735c9abbb0643d9a4b1ef7bfc4d5752015ffe6c472bb440cb6eba; all three cases are training-split malignant groups (group_0465, group_0330, group_0369)",
+  "test_access": "No test-set file was accessed. Only the already copied training-split files from the candidate step were used; nothing new was read from the BUSI dataset on Hakusan except sha256sum of these same six training files.",
+  "crop_rule": "per case: square crop centred on the GT-mask bounding box; side = max(bbox width, bbox height) + 2*pad, pad = 15% of the larger bbox side; shifted inside the image if it would cross a border; limited by the image size. The identical crop is applied to (b) and (c). Cropping only; no resizing distortion, no rotation/mirroring.",
+  "display": "plain grayscale display of the stored 8-bit values (vmin 0, vmax 255); no intensity change, no enhancement",
+  "overlay": "GT boundary = marching-squares isoline at level 0.5 of the binary mask, thin solid yellow #FFFF00 (line width 0.9 pt), no fill; vector in the PDF",
+  "geometry": "original aspect ratio preserved"
+ },
+ "sha256_all_match": true,
+ "notes": [
+  "Some BUSI images contain small scanner markers in a corner (part of the original image, left unchanged).",
+  "PDF embeds the panel images at 600 ppi (resampled for display); text is vector."
+ ]
+}

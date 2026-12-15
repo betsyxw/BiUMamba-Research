@@ -1,0 +1,858 @@
+{
+ "title": "Figure 2.3 candidate sheets - source record (candidates only; final figure not made)",
+ "created": "2026-12-14T21:59:13+09:00",
+ "access_rules": "Hakusan read-only via the Mac ssh (cat / tar streaming / sha256sum / sed / grep / ls / find only). No sbatch/scancel/scontrol, no GPU job, nothing written on Hakusan. Overleaf untouched.",
+ "busi": {
+  "dataset": "BUSI (Breast Ultrasound Images with ground truth), Hakusan copy /home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT (malignant folder)",
+  "protocol": "busi_v1_clean (frozen manifest + stratified image-group split, split_seed 42; 529 kept groups of 587; train 371 / val 53 / test 105; malignant train 113)",
+  "split_evidence": {
+   "split_file_used": "/home/s2530007/BiUMamba/repos/BUSI_v1_clean_exec/research/protocols/busi_v1_clean/clean_manifest.csv (column split) and splits/train_groups.txt",
+   "builder": "build_busi_v1_clean_protocol.py (assign_stratified_split, seed 42; per class 10 percent validation, 20 percent test, rest train)",
+   "trainer_reads": "experiments/BUSI_v1_clean/train_busi_v1_clean.py hashes and reads clean_manifest.csv + splits/{train,validation,test}_groups.txt; the training run slurm (busi_e2_a100_matched_20261129) uses --protocol-dir busi_v1_clean and states 'Train+val only: the test set is never constructed'",
+   "copies_identical": "clean_manifest.csv and the 3 split lists are byte-identical in all 7 protocol copies found under /home/s2530007/BiUMamba (sha256 checked)",
+   "sha256": {
+    "clean_manifest.csv": "33c4b57e8c48c86ba8ec9efdc5ee88cea07d6d6fa27c2c3bba8b3a1aa45fdd44",
+    "splits/train_groups.txt": "bcd469e897e735c9abbb0643d9a4b1ef7bfc4d5752015ffe6c472bb440cb6eba",
+    "splits/validation_groups.txt": "c8e7a2e1a026ef3129c69b04ff308a67773973d4c70efc4c182b2c012ca36fb9",
+    "splits/test_groups.txt": "59d938e73ed8e020c2e88e1e7412153203b63cac7d3ec659d14c730a1d8883dc"
+   },
+   "consistency_check": "manifest split column agrees with train_groups.txt for all 529 groups; train/validation/test lists are disjoint (371+53+105)",
+   "test_access": "NO test-set image or mask was read, listed, copied or viewed. Only the 113 training-split malignant groups were fetched: exactly the 226 files (image + mask) in hakusan_evidence/busi_train_malignant_list.txt, built from clean_manifest.csv rows with class_name=malignant and split=train. The dataset folder was never listed; test membership was only ever seen as group IDs in split-list files / manifest rows.",
+   "note": "The manifest and split lists (names only) were read on Hakusan; they include test group IDs and file names but no test pixel data was opened."
+  },
+  "selection": {
+   "shortlist": "GT-mask shape metrics on the 113 training malignant masks (solidity, perimeter^2/(4 pi A), convexity-defect count/depth; scripts/busi_shape_metrics.py), top 54 viewed in screening sheets (busi/screen_*.png), 14 chosen by eye (irregular, lobulated, spiculated/angular, branching outlines, heterogeneous texture). No model predictions or per-case scores used.",
+   "edits": "none: originals and masks copied byte-for-byte; the yellow contour exists only in the sheet's third panel next to the unmodified original"
+  },
+  "candidates": [
+   {
+    "label": "B01",
+    "case_id": "malignant (33)",
+    "group_id": "group_0346",
+    "split": "train",
+    "class_name": "malignant",
+    "note": "dark vertical hypoechoic mass, jagged/lobulated margin, posterior shadow",
+    "duplicate_count": 1,
+    "files": [
+     {
+      "kind": "image",
+      "file": "malignant (33).png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (33).png",
+      "sha256_hakusan": "9541c42d356adf07cde187b7a487ba45671fcbaba37eb735db2eba5d911c9430",
+      "sha256_box_copy": "9541c42d356adf07cde187b7a487ba45671fcbaba37eb735db2eba5d911c9430",
+      "sha256_in_clean_manifest": "9541c42d356adf07cde187b7a487ba45671fcbaba37eb735db2eba5d911c9430",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     },
+     {
+      "kind": "mask",
+      "file": "malignant (33)_mask.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (33)_mask.png",
+      "sha256_hakusan": "52b47c2d74efa660c42f4288c87856703f3416854c0cc8ac174001b89f25e701",
+      "sha256_box_copy": "52b47c2d74efa660c42f4288c87856703f3416854c0cc8ac174001b89f25e701",
+      "sha256_in_clean_manifest": "52b47c2d74efa660c42f4288c87856703f3416854c0cc8ac174001b89f25e701",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     }
+    ]
+   },
+   {
+    "label": "B02",
+    "case_id": "malignant (32)",
+    "group_id": "group_0345",
+    "split": "train",
+    "class_name": "malignant",
+    "note": "tall irregular mass with angular, spiculated-looking outline and shadowing",
+    "duplicate_count": 1,
+    "files": [
+     {
+      "kind": "image",
+      "file": "malignant (32).png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (32).png",
+      "sha256_hakusan": "068b4c17a89d4fbf54b58443e6c41056df974be75d4999aa0c5a569f6aba42c5",
+      "sha256_box_copy": "068b4c17a89d4fbf54b58443e6c41056df974be75d4999aa0c5a569f6aba42c5",
+      "sha256_in_clean_manifest": "068b4c17a89d4fbf54b58443e6c41056df974be75d4999aa0c5a569f6aba42c5",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     },
+     {
+      "kind": "mask",
+      "file": "malignant (32)_mask.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (32)_mask.png",
+      "sha256_hakusan": "8cff0ab5804c2de7ccc9504b1a7159a562923b19662bd5453d7edea049076b2d",
+      "sha256_box_copy": "8cff0ab5804c2de7ccc9504b1a7159a562923b19662bd5453d7edea049076b2d",
+      "sha256_in_clean_manifest": "8cff0ab5804c2de7ccc9504b1a7159a562923b19662bd5453d7edea049076b2d",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     }
+    ]
+   },
+   {
+    "label": "B03",
+    "case_id": "malignant (25)",
+    "group_id": "group_0339",
+    "split": "train",
+    "class_name": "malignant",
+    "note": "large mass, spiky outline with an upward projection, strong shadow",
+    "duplicate_count": 1,
+    "files": [
+     {
+      "kind": "image",
+      "file": "malignant (25).png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (25).png",
+      "sha256_hakusan": "878f70344eaf2bb7c1a577969615fe26b1f951a2bd578868774e5836a632cb42",
+      "sha256_box_copy": "878f70344eaf2bb7c1a577969615fe26b1f951a2bd578868774e5836a632cb42",
+      "sha256_in_clean_manifest": "878f70344eaf2bb7c1a577969615fe26b1f951a2bd578868774e5836a632cb42",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     },
+     {
+      "kind": "mask",
+      "file": "malignant (25)_mask.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (25)_mask.png",
+      "sha256_hakusan": "cff02d914aa01468de10f6dced31ac8222a6042e6c125a8659fe48f1b043ee5f",
+      "sha256_box_copy": "cff02d914aa01468de10f6dced31ac8222a6042e6c125a8659fe48f1b043ee5f",
+      "sha256_in_clean_manifest": "cff02d914aa01468de10f6dced31ac8222a6042e6c125a8659fe48f1b043ee5f",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     }
+    ]
+   },
+   {
+    "label": "B04",
+    "case_id": "malignant (16)",
+    "group_id": "group_0330",
+    "split": "train",
+    "class_name": "malignant",
+    "note": "wide mass with branching lateral extensions and heterogeneous interior",
+    "duplicate_count": 1,
+    "files": [
+     {
+      "kind": "image",
+      "file": "malignant (16).png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (16).png",
+      "sha256_hakusan": "daadc9f5904895a217f1474daade2c4522d62d3de45683d460c07a0c5fb6015c",
+      "sha256_box_copy": "daadc9f5904895a217f1474daade2c4522d62d3de45683d460c07a0c5fb6015c",
+      "sha256_in_clean_manifest": "daadc9f5904895a217f1474daade2c4522d62d3de45683d460c07a0c5fb6015c",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     },
+     {
+      "kind": "mask",
+      "file": "malignant (16)_mask.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (16)_mask.png",
+      "sha256_hakusan": "a0a3c64e64c55e9a6e7757a689eafd3671aa8310db268d6285e7afbdb4fc9ae3",
+      "sha256_box_copy": "a0a3c64e64c55e9a6e7757a689eafd3671aa8310db268d6285e7afbdb4fc9ae3",
+      "sha256_in_clean_manifest": "a0a3c64e64c55e9a6e7757a689eafd3671aa8310db268d6285e7afbdb4fc9ae3",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     }
+    ]
+   },
+   {
+    "label": "B05",
+    "case_id": "malignant (76)",
+    "group_id": "group_0385",
+    "split": "train",
+    "class_name": "malignant",
+    "note": "irregular angular outline with several lobes, heterogeneous",
+    "duplicate_count": 1,
+    "files": [
+     {
+      "kind": "image",
+      "file": "malignant (76).png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (76).png",
+      "sha256_hakusan": "d156ea6ebdb624c8f8fe7d4be4473c97e40de3d41bfbfcb076d55e026e7ab329",
+      "sha256_box_copy": "d156ea6ebdb624c8f8fe7d4be4473c97e40de3d41bfbfcb076d55e026e7ab329",
+      "sha256_in_clean_manifest": "d156ea6ebdb624c8f8fe7d4be4473c97e40de3d41bfbfcb076d55e026e7ab329",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     },
+     {
+      "kind": "mask",
+      "file": "malignant (76)_mask.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (76)_mask.png",
+      "sha256_hakusan": "61412077ee2f76783f1382ba4b803617aab415443c501762df5427acfc3fb511",
+      "sha256_box_copy": "61412077ee2f76783f1382ba4b803617aab415443c501762df5427acfc3fb511",
+      "sha256_in_clean_manifest": "61412077ee2f76783f1382ba4b803617aab415443c501762df5427acfc3fb511",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     }
+    ]
+   },
+   {
+    "label": "B06",
+    "case_id": "malignant (202)",
+    "group_id": "group_0488",
+    "split": "train",
+    "class_name": "malignant",
+    "note": "upright mass, notched/lobulated margin, dark interior",
+    "duplicate_count": 1,
+    "files": [
+     {
+      "kind": "image",
+      "file": "malignant (202).png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (202).png",
+      "sha256_hakusan": "5c9feb09e84e612352a08889067ca1605e5b8e52b1d7137fc67646211cc56c87",
+      "sha256_box_copy": "5c9feb09e84e612352a08889067ca1605e5b8e52b1d7137fc67646211cc56c87",
+      "sha256_in_clean_manifest": "5c9feb09e84e612352a08889067ca1605e5b8e52b1d7137fc67646211cc56c87",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     },
+     {
+      "kind": "mask",
+      "file": "malignant (202)_mask.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (202)_mask.png",
+      "sha256_hakusan": "0c4a30d062f8dc35a704e1d073eb8908f116ac0ed1189c287d46fe654cba276e",
+      "sha256_box_copy": "0c4a30d062f8dc35a704e1d073eb8908f116ac0ed1189c287d46fe654cba276e",
+      "sha256_in_clean_manifest": "0c4a30d062f8dc35a704e1d073eb8908f116ac0ed1189c287d46fe654cba276e",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     }
+    ]
+   },
+   {
+    "label": "B07",
+    "case_id": "malignant (22)",
+    "group_id": "group_0336",
+    "split": "train",
+    "class_name": "malignant",
+    "note": "irregular margin with an upward spike, shadowing",
+    "duplicate_count": 1,
+    "files": [
+     {
+      "kind": "image",
+      "file": "malignant (22).png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (22).png",
+      "sha256_hakusan": "4dead9ee872c6663cb63a5cb19866738888b8bec32de4a8be833bcc805c51ef0",
+      "sha256_box_copy": "4dead9ee872c6663cb63a5cb19866738888b8bec32de4a8be833bcc805c51ef0",
+      "sha256_in_clean_manifest": "4dead9ee872c6663cb63a5cb19866738888b8bec32de4a8be833bcc805c51ef0",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     },
+     {
+      "kind": "mask",
+      "file": "malignant (22)_mask.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (22)_mask.png",
+      "sha256_hakusan": "571e731d8fac1b83f4015226abc2878aa27b90fd800fc38a4999af62cf9c2680",
+      "sha256_box_copy": "571e731d8fac1b83f4015226abc2878aa27b90fd800fc38a4999af62cf9c2680",
+      "sha256_in_clean_manifest": "571e731d8fac1b83f4015226abc2878aa27b90fd800fc38a4999af62cf9c2680",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     }
+    ]
+   },
+   {
+    "label": "B08",
+    "case_id": "malignant (179)",
+    "group_id": "group_0465",
+    "split": "train",
+    "class_name": "malignant",
+    "note": "stellate shape with radiating pointed projections",
+    "duplicate_count": 1,
+    "files": [
+     {
+      "kind": "image",
+      "file": "malignant (179).png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (179).png",
+      "sha256_hakusan": "1710726133e5ecdd310e6cd9acf9c59bb4bbd1d0aa7cbd5e2f4275be9bcb7abd",
+      "sha256_box_copy": "1710726133e5ecdd310e6cd9acf9c59bb4bbd1d0aa7cbd5e2f4275be9bcb7abd",
+      "sha256_in_clean_manifest": "1710726133e5ecdd310e6cd9acf9c59bb4bbd1d0aa7cbd5e2f4275be9bcb7abd",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     },
+     {
+      "kind": "mask",
+      "file": "malignant (179)_mask.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (179)_mask.png",
+      "sha256_hakusan": "3a4206216bf2ec391280f4c61c54eda9916df62edce9d431d38e58ef8c2bbecf",
+      "sha256_box_copy": "3a4206216bf2ec391280f4c61c54eda9916df62edce9d431d38e58ef8c2bbecf",
+      "sha256_in_clean_manifest": "3a4206216bf2ec391280f4c61c54eda9916df62edce9d431d38e58ef8c2bbecf",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     }
+    ]
+   },
+   {
+    "label": "B09",
+    "case_id": "malignant (204)",
+    "group_id": "group_0490",
+    "split": "train",
+    "class_name": "malignant",
+    "note": "branching / cross-shaped dark structure (strongest branching look)",
+    "duplicate_count": 1,
+    "files": [
+     {
+      "kind": "image",
+      "file": "malignant (204).png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (204).png",
+      "sha256_hakusan": "3ef5fd522f754be8eaac43832d34b80b883124b83917b0d7b7d03664ec3a1122",
+      "sha256_box_copy": "3ef5fd522f754be8eaac43832d34b80b883124b83917b0d7b7d03664ec3a1122",
+      "sha256_in_clean_manifest": "3ef5fd522f754be8eaac43832d34b80b883124b83917b0d7b7d03664ec3a1122",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     },
+     {
+      "kind": "mask",
+      "file": "malignant (204)_mask.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (204)_mask.png",
+      "sha256_hakusan": "94cd3a04181628ca59eef63d28a0afe75bd99fb7df9db93b27669879bdb5d58f",
+      "sha256_box_copy": "94cd3a04181628ca59eef63d28a0afe75bd99fb7df9db93b27669879bdb5d58f",
+      "sha256_in_clean_manifest": "94cd3a04181628ca59eef63d28a0afe75bd99fb7df9db93b27669879bdb5d58f",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     }
+    ]
+   },
+   {
+    "label": "B10",
+    "case_id": "malignant (34)",
+    "group_id": "group_0347",
+    "split": "train",
+    "class_name": "malignant",
+    "note": "small star-like lesion with an irregular edge",
+    "duplicate_count": 2,
+    "files": [
+     {
+      "kind": "image",
+      "file": "malignant (34).png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (34).png",
+      "sha256_hakusan": "94d33f13e28d13f75d03c55a93eb77b27ee132acc7321223b87da97c3b888fdd",
+      "sha256_box_copy": "94d33f13e28d13f75d03c55a93eb77b27ee132acc7321223b87da97c3b888fdd",
+      "sha256_in_clean_manifest": "94d33f13e28d13f75d03c55a93eb77b27ee132acc7321223b87da97c3b888fdd",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     },
+     {
+      "kind": "mask",
+      "file": "malignant (34)_mask.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (34)_mask.png",
+      "sha256_hakusan": "693ce75f5ee039db67a59e47ca29330882105a322750fd2517c17eae927ab254",
+      "sha256_box_copy": "693ce75f5ee039db67a59e47ca29330882105a322750fd2517c17eae927ab254",
+      "sha256_in_clean_manifest": "693ce75f5ee039db67a59e47ca29330882105a322750fd2517c17eae927ab254",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     }
+    ]
+   },
+   {
+    "label": "B11",
+    "case_id": "malignant (46)",
+    "group_id": "group_0358",
+    "split": "train",
+    "class_name": "malignant",
+    "note": "small mass with jagged edge and complex surrounding texture",
+    "duplicate_count": 1,
+    "files": [
+     {
+      "kind": "image",
+      "file": "malignant (46).png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (46).png",
+      "sha256_hakusan": "68e6b6996b0c3565eff8237655e9005f2419a8ce55b1aef4d6488d1cc3f0f502",
+      "sha256_box_copy": "68e6b6996b0c3565eff8237655e9005f2419a8ce55b1aef4d6488d1cc3f0f502",
+      "sha256_in_clean_manifest": "68e6b6996b0c3565eff8237655e9005f2419a8ce55b1aef4d6488d1cc3f0f502",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     },
+     {
+      "kind": "mask",
+      "file": "malignant (46)_mask.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (46)_mask.png",
+      "sha256_hakusan": "02f88d6ab3784652c18699830f5224d9a01843b13e3355329dfb7475fd781399",
+      "sha256_box_copy": "02f88d6ab3784652c18699830f5224d9a01843b13e3355329dfb7475fd781399",
+      "sha256_in_clean_manifest": "02f88d6ab3784652c18699830f5224d9a01843b13e3355329dfb7475fd781399",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     }
+    ]
+   },
+   {
+    "label": "B12",
+    "case_id": "malignant (59)",
+    "group_id": "group_0369",
+    "split": "train",
+    "class_name": "malignant",
+    "note": "wide mass with ragged lower border and complex dark texture",
+    "duplicate_count": 1,
+    "files": [
+     {
+      "kind": "image",
+      "file": "malignant (59).png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (59).png",
+      "sha256_hakusan": "9199b3a650d45fe2c6ff35d020252284c9730a65dbdcdd5d24284fc2ab0092f6",
+      "sha256_box_copy": "9199b3a650d45fe2c6ff35d020252284c9730a65dbdcdd5d24284fc2ab0092f6",
+      "sha256_in_clean_manifest": "9199b3a650d45fe2c6ff35d020252284c9730a65dbdcdd5d24284fc2ab0092f6",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     },
+     {
+      "kind": "mask",
+      "file": "malignant (59)_mask.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (59)_mask.png",
+      "sha256_hakusan": "9b5a14016656a7b703d2b020e171795d829767afc1c049eb55dd6aa3830d52c4",
+      "sha256_box_copy": "9b5a14016656a7b703d2b020e171795d829767afc1c049eb55dd6aa3830d52c4",
+      "sha256_in_clean_manifest": "9b5a14016656a7b703d2b020e171795d829767afc1c049eb55dd6aa3830d52c4",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     }
+    ]
+   },
+   {
+    "label": "B13",
+    "case_id": "malignant (195)",
+    "group_id": "group_0481",
+    "split": "train",
+    "class_name": "malignant",
+    "note": "angular, polygonal-spiky outline, heterogeneous",
+    "duplicate_count": 1,
+    "files": [
+     {
+      "kind": "image",
+      "file": "malignant (195).png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (195).png",
+      "sha256_hakusan": "d91da657d129d5205cf152e7c7195c45af8d198a0c97d2f1bf8348df4df08160",
+      "sha256_box_copy": "d91da657d129d5205cf152e7c7195c45af8d198a0c97d2f1bf8348df4df08160",
+      "sha256_in_clean_manifest": "d91da657d129d5205cf152e7c7195c45af8d198a0c97d2f1bf8348df4df08160",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     },
+     {
+      "kind": "mask",
+      "file": "malignant (195)_mask.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (195)_mask.png",
+      "sha256_hakusan": "eae46e3673858ba0792cb0ecc9b596deb6c87110f970171d05579fb1b419a241",
+      "sha256_box_copy": "eae46e3673858ba0792cb0ecc9b596deb6c87110f970171d05579fb1b419a241",
+      "sha256_in_clean_manifest": "eae46e3673858ba0792cb0ecc9b596deb6c87110f970171d05579fb1b419a241",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     }
+    ]
+   },
+   {
+    "label": "B14",
+    "case_id": "malignant (4)",
+    "group_id": "group_0323",
+    "split": "train",
+    "class_name": "malignant",
+    "note": "small lobulated mass with finger-like projections",
+    "duplicate_count": 6,
+    "files": [
+     {
+      "kind": "image",
+      "file": "malignant (4).png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (4).png",
+      "sha256_hakusan": "8f10d11fd42985bb789693908b2eed3515538f8eeb4b109eab34377d49ff5c91",
+      "sha256_box_copy": "8f10d11fd42985bb789693908b2eed3515538f8eeb4b109eab34377d49ff5c91",
+      "sha256_in_clean_manifest": "8f10d11fd42985bb789693908b2eed3515538f8eeb4b109eab34377d49ff5c91",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     },
+     {
+      "kind": "mask",
+      "file": "malignant (4)_mask.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/malignant/malignant (4)_mask.png",
+      "sha256_hakusan": "b5764c59a7688fdd5df3d2004f8ad665cdf86cef81ce10e587c66fa65bd63e5a",
+      "sha256_box_copy": "b5764c59a7688fdd5df3d2004f8ad665cdf86cef81ce10e587c66fa65bd63e5a",
+      "sha256_in_clean_manifest": "b5764c59a7688fdd5df3d2004f8ad665cdf86cef81ce10e587c66fa65bd63e5a",
+      "match_hakusan_vs_copy": true,
+      "match_manifest": true
+     }
+    ]
+   }
+  ]
+ },
+ "fractaldb": {
+  "dataset": "FractalDB-1k official archive (Hakusan copy), B_sub300 subset only (1,000 classes x 300 images, select_seed 42)",
+  "subset_rule": "sorted(random.Random(f'42:{class_name}').sample(range(n_class), 300)) over the path-sorted class file list = select_per_class() in /home/s2530007/BiUMamba/fractaldb1k_official_20261129/pretrain_fractaldb1k_resume.py (used by pre-training runs pretrain_B_sub300_90ep_seed42_job1168421 / job1185067); membership list recomputed (fractal/screen/sel_all.json) and every shown file verified as a member",
+  "not_used": "FractalDB-10K and non-subset images",
+  "screening": "one B_sub300 image (weight 00, flip0) of 970 of the 1,000 classes (30 classes have no such member) screened with simple metrics (ink fraction, closed-mask solidity, perimeter^2/area, radial spread: scripts/fractal_screen_metrics.py; the metric ranking favoured thin needle-like fractals, so the final 14 were picked by eye from contact sheets for dense, irregular, spiculated/radial/branching appearance)",
+  "sample_rule": "per class up to 3 files of the class's B_sub300 members with weight index 00 and flip0 (same class folder), highest ink fraction, shown in count order; classes with fewer members show 1-2 images",
+  "display": "display only: linear window 0-127 -> black-white (stored dot value 127); files unmodified",
+  "candidates": [
+   {
+    "label": "F01",
+    "class_id": "00748",
+    "note": "snowflake: 8-fold radial symmetric branching, fine spiculated tips",
+    "files": [
+     {
+      "file": "00748_00_count_1_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00748/00748_00_count_1_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00748/00748_00_count_1_flip0.png",
+      "sha256_hakusan": "612c4d1d5203e59f6071148af0145cb8d1afa7c58293784efec403f94c61ea97",
+      "sha256_box_copy": "612c4d1d5203e59f6071148af0145cb8d1afa7c58293784efec403f94c61ea97",
+      "match": true
+     },
+     {
+      "file": "00748_00_count_2_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00748/00748_00_count_2_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00748/00748_00_count_2_flip0.png",
+      "sha256_hakusan": "a0ad22978022d41af420886d6d52b8ae7ba032ec9c97dbb4cd3082466e39a67f",
+      "sha256_box_copy": "a0ad22978022d41af420886d6d52b8ae7ba032ec9c97dbb4cd3082466e39a67f",
+      "match": true
+     },
+     {
+      "file": "00748_00_count_5_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00748/00748_00_count_5_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00748/00748_00_count_5_flip0.png",
+      "sha256_hakusan": "0401bddc2776c032dbd661d4c0c80dc87b32dbc3d6de644151ed26713d1c8f7c",
+      "sha256_box_copy": "0401bddc2776c032dbd661d4c0c80dc87b32dbc3d6de644151ed26713d1c8f7c",
+      "match": true
+     }
+    ]
+   },
+   {
+    "label": "F02",
+    "class_id": "00253",
+    "note": "maple-leaf-like: pointed spiky lobes radiating from a dense core",
+    "files": [
+     {
+      "file": "00253_00_count_1_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00253/00253_00_count_1_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00253/00253_00_count_1_flip0.png",
+      "sha256_hakusan": "1d241613a2692a9bc2664bb077bd432465e7c6375ac76475f7d97d3fa637f894",
+      "sha256_box_copy": "1d241613a2692a9bc2664bb077bd432465e7c6375ac76475f7d97d3fa637f894",
+      "match": true
+     },
+     {
+      "file": "00253_00_count_5_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00253/00253_00_count_5_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00253/00253_00_count_5_flip0.png",
+      "sha256_hakusan": "418e243164b3093beb6902b041c8be1ee41b61cb5d5794509be9719c0c3f6916",
+      "sha256_box_copy": "418e243164b3093beb6902b041c8be1ee41b61cb5d5794509be9719c0c3f6916",
+      "match": true
+     },
+     {
+      "file": "00253_00_count_8_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00253/00253_00_count_8_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00253/00253_00_count_8_flip0.png",
+      "sha256_hakusan": "93bf257a9fdf66441b404f18c4dcfc76acea1a5c3e3d42b14d4ac1f30747d920",
+      "sha256_box_copy": "93bf257a9fdf66441b404f18c4dcfc76acea1a5c3e3d42b14d4ac1f30747d920",
+      "match": true
+     }
+    ]
+   },
+   {
+    "label": "F03",
+    "class_id": "00255",
+    "note": "dense core with sharp radiating spikes (stellate/spiculated)",
+    "files": [
+     {
+      "file": "00255_00_count_0_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00255/00255_00_count_0_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00255/00255_00_count_0_flip0.png",
+      "sha256_hakusan": "f7056d86e441a8cd0cae172198e27e7b65e6ce59a55bd1bc7fccb4574ff25a18",
+      "sha256_box_copy": "f7056d86e441a8cd0cae172198e27e7b65e6ce59a55bd1bc7fccb4574ff25a18",
+      "match": true
+     },
+     {
+      "file": "00255_00_count_4_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00255/00255_00_count_4_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00255/00255_00_count_4_flip0.png",
+      "sha256_hakusan": "0ef85527811b1082af481da0510290d113d4f5811c1df06aeb1d69ec8ebb5fb8",
+      "sha256_box_copy": "0ef85527811b1082af481da0510290d113d4f5811c1df06aeb1d69ec8ebb5fb8",
+      "match": true
+     },
+     {
+      "file": "00255_00_count_7_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00255/00255_00_count_7_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00255/00255_00_count_7_flip0.png",
+      "sha256_hakusan": "74713d287eddfea352af072a289931e978050abf9d2525b51ffdee0cf036b636",
+      "sha256_box_copy": "74713d287eddfea352af072a289931e978050abf9d2525b51ffdee0cf036b636",
+      "match": true
+     }
+    ]
+   },
+   {
+    "label": "F04",
+    "class_id": "00897",
+    "note": "feathery fan of radiating thin spikes, dense texture",
+    "files": [
+     {
+      "file": "00897_00_count_1_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00897/00897_00_count_1_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00897/00897_00_count_1_flip0.png",
+      "sha256_hakusan": "d1b7a696b1b6265ec2efd6a072814d7dfe298e9862f9b2759a3bc5a2c6c4c13a",
+      "sha256_box_copy": "d1b7a696b1b6265ec2efd6a072814d7dfe298e9862f9b2759a3bc5a2c6c4c13a",
+      "match": true
+     },
+     {
+      "file": "00897_00_count_5_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00897/00897_00_count_5_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00897/00897_00_count_5_flip0.png",
+      "sha256_hakusan": "117a8e9e1b48c78f53949374e5ca7d2a7f1522980e0e288f3bfcbea127994213",
+      "sha256_box_copy": "117a8e9e1b48c78f53949374e5ca7d2a7f1522980e0e288f3bfcbea127994213",
+      "match": true
+     },
+     {
+      "file": "00897_00_count_9_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00897/00897_00_count_9_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00897/00897_00_count_9_flip0.png",
+      "sha256_hakusan": "b4ec86848f686b2bf32d5037da9645a8bcf781d91ff08f23c402234e72a5d137",
+      "sha256_box_copy": "b4ec86848f686b2bf32d5037da9645a8bcf781d91ff08f23c402234e72a5d137",
+      "match": true
+     }
+    ]
+   },
+   {
+    "label": "F05",
+    "class_id": "00546",
+    "note": "dense core with long branching arms (star/branching)",
+    "files": [
+     {
+      "file": "00546_00_count_4_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00546/00546_00_count_4_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00546/00546_00_count_4_flip0.png",
+      "sha256_hakusan": "aac2190a657346021d84a3f409e93a412cd133f149e86c8fe7293473e127bc70",
+      "sha256_box_copy": "aac2190a657346021d84a3f409e93a412cd133f149e86c8fe7293473e127bc70",
+      "match": true
+     },
+     {
+      "file": "00546_00_count_8_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00546/00546_00_count_8_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00546/00546_00_count_8_flip0.png",
+      "sha256_hakusan": "d56a3b8cc07085a8a865a763b7b36e0c69a77e5566734242da87599f54271486",
+      "sha256_box_copy": "d56a3b8cc07085a8a865a763b7b36e0c69a77e5566734242da87599f54271486",
+      "match": true
+     }
+    ]
+   },
+   {
+    "label": "F06",
+    "class_id": "00531",
+    "note": "dense dendritic blob with many short branches (1 subset sample only)",
+    "files": [
+     {
+      "file": "00531_00_count_7_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00531/00531_00_count_7_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00531/00531_00_count_7_flip0.png",
+      "sha256_hakusan": "1913197f5e0040f2c80ba97db97fd8386dabb758272c0234aaa89d3c5db29e60",
+      "sha256_box_copy": "1913197f5e0040f2c80ba97db97fd8386dabb758272c0234aaa89d3c5db29e60",
+      "match": true
+     }
+    ]
+   },
+   {
+    "label": "F07",
+    "class_id": "00136",
+    "note": "irregular branching, ragged edge, heterogeneous density",
+    "files": [
+     {
+      "file": "00136_00_count_0_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00136/00136_00_count_0_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00136/00136_00_count_0_flip0.png",
+      "sha256_hakusan": "f049ccf0d167ae40cb4407a6647cafddc7d74f1c91e6f66dbc9da1c3e5c86663",
+      "sha256_box_copy": "f049ccf0d167ae40cb4407a6647cafddc7d74f1c91e6f66dbc9da1c3e5c86663",
+      "match": true
+     },
+     {
+      "file": "00136_00_count_3_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00136/00136_00_count_3_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00136/00136_00_count_3_flip0.png",
+      "sha256_hakusan": "6e83b57ec6b4deff7fd41b6979d320a33953fcb40598175c52e1eefa38111b13",
+      "sha256_box_copy": "6e83b57ec6b4deff7fd41b6979d320a33953fcb40598175c52e1eefa38111b13",
+      "match": true
+     }
+    ]
+   },
+   {
+    "label": "F08",
+    "class_id": "00477",
+    "note": "two-lobed irregular branching network, complex texture",
+    "files": [
+     {
+      "file": "00477_00_count_0_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00477/00477_00_count_0_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00477/00477_00_count_0_flip0.png",
+      "sha256_hakusan": "0ce24bde53c4b6a62967b2c05b8170f8ccbb4a2b3d7c605c96fd54a8e07342e8",
+      "sha256_box_copy": "0ce24bde53c4b6a62967b2c05b8170f8ccbb4a2b3d7c605c96fd54a8e07342e8",
+      "match": true
+     },
+     {
+      "file": "00477_00_count_3_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00477/00477_00_count_3_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00477/00477_00_count_3_flip0.png",
+      "sha256_hakusan": "2f4a95dd1ab615f98159aa1fcba10f43079a15e76ac88a2ed2f3fc1221b5c6a0",
+      "sha256_box_copy": "2f4a95dd1ab615f98159aa1fcba10f43079a15e76ac88a2ed2f3fc1221b5c6a0",
+      "match": true
+     }
+    ]
+   },
+   {
+    "label": "F09",
+    "class_id": "00912",
+    "note": "large irregular blob, jagged edge with one curled spike",
+    "files": [
+     {
+      "file": "00912_00_count_4_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00912/00912_00_count_4_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00912/00912_00_count_4_flip0.png",
+      "sha256_hakusan": "8fd21157887175582675b91c7c13b2e9a435c9617c9c2a1e5ed22794a46320e6",
+      "sha256_box_copy": "8fd21157887175582675b91c7c13b2e9a435c9617c9c2a1e5ed22794a46320e6",
+      "match": true
+     },
+     {
+      "file": "00912_00_count_6_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00912/00912_00_count_6_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00912/00912_00_count_6_flip0.png",
+      "sha256_hakusan": "eaaa9173491a9a0d521414b2e3328e199040e98de26fe650950afcea68fd1cf9",
+      "sha256_box_copy": "eaaa9173491a9a0d521414b2e3328e199040e98de26fe650950afcea68fd1cf9",
+      "match": true
+     }
+    ]
+   },
+   {
+    "label": "F10",
+    "class_id": "00913",
+    "note": "spiculated star: dense centre, long pointed projections",
+    "files": [
+     {
+      "file": "00913_00_count_5_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00913/00913_00_count_5_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00913/00913_00_count_5_flip0.png",
+      "sha256_hakusan": "b8ccc9a736144d0a1656e953c061e27a6f659f5698032a6d01a41d3faadca4c2",
+      "sha256_box_copy": "b8ccc9a736144d0a1656e953c061e27a6f659f5698032a6d01a41d3faadca4c2",
+      "match": true
+     },
+     {
+      "file": "00913_00_count_6_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00913/00913_00_count_6_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00913/00913_00_count_6_flip0.png",
+      "sha256_hakusan": "8852d5c839f7973c485394491476f63cdb6f6e9486944f59f74b3e8fb2b016b6",
+      "sha256_box_copy": "8852d5c839f7973c485394491476f63cdb6f6e9486944f59f74b3e8fb2b016b6",
+      "match": true
+     }
+    ]
+   },
+   {
+    "label": "F11",
+    "class_id": "00115",
+    "note": "dense bristly mass with radiating needle-like edges",
+    "files": [
+     {
+      "file": "00115_00_count_4_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00115/00115_00_count_4_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00115/00115_00_count_4_flip0.png",
+      "sha256_hakusan": "c9fdf19d1964972c65df5df4146d768c9626d18c250a3088b6c1d99b7ba6ff8f",
+      "sha256_box_copy": "c9fdf19d1964972c65df5df4146d768c9626d18c250a3088b6c1d99b7ba6ff8f",
+      "match": true
+     },
+     {
+      "file": "00115_00_count_5_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00115/00115_00_count_5_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00115/00115_00_count_5_flip0.png",
+      "sha256_hakusan": "e5844cdc7be3b0f8619fb06bd3c255a0a19e1e712686217ee8258866d07d9b7e",
+      "sha256_box_copy": "e5844cdc7be3b0f8619fb06bd3c255a0a19e1e712686217ee8258866d07d9b7e",
+      "match": true
+     },
+     {
+      "file": "00115_00_count_8_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00115/00115_00_count_8_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00115/00115_00_count_8_flip0.png",
+      "sha256_hakusan": "0808c73d399e4a64034bccdc98ba0034fc5e809e8d264d289858f5007be66080",
+      "sha256_box_copy": "0808c73d399e4a64034bccdc98ba0034fc5e809e8d264d289858f5007be66080",
+      "match": true
+     }
+    ]
+   },
+   {
+    "label": "F12",
+    "class_id": "00143",
+    "note": "irregular branching dendrite with heterogeneous density",
+    "files": [
+     {
+      "file": "00143_00_count_3_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00143/00143_00_count_3_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00143/00143_00_count_3_flip0.png",
+      "sha256_hakusan": "738e12ac61f2f9b4120e7505544936f21be3723634e93e334c623e9f666f8d9d",
+      "sha256_box_copy": "738e12ac61f2f9b4120e7505544936f21be3723634e93e334c623e9f666f8d9d",
+      "match": true
+     },
+     {
+      "file": "00143_00_count_5_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00143/00143_00_count_5_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00143/00143_00_count_5_flip0.png",
+      "sha256_hakusan": "94c257e5df54b66b5e20e11e1c97aafa713a3d58352226b5bfefd7e1110d5ebd",
+      "sha256_box_copy": "94c257e5df54b66b5e20e11e1c97aafa713a3d58352226b5bfefd7e1110d5ebd",
+      "match": true
+     },
+     {
+      "file": "00143_00_count_8_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00143/00143_00_count_8_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00143/00143_00_count_8_flip0.png",
+      "sha256_hakusan": "1d14bcae2f10b324d3cd0371a7719380b5db260ae036acd257bfb10465620d08",
+      "sha256_box_copy": "1d14bcae2f10b324d3cd0371a7719380b5db260ae036acd257bfb10465620d08",
+      "match": true
+     }
+    ]
+   },
+   {
+    "label": "F13",
+    "class_id": "00749",
+    "note": "irregular swirling mass with ragged edge and central hole",
+    "files": [
+     {
+      "file": "00749_00_count_4_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00749/00749_00_count_4_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00749/00749_00_count_4_flip0.png",
+      "sha256_hakusan": "fd624ab81cd5c56852752bb9bf02c984f1b56d3d04a31f1509c1b8e6363193fa",
+      "sha256_box_copy": "fd624ab81cd5c56852752bb9bf02c984f1b56d3d04a31f1509c1b8e6363193fa",
+      "match": true
+     },
+     {
+      "file": "00749_00_count_5_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00749/00749_00_count_5_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00749/00749_00_count_5_flip0.png",
+      "sha256_hakusan": "ff2c6e24406f2d63bedb730c38686e4d37a79ee0f860f80c746b3456b95bd27e",
+      "sha256_box_copy": "ff2c6e24406f2d63bedb730c38686e4d37a79ee0f860f80c746b3456b95bd27e",
+      "match": true
+     },
+     {
+      "file": "00749_00_count_7_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00749/00749_00_count_7_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00749/00749_00_count_7_flip0.png",
+      "sha256_hakusan": "97bb0bf3c98694a4da34c6203b8c20ba4664169edb14312c499178b7f6ae0318",
+      "sha256_box_copy": "97bb0bf3c98694a4da34c6203b8c20ba4664169edb14312c499178b7f6ae0318",
+      "match": true
+     }
+    ]
+   },
+   {
+    "label": "F14",
+    "class_id": "00618",
+    "note": "sparse tree-like branching dendrite (fine, lighter fill)",
+    "files": [
+     {
+      "file": "00618_00_count_0_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00618/00618_00_count_0_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00618/00618_00_count_0_flip0.png",
+      "sha256_hakusan": "4ea575b20a6793f113f6ebe0aa03ab210912ca08853bedcec6d66adf65c8e446",
+      "sha256_box_copy": "4ea575b20a6793f113f6ebe0aa03ab210912ca08853bedcec6d66adf65c8e446",
+      "match": true
+     },
+     {
+      "file": "00618_00_count_7_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00618/00618_00_count_7_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00618/00618_00_count_7_flip0.png",
+      "sha256_hakusan": "da1b9cdb5414c2c862214a7f82fd0c6a66006f6a43c210fe9cef373f9bbade14",
+      "sha256_box_copy": "da1b9cdb5414c2c862214a7f82fd0c6a66006f6a43c210fe9cef373f9bbade14",
+      "match": true
+     },
+     {
+      "file": "00618_00_count_8_flip0.png",
+      "hakusan_path": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00618/00618_00_count_8_flip0.png",
+      "hakusan_256px_copy": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00618/00618_00_count_8_flip0.png",
+      "sha256_hakusan": "32ae55a3d12a18401dd31d74dadd9cfcadac2d7829223dc02d2fadc7ee5802ea",
+      "sha256_box_copy": "32ae55a3d12a18401dd31d74dadd9cfcadac2d7829223dc02d2fadc7ee5802ea",
+      "match": true
+     }
+    ]
+   }
+  ]
+ },
+ "sha256_verification": {
+  "all_match": true,
+  "busi_files": 28,
+  "fractal_files": 35,
+  "method": "sha256sum run on Hakusan over the exact paths; compared with sha256 of the copy on the box (and for BUSI with image_sha256/mask_sha256 in clean_manifest.csv); the Mac copy is verified separately after copying"
+ }
+}

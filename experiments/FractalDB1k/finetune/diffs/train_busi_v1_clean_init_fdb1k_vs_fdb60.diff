@@ -1,0 +1,11 @@
+--- reference_fdb60/train_busi_v1_clean_init.py	2026-11-28 11:19:41.655217000 +0900
++++ train_busi_v1_clean_init_fdb1k.py	2026-12-07 11:30:25.178345000 +0900
+@@ -138,7 +138,7 @@
+     parser.add_argument("--work-dir", type=Path, required=True)
+     parser.add_argument("--data-root", type=Path, required=True)
+     parser.add_argument("--protocol-dir", type=Path, required=True)
+-    parser.add_argument("--init-name", choices=["fractaldb60", "usfdb_a1a2", "usfdb_ctrl"], required=True)
++    parser.add_argument("--init-name", choices=["fractaldb60", "usfdb_a1a2", "usfdb_ctrl", "usfdb100_a1a2_300ep", "fractaldb1k_A_full1m", "fractaldb1k_B_sub300"], required=True)
+     parser.add_argument("--init-checkpoint", type=Path, required=True)
+     args = parser.parse_args()
+ 

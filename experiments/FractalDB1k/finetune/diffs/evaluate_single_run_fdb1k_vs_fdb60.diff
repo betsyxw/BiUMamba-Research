@@ -1,0 +1,11 @@
+--- reference_fdb60/evaluate_single_run.py	2026-11-27 11:10:15.130176000 +0900
++++ evaluate_single_run_fdb1k.py	2026-12-07 11:30:36.792027000 +0900
+@@ -21,7 +21,7 @@
+     p = argparse.ArgumentParser()
+     p.add_argument("--repo-root", type=Path, required=True)
+     p.add_argument("--run-dir", type=Path, required=True)
+-    p.add_argument("--condition", choices=["scratch", "imagenet", "fractaldb60"], required=True)
++    p.add_argument("--condition", choices=["scratch", "imagenet", "fractaldb60", "fractaldb1k_B_sub300"], required=True)
+     p.add_argument("--seed", type=int, choices=[42, 3407, 2026], required=True)
+     p.add_argument("--fraction", type=int, choices=[25, 50, 100], required=True)
+     p.add_argument("--data-root", type=Path, required=True)

@@ -1,0 +1,68 @@
+{
+  "tolerance": {
+    "dice": 0.001,
+    "hd95_px": 0.5
+  },
+  "runs": [
+    {
+      "run": "imagenet_seed42",
+      "checkpoint_epoch": 210,
+      "summary_best_epoch": 210,
+      "recorded_dice": 0.7392573062528456,
+      "recorded_hd95_px": 38.49770623498165,
+      "cpu_reinfer_dice": 0.7392579113154036,
+      "cpu_reinfer_hd95_px": 38.52324191142526,
+      "n_lesion_positive": 46,
+      "inference_seconds_cpu": 149.85496047139168,
+      "load_state_dict": "<All keys matched successfully>",
+      "abs_diff_dice": 6.050625580567015e-07,
+      "abs_diff_hd95_px": 0.0255356764436101,
+      "pass": true
+    },
+    {
+      "run": "imagenet_seed3407",
+      "checkpoint_epoch": 262,
+      "summary_best_epoch": 262,
+      "recorded_dice": 0.7613554049538556,
+      "recorded_hd95_px": 36.99168732485364,
+      "cpu_reinfer_dice": 0.761482404281655,
+      "cpu_reinfer_hd95_px": 36.98720021342033,
+      "n_lesion_positive": 46,
+      "inference_seconds_cpu": 144.05773924663663,
+      "load_state_dict": "<All keys matched successfully>",
+      "abs_diff_dice": 0.00012699932779947076,
+      "abs_diff_hd95_px": 0.004487111433313373,
+      "pass": true
+    },
+    {
+      "run": "fdb1k_seed42",
+      "checkpoint_epoch": 163,
+      "summary_best_epoch": 163,
+      "recorded_dice": 0.7734160602696885,
+      "recorded_hd95_px": 34.957205834321265,
+      "cpu_reinfer_dice": 0.7734323508785611,
+      "cpu_reinfer_hd95_px": 34.97226524882903,
+      "n_lesion_positive": 46,
+      "inference_seconds_cpu": 137.12340696156025,
+      "load_state_dict": "<All keys matched successfully>",
+      "abs_diff_dice": 1.6290608872648882e-05,
+      "abs_diff_hd95_px": 0.015059414507767599,
+      "pass": true
+    },
+    {
+      "run": "fdb1k_seed3407",
+      "checkpoint_epoch": 213,
+      "summary_best_epoch": 213,
+      "recorded_dice": 0.7813334913968192,
+      "recorded_hd95_px": 23.252711786106623,
+      "cpu_reinfer_dice": 0.7813047747688006,
+      "cpu_reinfer_hd95_px": 23.245815888940076,
+      "n_lesion_positive": 46,
+      "inference_seconds_cpu": 137.79462527483702,
+      "load_state_dict": "<All keys matched successfully>",
+      "abs_diff_dice": 2.8716628018621293e-05,
+      "abs_diff_hd95_px": 0.006895897166547371,
+      "pass": true
+    }
+  ]
+}

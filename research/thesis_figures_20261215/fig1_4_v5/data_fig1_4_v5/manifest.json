@@ -1,0 +1,345 @@
+{
+ "classes": [
+  {
+   "class_dir": "00188",
+   "class_id": "00188",
+   "shape": "spiral-like (nested spiral lobes), dense and consistent across samples",
+   "files": [
+    "00188_00_count_1_flip0.png",
+    "00188_00_count_3_flip0.png",
+    "00188_00_count_6_flip0.png"
+   ],
+   "sha256": [
+    "1ce816a67d1af8dedaf35b1e8ee9797e651821185b856c4be2e3ff0963c2e203",
+    "cdabf6c7673749c4db293a3d36129058f7e2a638222c6484c10a307f36b0909d",
+    "953f43ecd727883c75a6b6a8af3b6f944fd3fbbeb91a734a0a76dacbde8bc339"
+   ],
+   "nonzero_pixel_fraction": [
+    0.176,
+    0.222,
+    0.315
+   ],
+   "hakusan_original_paths": [
+    "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00188/00188_00_count_1_flip0.png",
+    "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00188/00188_00_count_3_flip0.png",
+    "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00188/00188_00_count_6_flip0.png"
+   ],
+   "hakusan_pretrain_input_256px_gray_paths": [
+    "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00188/00188_00_count_1_flip0.png",
+    "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00188/00188_00_count_3_flip0.png",
+    "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00188/00188_00_count_6_flip0.png"
+   ],
+   "mac_copy_paths": [
+    "/Users/xuwen/Downloads/2026-06-papers reference/pics/BiUMamba_Thesis_V1/Ch01/data_fig1_4_v5/00188/00188_00_count_1_flip0.png",
+    "/Users/xuwen/Downloads/2026-06-papers reference/pics/BiUMamba_Thesis_V1/Ch01/data_fig1_4_v5/00188/00188_00_count_3_flip0.png",
+    "/Users/xuwen/Downloads/2026-06-papers reference/pics/BiUMamba_Thesis_V1/Ch01/data_fig1_4_v5/00188/00188_00_count_6_flip0.png"
+   ]
+  },
+  {
+   "class_dir": "00748",
+   "class_id": "00748",
+   "shape": "snowflake / dendritic radial structure, clearly self-similar and symmetric",
+   "files": [
+    "00748_00_count_1_flip0.png",
+    "00748_00_count_2_flip0.png",
+    "00748_00_count_5_flip0.png"
+   ],
+   "sha256": [
+    "612c4d1d5203e59f6071148af0145cb8d1afa7c58293784efec403f94c61ea97",
+    "a0ad22978022d41af420886d6d52b8ae7ba032ec9c97dbb4cd3082466e39a67f",
+    "0401bddc2776c032dbd661d4c0c80dc87b32dbc3d6de644151ed26713d1c8f7c"
+   ],
+   "nonzero_pixel_fraction": [
+    0.166,
+    0.131,
+    0.125
+   ],
+   "hakusan_original_paths": [
+    "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00748/00748_00_count_1_flip0.png",
+    "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00748/00748_00_count_2_flip0.png",
+    "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00748/00748_00_count_5_flip0.png"
+   ],
+   "hakusan_pretrain_input_256px_gray_paths": [
+    "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00748/00748_00_count_1_flip0.png",
+    "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00748/00748_00_count_2_flip0.png",
+    "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00748/00748_00_count_5_flip0.png"
+   ],
+   "mac_copy_paths": [
+    "/Users/xuwen/Downloads/2026-06-papers reference/pics/BiUMamba_Thesis_V1/Ch01/data_fig1_4_v5/00748/00748_00_count_1_flip0.png",
+    "/Users/xuwen/Downloads/2026-06-papers reference/pics/BiUMamba_Thesis_V1/Ch01/data_fig1_4_v5/00748/00748_00_count_2_flip0.png",
+    "/Users/xuwen/Downloads/2026-06-papers reference/pics/BiUMamba_Thesis_V1/Ch01/data_fig1_4_v5/00748/00748_00_count_5_flip0.png"
+   ]
+  },
+  {
+   "class_dir": "00253",
+   "class_id": "00253",
+   "shape": "maple-leaf-like silhouette, dense",
+   "files": [
+    "00253_00_count_1_flip0.png",
+    "00253_00_count_5_flip0.png",
+    "00253_00_count_8_flip0.png"
+   ],
+   "sha256": [
+    "1d241613a2692a9bc2664bb077bd432465e7c6375ac76475f7d97d3fa637f894",
+    "418e243164b3093beb6902b041c8be1ee41b61cb5d5794509be9719c0c3f6916",
+    "93bf257a9fdf66441b404f18c4dcfc76acea1a5c3e3d42b14d4ac1f30747d920"
+   ],
+   "nonzero_pixel_fraction": [
+    0.197,
+    0.164,
+    0.091
+   ],
+   "hakusan_original_paths": [
+    "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00253/00253_00_count_1_flip0.png",
+    "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00253/00253_00_count_5_flip0.png",
+    "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00253/00253_00_count_8_flip0.png"
+   ],
+   "hakusan_pretrain_input_256px_gray_paths": [
+    "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00253/00253_00_count_1_flip0.png",
+    "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00253/00253_00_count_5_flip0.png",
+    "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00253/00253_00_count_8_flip0.png"
+   ],
+   "mac_copy_paths": [
+    "/Users/xuwen/Downloads/2026-06-papers reference/pics/BiUMamba_Thesis_V1/Ch01/data_fig1_4_v5/00253/00253_00_count_1_flip0.png",
+    "/Users/xuwen/Downloads/2026-06-papers reference/pics/BiUMamba_Thesis_V1/Ch01/data_fig1_4_v5/00253/00253_00_count_5_flip0.png",
+    "/Users/xuwen/Downloads/2026-06-papers reference/pics/BiUMamba_Thesis_V1/Ch01/data_fig1_4_v5/00253/00253_00_count_8_flip0.png"
+   ]
+  }
+ ],
+ "record": {
+  "dataset": {
+   "name": "FractalDB-1k (official release, Kataoka et al.), B_sub300 subset used for our pre-training",
+   "variant": "B_sub300 = 1,000 classes x 300 images (seeded per-class file subset, select_seed 42) = 300,000 images, 90 epochs, seed 42",
+   "not_used": "FractalDB-1k full 1M images (version A), FractalDB-10K",
+   "pretraining_run": "Hakusan job 1185067 (seg0) + resume job 1225389 (seg1); run dir /home/s2530007/BiUMamba/fractaldb1k_official_20261129/runs/pretrain_B_sub300_90ep_seed42_job1185067; pretraining_summary.json: classes=1000, used_sample_count=300000, full_dataset_sample_count=1000000, protocol=fractaldb1k_official_v1, seed=42",
+   "subset_rule": "sorted(random.Random(f'42:{class_dir_name}').sample(range(1000), 300)) over the path-sorted file list of each class (select_per_class() in pretrain_fractaldb1k_resume.py, sha256 b6278a1538ac26f1c16cf73d0a900745dd148d761844556829c6e6a380f2cb3a); all 12 figure images are members of this subset",
+   "original_png": "362x362 RGB, only values {0,127}; Hakusan data_extracted/FractalDB-1k (extracted from FractalDB-1k.tar.gz sha256 1afb2d72187f2fb6fb03fedb782d8b0227e9e050a893c02febc362393754205b, 14,106,156,388 bytes)",
+   "pretrain_input": "Hakusan data256/full: same file names, converted to 256x256 8-bit gray (LANCZOS); the figure uses the original 362 px PNGs"
+  },
+  "paper": {
+   "citation": "H. Kataoka, K. Okayasu, A. Matsumoto, E. Yamagata, R. Yamada, N. Inoue, A. Nakamura, Y. Satoh. Pre-training without Natural Images. ACCV 2020.",
+   "url": "https://openaccess.thecvf.com/content/ACCV2020/papers/Kataoka_Pre-training_without_Natural_Images_ACCV_2020_paper.pdf",
+   "pdf_sha256": "b1f7981a22be44d2a881dd09a01a098018309994cdb2b1e416bac59764a752a2",
+   "pdf_pages": 17,
+   "equation_page": "Section 3.1, printed page 5 (PDF page 5)",
+   "equation_1": "IFS = {X; w_1,...,w_N; p_1,...,p_N}   (1)",
+   "random_iteration": "Select w* from {w_1..w_N} with probability p_i = p(w* = w_i); x_{t+1} = w*(x_t)   (text under Eq. 1)",
+   "equation_2": "w_i(x; theta_i) = [[a_i, b_i],[c_i, d_i]] x + [e_i, f_i]^T,  theta_i = (a_i, b_i, c_i, d_i, e_i, f_i)   (2)   [X = R^2]",
+   "probabilities": "p_i = det(A_i) / sum_j det(A_j), A_i = (a_i, b_i; c_i, d_i)  (Sec 3.2);  FractalDB-1k/10k: N ~ U{2..8}, theta_i ~ U[-1,1]^6",
+   "notation_check": {
+    "paper_matrix_layout": "[[a_i, b_i],[c_i, d_i]] (row-major a,b / c,d)",
+    "requested_matrix_layout": "[[a_i, c_i],[b_i, d_i]]",
+    "match": false,
+    "decision": "Figure follows the paper: A_i = [[a_i, b_i],[c_i, d_i]]",
+    "translation_vector": "The paper does not name the translation vector (just [e_i, f_i]^T) and writes w_i(x)=A x + (e_i,f_i)^T. The requested name b_i for the vector collides with the scalar b_i inside A_i. Figure draws the vector in bold upright (b_i) and scalars in italic; an alternative with t_i is rendered separately (Fig_1_4_FractalDB_Generation_alt_t.*, box only).",
+    "time_index": "Paper writes x_{t+1} = w*(x_t) with w* = w_i chosen with probability p_i; x_{t+1} = A_i x_t + b_i is this with w_i written out"
+   }
+  },
+  "ifs_matrix_order_check": {
+   "official_code": {
+    "repo": "https://github.com/hirokatsukataoka16/FractalDB-Pretrained-ResNet-PyTorch",
+    "commit": "1b8fb9fe7a6f496d4a2acc4ae5e1c1ab1eab0608 (2022-03-24, 'modify bibtex')",
+    "file": "fractal_renderer/ifs_function.py",
+    "file_sha256": "9b31f91c2770976a29139665afde82e90e1ff43533440edebecdc49fb6963323",
+    "lines": {
+     "64": "next_x = prev_x * function[j][\"a\"] + prev_y * function[j][\"b\"] + function[j][\"e\"]",
+     "65": "next_y = prev_x * function[j][\"c\"] + prev_y * function[j][\"d\"] + function[j][\"f\"]"
+    },
+    "caller": "fractal_renderer/make_fractaldb.py lines 77-80: CSV columns 0..6 are passed as a, b, c, d, e, f, proba; weights multiply each parameter (set_param lines 36-47)",
+    "conclusion": "x_new = a*x + b*y + e ; y_new = c*x + d*y + f  =>  A_i = [[a_i, b_i],[c_i, d_i]],  b_i(vector) = [e_i, f_i]^T"
+   },
+   "paper": {
+    "equation_2": "w_i(x; theta_i) = [[a_i, b_i],[c_i, d_i]] x + [e_i, f_i]^T  (Kataoka et al., ACCV 2020, Eq. (2), printed page 5)",
+    "relation": "SAME layout as the official code: top row a_i, b_i; bottom row c_i, d_i."
+   },
+   "earlier_request_layout": "The first Fig 1.4 request wrote A_i = [[a_i, c_i],[b_i, d_i]]. That layout is NOT used by the code or the paper; the figure keeps [[a_i, b_i],[c_i, d_i]] as in v1.",
+   "local_generator_copy": "Mac ~/fdb_cfg_cmp_20261202/make_us_fractaldb.py (our own US-style generator, not the official code) uses P[:, :4].reshape(n, 2, 2), i.e. rows (a,b) and (c,d): consistent with the official order.",
+   "provenance_of_our_fractaldb_1k": {
+    "documented": "Hakusan records: FractalDB-1k.tar.gz downloaded from Google Drive id 1KKqz0H7i_TXFMa2oJtcfry9bmAxyS_SS (Drive file 'FractalDB-1k.tar.gz'), which our plan notes link to the official dataset page https://hirokatsukataoka16.github.io/Pretraining-without-Natural-Images/#dataset. Archive sha256 1afb2d72187f2fb6fb03fedb782d8b0227e9e050a893c02febc362393754205b.",
+    "consistent_with_official_generator": "File names {class}_{weight}_count_{i}_flip{0-3}.png match the official make_fractaldb.py naming (lines 126/147); 362x362 size and stored value 127 for fractal pixels match exe.sh (imagesize=362) and ifs_function.py draw code (127,127,127). Class folders 00000-00999.",
+    "limit": "We did not re-generate images from the CSV parameters, so the link between our archive and this generator code is based on documentation and file format, not on a reproduction."
+   }
+  },
+  "ifs_parameters": {
+   "shown_in_figure": false,
+   "note": "v2 shows only the symbolic formula; parameter values are not drawn (the v2 request does not ask for them).",
+   "official_parameter_csv_found_later": {
+    "where": "official repository https://github.com/hirokatsukataoka16/FractalDB-Pretrained-ResNet-PyTorch , folder data/csv_rate0.2_category1000/csv*/ (1000 files 00000.csv-00999.csv, one per class; 7 columns a,b,c,d,e,f,probability per affine map)",
+    "correction_to_v1_record": "v1 recorded that no per-class IFS parameter files were found on the Mac or Hakusan. That is still true for the Mac and Hakusan, but the official GitHub repository does ship per-class CSV parameter files. They were not used in the figure."
+   }
+  },
+  "title": "Fig 1.4 v5 FractalDB generation - source record (simplified for Chapter 1)",
+  "based_on": "Fig_1_4_FractalDB_Generation_v4; v5 is a simplification requested by Betsy. v1-v4 files are unchanged.",
+  "official_site_check": {
+   "url": "https://hirokatsukataoka16.github.io/Pretraining-without-Natural-Images/",
+   "finding": "The project page shows 'Generated Classes' only inside the paper figure image img/framework.png (a montage of dense, filled fractal thumbnails, one highlighted class with a parameter table) and img/teaser.png (a grid of FractalDB thumbnails). They are figure images without class IDs or links to the CSV files, so the shown classes cannot be tied to FractalDB-1k class IDs or the official CSVs. They were used only as a visual reference and are NOT used in our figure.",
+   "assets_viewed": {
+    "teaser_png_sha256": "fa0e4d1948562396395c0deef7a09c508179e88b8c95c2fd723fa1a26f411c2e",
+    "framework_png_sha256": "74751afce57d5f1a49d881338cee9dfd6198ab588570ba9fad9981eb184ad886"
+   }
+  },
+  "image_selection": {
+   "source": "REAL files from our Hakusan copy of the official FractalDB-1k archive (not re-rendered), the same archive our pre-training used. All 9 files are members of the B_sub300 subset (1,000 classes x 300 images, select seed 42). No FractalDB-1k full / FractalDB-10K / other set is mixed in.",
+   "figure_rows": {
+    "Class 1": "00188",
+    "Class 2": "00748",
+    "Class 3": "00253"
+   },
+   "note": "'Class 1/2/3' are panel row labels only; official class IDs are 00188, 00748, 00253",
+   "review": "One B_sub300 image (weight 00, flip0) of 970 of the 1,000 classes (30 classes have no such file in the subset) was viewed in 10 contact sheets (v3/cand/sheet_0..9.png). Shortlisted spiral, snowflake/dendrite, tree and leaf-like classes (00124, 00188, 00749, 00636, 00748, 00546, 00381, 00136, 00477, 00531, 00253, 00255, 00912, 00913, 00897, 00560, 00569) and compared their sample sets (cand/sl_0..2.png). Tree-like classes 00136/00477 had only 2 usable samples, so they were not used.",
+   "subset_membership": "verified by recomputing sorted(random.Random('42:<class>').sample(range(1000), 300)) over the path-sorted class file list (select_per_class() of pretrain_fractaldb1k_resume.py)",
+   "sample_rule": "per class: the three densest (highest non-zero pixel fraction) flip0 files with weight index 00 in the B_sub300 subset, listed in count order. Same class folder, same weight index, same flip; samples differ in the 'count' index, i.e. the official intra-class variants.",
+   "display": "linear display window 0..127 -> black..white (stored fractal pixels are 127 on a 0 background); pixel data unchanged; PDF embeds images resampled to 600 ppi (bilinear)"
+  },
+  "classes": [
+   {
+    "class_dir": "00188",
+    "class_id": "00188",
+    "shape": "spiral-like (nested spiral lobes), dense and consistent across samples",
+    "files": [
+     "00188_00_count_1_flip0.png",
+     "00188_00_count_3_flip0.png",
+     "00188_00_count_6_flip0.png"
+    ],
+    "sha256": [
+     "1ce816a67d1af8dedaf35b1e8ee9797e651821185b856c4be2e3ff0963c2e203",
+     "cdabf6c7673749c4db293a3d36129058f7e2a638222c6484c10a307f36b0909d",
+     "953f43ecd727883c75a6b6a8af3b6f944fd3fbbeb91a734a0a76dacbde8bc339"
+    ],
+    "nonzero_pixel_fraction": [
+     0.176,
+     0.222,
+     0.315
+    ],
+    "hakusan_original_paths": [
+     "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00188/00188_00_count_1_flip0.png",
+     "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00188/00188_00_count_3_flip0.png",
+     "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00188/00188_00_count_6_flip0.png"
+    ],
+    "hakusan_pretrain_input_256px_gray_paths": [
+     "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00188/00188_00_count_1_flip0.png",
+     "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00188/00188_00_count_3_flip0.png",
+     "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00188/00188_00_count_6_flip0.png"
+    ],
+    "mac_copy_paths": [
+     "/Users/xuwen/Downloads/2026-06-papers reference/pics/BiUMamba_Thesis_V1/Ch01/data_fig1_4_v3/00188/00188_00_count_1_flip0.png",
+     "/Users/xuwen/Downloads/2026-06-papers reference/pics/BiUMamba_Thesis_V1/Ch01/data_fig1_4_v3/00188/00188_00_count_3_flip0.png",
+     "/Users/xuwen/Downloads/2026-06-papers reference/pics/BiUMamba_Thesis_V1/Ch01/data_fig1_4_v3/00188/00188_00_count_6_flip0.png"
+    ]
+   },
+   {
+    "class_dir": "00748",
+    "class_id": "00748",
+    "shape": "snowflake / dendritic radial structure, clearly self-similar and symmetric",
+    "files": [
+     "00748_00_count_1_flip0.png",
+     "00748_00_count_2_flip0.png",
+     "00748_00_count_5_flip0.png"
+    ],
+    "sha256": [
+     "612c4d1d5203e59f6071148af0145cb8d1afa7c58293784efec403f94c61ea97",
+     "a0ad22978022d41af420886d6d52b8ae7ba032ec9c97dbb4cd3082466e39a67f",
+     "0401bddc2776c032dbd661d4c0c80dc87b32dbc3d6de644151ed26713d1c8f7c"
+    ],
+    "nonzero_pixel_fraction": [
+     0.166,
+     0.131,
+     0.125
+    ],
+    "hakusan_original_paths": [
+     "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00748/00748_00_count_1_flip0.png",
+     "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00748/00748_00_count_2_flip0.png",
+     "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00748/00748_00_count_5_flip0.png"
+    ],
+    "hakusan_pretrain_input_256px_gray_paths": [
+     "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00748/00748_00_count_1_flip0.png",
+     "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00748/00748_00_count_2_flip0.png",
+     "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00748/00748_00_count_5_flip0.png"
+    ],
+    "mac_copy_paths": [
+     "/Users/xuwen/Downloads/2026-06-papers reference/pics/BiUMamba_Thesis_V1/Ch01/data_fig1_4_v3/00748/00748_00_count_1_flip0.png",
+     "/Users/xuwen/Downloads/2026-06-papers reference/pics/BiUMamba_Thesis_V1/Ch01/data_fig1_4_v3/00748/00748_00_count_2_flip0.png",
+     "/Users/xuwen/Downloads/2026-06-papers reference/pics/BiUMamba_Thesis_V1/Ch01/data_fig1_4_v3/00748/00748_00_count_5_flip0.png"
+    ]
+   },
+   {
+    "class_dir": "00253",
+    "class_id": "00253",
+    "shape": "maple-leaf-like silhouette, dense",
+    "files": [
+     "00253_00_count_1_flip0.png",
+     "00253_00_count_5_flip0.png",
+     "00253_00_count_8_flip0.png"
+    ],
+    "sha256": [
+     "1d241613a2692a9bc2664bb077bd432465e7c6375ac76475f7d97d3fa637f894",
+     "418e243164b3093beb6902b041c8be1ee41b61cb5d5794509be9719c0c3f6916",
+     "93bf257a9fdf66441b404f18c4dcfc76acea1a5c3e3d42b14d4ac1f30747d920"
+    ],
+    "nonzero_pixel_fraction": [
+     0.197,
+     0.164,
+     0.091
+    ],
+    "hakusan_original_paths": [
+     "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00253/00253_00_count_1_flip0.png",
+     "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00253/00253_00_count_5_flip0.png",
+     "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data_extracted/FractalDB-1k/00253/00253_00_count_8_flip0.png"
+    ],
+    "hakusan_pretrain_input_256px_gray_paths": [
+     "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00253/00253_00_count_1_flip0.png",
+     "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00253/00253_00_count_5_flip0.png",
+     "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/data256/full/00253/00253_00_count_8_flip0.png"
+    ],
+    "mac_copy_paths": [
+     "/Users/xuwen/Downloads/2026-06-papers reference/pics/BiUMamba_Thesis_V1/Ch01/data_fig1_4_v3/00253/00253_00_count_1_flip0.png",
+     "/Users/xuwen/Downloads/2026-06-papers reference/pics/BiUMamba_Thesis_V1/Ch01/data_fig1_4_v3/00253/00253_00_count_5_flip0.png",
+     "/Users/xuwen/Downloads/2026-06-papers reference/pics/BiUMamba_Thesis_V1/Ch01/data_fig1_4_v3/00253/00253_00_count_8_flip0.png"
+    ]
+   }
+  ],
+  "figure_notes": {
+   "v3_changes": [
+    "panel (b) images replaced: Class 1 = 00188 (spiral), Class 2 = 00748 (snowflake), Class 3 = 00253 (leaf-like)",
+    "everything else identical to v2"
+   ],
+   "reason": "Betsy found the v2 panel (b) images sparse/gray/noisy compared with the official 'Generated Classes'; v3 uses denser classes from the same archive.",
+   "caveat": "The official site thumbnails look cleaner because they are different renderings (dense/filled thumbnails); our archive files are point renderings (127-valued dots), so even the densest classes look speckled at high zoom. No images were re-rendered or edited.",
+   "panel_c_configs": "FractalDB-60 (60 x 1,000 = 60,000) and FractalDB-1k subset (1,000 x 300 = 300,000) are our actual experiment configs; the displayed images come from FractalDB-1k B_sub300 only (FractalDB-60 images were not available on the Mac or Hakusan).",
+   "no_results": "no accuracy/loss/downstream results; no training"
+  },
+  "v4_changelog": [
+   "Panel (a): in the top IFS formula, 'i=1,...,N' changed to 'i=1,...,N_k' (N with subscript k = number of transforms of class k), matching N_k in the lower 'Class-Specific IFS Parameters' set. All other formulas unchanged.",
+   "Panel (b): all 9 real FractalDB-1k B_sub300 images kept exactly as in v3 (00188 count 1/3/6, 00748 count 1/2/5, 00253 count 1/5/8), including the darker Class 3 count_8 sample. No brightness change, no enhancement. Labels Class 1/2/3 kept. Files in data_fig1_4_v4/ are byte-identical copies of data_fig1_4_v3/; SHA256 unchanged.",
+   "Panel (c): the connector from panel (b) to panel (c) was a straight horizontal arrow at y=2.55 in (pointing at the 'Class Logits' box). In v4 it is an elbow connector: it leaves the right side of the panel (b) image grid at y=2.55 in, goes right, turns up, and ends with an arrowhead on the left side of the 'Fractal Images' input box. Same colour and line width as before.",
+   "Panel (c) flow unchanged: Fractal Images -> VMamba Encoder -> Classification Head -> Class Logits -> Cross-Entropy Loss. The separate elbow arrow from 'Automatically Generated Class Labels' to Cross-Entropy Loss is unchanged.",
+   "Layout: three-column layout, colours, dataset-size box (FractalDB-60: 60 x 1,000 = 60,000; FractalDB-1k (subset): 1,000 x 300 = 300,000) unchanged. Background pure white; no outer frame or axes spine (checked: all four edge rows/columns of the PNG and of a 600 dpi PDF raster are pure white 255). No figure number or caption inside the image.",
+   "Pixel diff v3 vs v4 PNG: differences only in the panel (a) formula text (N -> N_k) and in the (b)->(c) connector area; the panel (b) image area is pixel-identical."
+  ],
+  "v4_checks": {
+   "image_sha256_match_v3": "all 9 files byte-identical to v3 (cmp) and match the manifest SHA256 values",
+   "legibility_at_16cm": "preview at 16 cm width (A4 text width), 300 dpi: formulas, subscript k, labels and dataset-size text legible",
+   "fonts": "PDF fonts embedded, TrueType (fonttype 42)",
+   "pdf_images": 9
+  },
+  "v5_changelog": [
+   "Panel (a) renamed 'Iterated Function System' -> 'Fractal Image Generation'. Kept only the formula x_{t+1} = A_i x_t + b_i. Added a short symbol key under it: x_t = current point; A_i = linear transformation matrix; b_i = translation vector; x_{t+1} = generated new point (vectors and matrices bold, as in the formula). Removed: the line 'i drawn with probability p_i, i=1,...,N_k', the matrix/vector expansion (A_i and b_i with entries a_i..f_i), and the dashed 'Class-Specific IFS Parameters' box (Theta_k, N_k, 'Each class is defined by a base parameter set.').",
+   "Panel (b) renamed 'Generated Fractal Images' -> 'FractalDB Examples'. The same 9 real FractalDB-1k B_sub300 images are kept (00188 count 1/3/6, 00748 count 1/2/5, 00253 count 1/5/8), byte-identical to v4, same display window, no brightness change or enhancement. Class 1/2/3 labels kept. The 'Automatically Generated Class Labels' box was removed because it only served the arrow to Cross-Entropy Loss.",
+   "Panel (c): kept only Fractal Images -> VMamba Encoder -> Classification Head. Removed Class Logits, Cross-Entropy Loss, the 'Natural-Image-Free Pre-training' label, the labels->loss elbow connector and the v4 elbow connector. Replaced by one straight horizontal arrow from the right side of the panel (b) image grid to the left side of the 'Fractal Images' box (the box is level with the top image row). The small straight arrow from (a) to (b) is kept.",
+   "Removed the FractalDB-60 / FractalDB-1k (subset) dataset-size box from the figure (moved to Chapter 5). The numbers are kept in this record under figure_notes.panel_c_configs and in dataset_sizes_removed_from_figure.",
+   "Layout: three-column layout and colours unchanged; figure height reduced from 4.7 in to 3.45 in (width 8.9 in unchanged) and the content of panels (a) and (c) vertically centred on the image grid. Pure white background, no outer border, no figure number, no caption. DejaVu Sans, pdf.fonttype 42."
+  ],
+  "dataset_sizes_removed_from_figure": {
+   "FractalDB_60": "60 classes x 1,000 images = 60,000 images",
+   "FractalDB_1k_subset": "1,000 classes x 300 images = 300,000 images (B_sub300, the subset used for our pre-training)",
+   "note": "Removed from the figure in v5; to be described in Chapter 5."
+  },
+  "v5_checks": {
+   "image_sha256_match_v4": "all 9 files byte-identical to v4 (cmp) and match the manifest SHA256 values",
+   "legibility_at_16cm": "preview at 16 cm width (A4 text width), 300 dpi, checked visually",
+   "background": "all four edge rows/columns of the PNG and of a 600 dpi PDF raster are pure white (255)",
+   "fonts": "PDF fonts embedded, TrueType (fonttype 42)",
+   "pdf_images": 9
+  }
+ }
+}

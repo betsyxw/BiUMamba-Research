@@ -1,0 +1,74 @@
+{
+ "rule_file": "fig6_8_hakusan_job/CASE_SELECTION_RULE.md",
+ "displayed_seed": 3407,
+ "delta_pos_3407": 25,
+ "delta_pos_42": 27,
+ "n": 46,
+ "cases": [
+  {
+   "role": "Benign, FDB-1k better",
+   "group_id": "group_0064",
+   "sample_id": "benign (64)",
+   "class_name": "benign",
+   "gt_area_px": 17386,
+   "in3407": 0.4818335720796979,
+   "fdb3407": 0.795055077868711,
+   "in42": 0.8635481656168841,
+   "fdb42": 0.8883069427527406,
+   "in3407_hd": 52.856866633082824,
+   "fdb3407_hd": 37.57658845611187
+  },
+  {
+   "role": "Benign, FDB-1k better",
+   "group_id": "group_0238",
+   "sample_id": "benign (345)",
+   "class_name": "benign",
+   "gt_area_px": 390,
+   "in3407": 0.48982188295165396,
+   "fdb3407": 0.721608040201005,
+   "in42": 0.28493894165535955,
+   "fdb42": 0.797938144329897,
+   "in3407_hd": 51.681707379544996,
+   "fdb3407_hd": 11.505814066471062
+  },
+  {
+   "role": "Malignant, FDB-1k better",
+   "group_id": "group_0450",
+   "sample_id": "malignant (164)",
+   "class_name": "malignant",
+   "gt_area_px": 24218,
+   "in3407": 0.6673320206079897,
+   "fdb3407": 0.7234409276089,
+   "in42": 0.8327728247376143,
+   "fdb42": 0.8372179231731616,
+   "in3407_hd": 64.33036833293905,
+   "fdb3407_hd": 59.42767797163112
+  },
+  {
+   "role": "Hard case: ImageNet better",
+   "group_id": "group_0451",
+   "sample_id": "malignant (165)",
+   "class_name": "malignant",
+   "gt_area_px": 13890,
+   "in3407": 0.884480324367375,
+   "fdb3407": 0.661838987975504,
+   "in42": 0.8538513160838118,
+   "fdb42": 0.8367788461538461,
+   "in3407_hd": 19.964408626183463,
+   "fdb3407_hd": 37.557946158318146
+  },
+  {
+   "role": "Hard case: both struggle",
+   "group_id": "group_0061",
+   "sample_id": "benign (61)",
+   "class_name": "benign",
+   "gt_area_px": 1606,
+   "in3407": 0.0,
+   "fdb3407": 0.0,
+   "in42": 0.0,
+   "fdb42": 0.0,
+   "in3407_hd": 315.3696244092002,
+   "fdb3407_hd": 74.03104787347428
+  }
+ ]
+}

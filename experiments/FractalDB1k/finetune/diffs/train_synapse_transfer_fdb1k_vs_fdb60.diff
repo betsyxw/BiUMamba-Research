@@ -1,0 +1,27 @@
+--- reference_fdb60/train_synapse_transfer.py	2026-11-27 10:41:25.997172000 +0900
++++ train_synapse_transfer_fdb1k.py	2026-12-07 11:30:36.761909000 +0900
+@@ -99,7 +99,7 @@
+ 
+ def main() -> None:
+     parser = argparse.ArgumentParser()
+-    parser.add_argument("--condition", choices=["scratch", "imagenet", "fractaldb60"], required=True)
++    parser.add_argument("--condition", choices=["scratch", "imagenet", "fractaldb60", "fractaldb1k_B_sub300"], required=True)
+     parser.add_argument("--epochs", type=int, choices=[300], default=300)
+     parser.add_argument("--seed", type=int, choices=[42, 3407, 2026], default=42)
+     parser.add_argument("--work-dir", type=Path, required=True)
+@@ -107,6 +107,7 @@
+     parser.add_argument("--protocol-dir", type=Path, default=Path("research/protocols/synapse_v2"))
+     parser.add_argument("--imagenet-checkpoint", type=Path)
+     parser.add_argument("--fractaldb60-checkpoint", type=Path)
++    parser.add_argument("--fractaldb1k-checkpoint", type=Path)
+     parser.add_argument("--audit-only", action="store_true")
+     args = parser.parse_args()
+ 
+@@ -141,6 +142,7 @@
+         "scratch": None,
+         "imagenet": args.imagenet_checkpoint,
+         "fractaldb60": args.fractaldb60_checkpoint,
++        "fractaldb1k_B_sub300": args.fractaldb1k_checkpoint,
+     }[args.condition]
+     initialization_audit = load_audited_initialization(model, args.condition, source_path)
+     (args.work_dir / "initialization_audit.json").write_text(
