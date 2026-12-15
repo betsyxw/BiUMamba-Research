@@ -1,0 +1,23 @@
+{
+  "rule": "max 3-seed mean val Dice, then min mean HD95, then smaller N",
+  "grid": [
+    10,
+    25,
+    50,
+    100,
+    200,
+    400
+  ],
+  "selection": {
+    "E1": {
+      "selected_variant": "rm_lt10",
+      "dice_mean": 0.8129692479390439,
+      "hd95_px_mean": 28.038125007252905
+    },
+    "E2_modify_2": {
+      "selected_variant": "rm_lt50",
+      "dice_mean": 0.7859063122185989,
+      "hd95_px_mean": 30.098254638304805
+    }
+  }
+}

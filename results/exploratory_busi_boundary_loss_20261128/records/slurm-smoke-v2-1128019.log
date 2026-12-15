@@ -1,0 +1,23 @@
+node=spcc-cld-07 start=2026-11-28T11:17:08+09:00 job=1128019
+16
+=== STEP 1: unit tests ===
+PASS sdm_inside_nonpositive -4.0
+PASS sdm_outside_positive 1.0
+PASS sdm_inner_boundary_zero 
+PASS sdm_center_value -4.0
+PASS sdm_empty_mask_zero 
+PASS surface_perfect_lt_zero_and_shifted {'perfect': -0.1171875, 'zero': 0.0, 'shifted': 0.087890625}
+PASS empty_gt_sample_skipped {'with_empty': 3.388803720474243, 'only_pos': 3.388803720474243}
+PASS all_empty_batch_zero 0.0
+PASS combined_loss_grad_finite {'loss': 2.623528003692627, 'grad_norm': 0.8715805411338806}
+PASS alpha_schedule [0.01, 0.02, 0.5, 0.99, 0.99, 0.99]
+PASS train_items 371
+PASS real_sdm_sign_consistent {'pos_index': 0, 'class': 'benign'}
+PASS real_normal_sdm_zero {'norm_index': 320}
+UNIT_TESTS PASS
+=== STEP 2: CPU forward+backward, batch 1, 1 iteration ===
+pretrained_load_counts [117, 91] PASS
+FWD_BWD {"pretrained_load_counts": [117, 91], "pretrained_load_ok": true, "batch_size": 1, "iterations": 1, "scan_fusion": "grouped_2d_bidirectional_sum", "alpha": 0.01, "loss": 2.013627290725708, "loss_finite": true, "terms": {"region": 1.641658902168274, "surface": 38.838504791259766, "alpha": 0.01}, "grad_norm": 3.1201367378234863, "gradients_finite": true, "output_shape": [1, 1, 224, 224], "output_finite": true, "seconds": 1355.7226531021297, "pass": true}
+FWD_BWD PASS
+OVERALL PASS
+end=2026-11-28T11:40:23+09:00 exit=0

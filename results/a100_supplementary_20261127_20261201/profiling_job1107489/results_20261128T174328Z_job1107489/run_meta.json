@@ -1,0 +1,66 @@
+{
+  "script": "/home/s2530007/BiUMamba/profiling_20261127/profile_scan_models.py",
+  "script_sha256": "28da864dd50aafe4651172a8f2c7d4cad3d119eee599eaf27a639894a1452541",
+  "started_utc": "20261128T174328Z",
+  "started_jst": "2026-11-29 02:43:28 JST",
+  "host": "spcc-a100g01",
+  "slurm_job_id": "1107489",
+  "python": "3.8.20",
+  "torch": "1.13.0+cu117",
+  "torch_cuda": "11.7",
+  "cudnn": 8500,
+  "tf32_matmul": false,
+  "tf32_cudnn": true,
+  "cudnn_benchmark": false,
+  "gpu_name": "NVIDIA A100-PCIE-40GB",
+  "gpu_capability": [
+    8,
+    0
+  ],
+  "nvidia_smi": "NVIDIA A100-PCIE-40GB, GPU-343b242e-d8b4-48f8-fbe7-9a7ade16ae30, 40960 MiB, 575.57.08, 1410 MHz, 210 MHz",
+  "repo": "/JOBs/tmpdir/slurm_1107489_s2530007/repo",
+  "vmamba_sha256": "8df30e72eab091e6f84fd294925da6edabbd3f2cb51f312a09332a6848129213",
+  "vmunet_sha256": "535e86b8947157a81c21cf6c7022c8df2efe61f2b71a4c90021eb866298f6fcb",
+  "args": {
+    "repo": "/JOBs/tmpdir/slurm_1107489_s2530007/repo",
+    "out_root": "/home/s2530007/BiUMamba/profiling_20261127",
+    "tag": "",
+    "models": "all",
+    "include_narrow": true,
+    "precisions": "fp32,amp",
+    "warmup": 50,
+    "iters": 200,
+    "prof_iters": 10,
+    "train_memory": true,
+    "train_batch": 32,
+    "train_iters": 5,
+    "no_dataparallel": false,
+    "pretrained": null,
+    "device": "cuda",
+    "selftest": false
+  },
+  "protocol": {
+    "input_inference": "1x3x224x224 random normal (seed 42), eval mode, torch.no_grad",
+    "num_classes": 9,
+    "depths": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "depths_decoder": [
+      2,
+      2,
+      2,
+      1
+    ],
+    "drop_path_rate": 0.2,
+    "init": "random (seed 42)",
+    "amp": "torch.autocast(cuda, float16) in 'amp' rows; 'fp32' rows have autocast off (frozen training config amp=False)",
+    "latency": "per-iteration synchronize; CUDA-event time and wall time both reported",
+    "profiler": "torch.profiler CPU+CUDA, 10 forwards after warm-up; durations inflated by profiler overhead -> use for shares/counts, not for absolute latency",
+    "train_memory": "fwd+bwd+AdamW, fp32, random 32x1x224x224, DataParallel(1 GPU) wrapper as in training"
+  },
+  "mamba_ssm": "1.0.1",
+  "finished_utc": "20261128T174613Z"
+}

@@ -1,0 +1,44 @@
+{
+  "best_validation_dice": 0.7652988875433253,
+  "best_validation_epoch": 202,
+  "best_validation_hd95_voxels": 8.74824391137263,
+  "condition": "fractaldb1k_B_sub300",
+  "cuda_device": "NVIDIA A100-PCIE-40GB",
+  "epochs": 300,
+  "experiment_role": "exploratory_single_seed_transfer_initialization_comparison",
+  "initialization_audit": {
+    "checkpoint": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/runs/pretrain_B_sub300_90ep_seed42_job1185067/pretrain/fractaldb1k_vmamba_encoder_epoch90.pth",
+    "checkpoint_sha256": "fbfb77ff54e0159c37b4cb33abdbe980f7e55f3c5e40e8c2e4ab119f41f262a0",
+    "condition": "fractaldb1k_B_sub300",
+    "matched_encoder_parameters": 13752480,
+    "matched_encoder_stage_tensors": {
+      "0": 29,
+      "1": 29,
+      "2": 29,
+      "3": 26
+    },
+    "matched_encoder_tensors": 117,
+    "mirrored_decoder_parameters": 12088512,
+    "mirrored_decoder_tensors": 91,
+    "source_tensor_count": 117
+  },
+  "mean_epoch_total_seconds": 94.76566967112322,
+  "model_reference": "E2_modify_2_grouped_2d_bidirectional_sum",
+  "parameter_count": 27427761,
+  "peak_gpu_allocated_bytes": 9849143808,
+  "peak_gpu_reserved_bytes": 10531897344,
+  "protocol": "synapse_transfer_initialization_v1",
+  "protocol_hashes": {
+    "/JOBs/tmpdir/slurm_1228678_s2530007/repo/research/protocols/synapse_v2/SEEDS.txt": "0b7c9332262469c3c6186f886765a6f23b948d9a9edb98280955515c378775e7",
+    "/JOBs/tmpdir/slurm_1228678_s2530007/repo/research/protocols/synapse_v2/TRAINING_CONFIG.json": "7fcda0102d2ea29697d176a266fa14149d9b848618d2ad64f30c478bf75a05e3",
+    "/JOBs/tmpdir/slurm_1228678_s2530007/repo/research/protocols/synapse_v2/frozen_augmentation.py": "d7ddcf526f7acf71289ac855c817f29cbc64fc8130318447654bd50f7a6752e4",
+    "/JOBs/tmpdir/slurm_1228678_s2530007/repo/research/protocols/synapse_v2/splits/test_cases.txt": "6976606c015c8bd4188faf6ee3d120fd8a481f260ec940e8a2ad90706967cab3",
+    "/JOBs/tmpdir/slurm_1228678_s2530007/repo/research/protocols/synapse_v2/splits/train_cases.txt": "feae1ec76b7bbfcd9a64697172ad8da4adb8dc2434cce15ab19c1447321ea584",
+    "/JOBs/tmpdir/slurm_1228678_s2530007/repo/research/protocols/synapse_v2/splits/validation_cases.txt": "e06d82c762120ff420a4975193cc01456cba19eb1e25e6aace6aa692ecd6d1f1"
+  },
+  "run_started_unix": 1797093133.8101819,
+  "seed": 42,
+  "test_access_during_training": false,
+  "torch_version": "1.13.0+cu117",
+  "total_training_and_validation_seconds": 29387.203684356064
+}

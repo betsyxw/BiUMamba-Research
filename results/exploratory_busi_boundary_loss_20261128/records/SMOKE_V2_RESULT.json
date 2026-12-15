@@ -1,0 +1,112 @@
+{
+  "unit_tests": {
+    "sdm_inside_nonpositive": {
+      "pass": true,
+      "info": -4.0
+    },
+    "sdm_outside_positive": {
+      "pass": true,
+      "info": 1.0
+    },
+    "sdm_inner_boundary_zero": {
+      "pass": true,
+      "info": null
+    },
+    "sdm_center_value": {
+      "pass": true,
+      "info": -4.0
+    },
+    "sdm_empty_mask_zero": {
+      "pass": true,
+      "info": null
+    },
+    "surface_perfect_lt_zero_and_shifted": {
+      "pass": true,
+      "info": {
+        "perfect": -0.1171875,
+        "zero": 0.0,
+        "shifted": 0.087890625
+      }
+    },
+    "empty_gt_sample_skipped": {
+      "pass": true,
+      "info": {
+        "with_empty": 3.388803720474243,
+        "only_pos": 3.388803720474243
+      }
+    },
+    "all_empty_batch_zero": {
+      "pass": true,
+      "info": 0.0
+    },
+    "combined_loss_grad_finite": {
+      "pass": true,
+      "info": {
+        "loss": 2.623528003692627,
+        "grad_norm": 0.8715805411338806
+      }
+    },
+    "alpha_schedule": {
+      "pass": true,
+      "info": [
+        0.01,
+        0.02,
+        0.5,
+        0.99,
+        0.99,
+        0.99
+      ]
+    },
+    "train_items": {
+      "pass": true,
+      "info": 371
+    },
+    "real_sdm_sign_consistent": {
+      "pass": true,
+      "info": {
+        "pos_index": 0,
+        "class": "benign"
+      }
+    },
+    "real_normal_sdm_zero": {
+      "pass": true,
+      "info": {
+        "norm_index": 320
+      }
+    },
+    "overall_pass": true,
+    "pos_index": 0,
+    "norm_index": 320
+  },
+  "forward_backward": {
+    "pretrained_load_counts": [
+      117,
+      91
+    ],
+    "pretrained_load_ok": true,
+    "batch_size": 1,
+    "iterations": 1,
+    "scan_fusion": "grouped_2d_bidirectional_sum",
+    "alpha": 0.01,
+    "loss": 2.013627290725708,
+    "loss_finite": true,
+    "terms": {
+      "region": 1.641658902168274,
+      "surface": 38.838504791259766,
+      "alpha": 0.01
+    },
+    "grad_norm": 3.1201367378234863,
+    "gradients_finite": true,
+    "output_shape": [
+      1,
+      1,
+      224,
+      224
+    ],
+    "output_finite": true,
+    "seconds": 1355.7226531021297,
+    "pass": true
+  },
+  "overall_pass": true,
+  "finished_jst": "2026-11-28T11:40:20+0900"
+}

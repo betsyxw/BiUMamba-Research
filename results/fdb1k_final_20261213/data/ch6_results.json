@@ -1,0 +1,409 @@
+{
+ "acdc": {
+  "100": {
+   "fractaldb1k": {
+    "2026": {
+     "best_epoch": 268,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1228689,
+     "test_dice": 0.9049158764139179,
+     "test_hd95_mm": 2.8533247408901343,
+     "test_nsd_1mm": 0.9062203004624182,
+     "val_dice": 0.8928995939417607,
+     "val_hd95_mm": 2.974886588502674
+    },
+    "3407": {
+     "best_epoch": 225,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1228684,
+     "test_dice": 0.8979854987382248,
+     "test_hd95_mm": 4.165612666345841,
+     "test_nsd_1mm": 0.89581335536809,
+     "val_dice": 0.8897783480772997,
+     "val_hd95_mm": 2.989203354476491
+    },
+    "42": {
+     "best_epoch": 244,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1228679,
+     "test_dice": 0.9021348395646852,
+     "test_hd95_mm": 3.297299171880941,
+     "test_nsd_1mm": 0.9005357109486325,
+     "val_dice": 0.8900514351505991,
+     "val_hd95_mm": 3.11578038155996
+    }
+   },
+   "fractaldb60": {
+    "2026": {
+     "best_epoch": 275,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1144978,
+     "test_dice": 0.9047798172968001,
+     "test_hd95_mm": 2.796472078820537,
+     "test_nsd_1mm": 0.9041042661359634,
+     "val_dice": 0.8897322476302872,
+     "val_hd95_mm": 2.921071666016472
+    },
+    "3407": {
+     "best_epoch": 276,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1144975,
+     "test_dice": 0.8980861543912256,
+     "test_hd95_mm": 3.3920023252660854,
+     "test_nsd_1mm": 0.8910323153234945,
+     "val_dice": 0.8906386444892789,
+     "val_hd95_mm": 2.989056700437942
+    }
+   },
+   "imagenet": {
+    "2026": {
+     "best_epoch": 275,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1144977,
+     "test_dice": 0.9068790567854244,
+     "test_hd95_mm": 3.350704877349633,
+     "test_nsd_1mm": 0.9078384658338873,
+     "val_dice": 0.8981476633319826,
+     "val_hd95_mm": 2.7565015442798315
+    },
+    "3407": {
+     "best_epoch": 126,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1144974,
+     "test_dice": 0.905784402194621,
+     "test_hd95_mm": 2.949901026591682,
+     "test_nsd_1mm": 0.9062322789591598,
+     "val_dice": 0.9018598182009888,
+     "val_hd95_mm": 2.5905155752974998
+    }
+   },
+   "scratch": {
+    "2026": {
+     "best_epoch": 279,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1144976,
+     "test_dice": 0.9034027209695829,
+     "test_hd95_mm": 3.5487501099830063,
+     "test_nsd_1mm": 0.9067031451478771,
+     "val_dice": 0.893810094834988,
+     "val_hd95_mm": 2.7401819747626317
+    },
+    "3407": {
+     "best_epoch": 256,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1144973,
+     "test_dice": 0.9001509963774499,
+     "test_hd95_mm": 3.5600505099099906,
+     "test_nsd_1mm": 0.900065794004476,
+     "val_dice": 0.8925310809582294,
+     "val_hd95_mm": 2.93350349852731
+    }
+   }
+  },
+  "25": {
+   "fractaldb1k": {
+    "2026": {
+     "best_epoch": 270,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1228691,
+     "test_dice": 0.8748070434722054,
+     "test_hd95_mm": 5.072001339902132,
+     "test_nsd_1mm": 0.8542528517978182,
+     "val_dice": 0.8675190825137445,
+     "val_hd95_mm": 4.274722435199961
+    },
+    "3407": {
+     "best_epoch": 262,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1228686,
+     "test_dice": 0.8712774670884603,
+     "test_hd95_mm": 5.244684313064021,
+     "test_nsd_1mm": 0.8475067231721393,
+     "val_dice": 0.8644188958454818,
+     "val_hd95_mm": 4.475374700247487
+    },
+    "42": {
+     "best_epoch": 250,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1228681,
+     "test_dice": 0.8761129102560354,
+     "test_hd95_mm": 5.444146842010049,
+     "test_nsd_1mm": 0.8563444106644345,
+     "val_dice": 0.864512671489328,
+     "val_hd95_mm": 3.9333175651154995
+    }
+   }
+  },
+  "50": {
+   "fractaldb1k": {
+    "2026": {
+     "best_epoch": 251,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1228690,
+     "test_dice": 0.8912552071609312,
+     "test_hd95_mm": 4.185719060420956,
+     "test_nsd_1mm": 0.8842763841675789,
+     "val_dice": 0.883643517546073,
+     "val_hd95_mm": 3.7066494103875556
+    },
+    "3407": {
+     "best_epoch": 266,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1228685,
+     "test_dice": 0.8918939053303422,
+     "test_hd95_mm": 3.5028347812846525,
+     "test_nsd_1mm": 0.8841862559949432,
+     "val_dice": 0.8780087740235961,
+     "val_hd95_mm": 3.9834513671694096
+    },
+    "42": {
+     "best_epoch": 225,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1228680,
+     "test_dice": 0.8834188216998825,
+     "test_hd95_mm": 4.714465047292619,
+     "test_nsd_1mm": 0.8710104070715228,
+     "val_dice": 0.8771362277776239,
+     "val_hd95_mm": 3.374204832478135
+    }
+   },
+   "fractaldb60": {
+    "2026": {
+     "best_epoch": 279,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1108383,
+     "test_dice": 0.8851839688904061,
+     "test_hd95_mm": 5.102103882992451,
+     "test_nsd_1mm": 0.871660629609266,
+     "val_dice": 0.8777477404700894,
+     "val_hd95_mm": 3.674639116421219
+    },
+    "3407": {
+     "best_epoch": 273,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1108380,
+     "test_dice": 0.887593440767812,
+     "test_hd95_mm": 4.133067291562525,
+     "test_nsd_1mm": 0.875663508966639,
+     "val_dice": 0.8751922323507371,
+     "val_hd95_mm": 3.691433519533677
+    }
+   },
+   "imagenet": {
+    "2026": {
+     "best_epoch": 241,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1108382,
+     "test_dice": 0.89624573406489,
+     "test_hd95_mm": 3.7357170739601524,
+     "test_nsd_1mm": 0.8903137136306626,
+     "val_dice": 0.8911160802447368,
+     "val_hd95_mm": 2.8126650752871414
+    },
+    "3407": {
+     "best_epoch": 116,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1108379,
+     "test_dice": 0.9006507865848143,
+     "test_hd95_mm": 3.5678736981167103,
+     "test_nsd_1mm": 0.8982926336125653,
+     "val_dice": 0.8928945046557638,
+     "val_hd95_mm": 2.759691698650132
+    }
+   },
+   "scratch": {
+    "2026": {
+     "best_epoch": 179,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1108381,
+     "test_dice": 0.8808488833108427,
+     "test_hd95_mm": 4.970417476363291,
+     "test_nsd_1mm": 0.8655550753159144,
+     "val_dice": 0.8739356814612752,
+     "val_hd95_mm": 5.514692138484361
+    },
+    "3407": {
+     "best_epoch": 269,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1108378,
+     "test_dice": 0.853713165283422,
+     "test_hd95_mm": 5.987913742950096,
+     "test_nsd_1mm": 0.8379804542974822,
+     "val_dice": 0.8428492175433355,
+     "val_hd95_mm": 4.82093087242809
+    }
+   }
+  }
+ },
+ "busi": {
+  "val": {
+   "fractaldb1k": {
+    "2026": {
+     "benign_dice": 0.7756558339305948,
+     "best_epoch": 68,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1228692,
+     "malignant_dice": 0.7786451542765322,
+     "n_normal": 7,
+     "n_pos": 46,
+     "val_dice": 0.7766955975291817,
+     "val_hd95_px": 34.03641378465366
+    },
+    "3407": {
+     "benign_dice": 0.8049870387248655,
+     "best_epoch": 213,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1228687,
+     "malignant_dice": 0.7369830901567322,
+     "n_normal": 7,
+     "n_pos": 46,
+     "val_dice": 0.7813334913968192,
+     "val_hd95_px": 23.252711786106623
+    },
+    "42": {
+     "benign_dice": 0.7851562206682063,
+     "best_epoch": 163,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1228682,
+     "malignant_dice": 0.7514032595224669,
+     "n_normal": 7,
+     "n_pos": 46,
+     "val_dice": 0.7734160602696885,
+     "val_hd95_px": 34.957205834321265
+    }
+   },
+   "imagenet": {
+    "2026": {
+     "benign_dice": 0.8474120722352186,
+     "best_epoch": 40,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1145352,
+     "malignant_dice": 0.778768702095276,
+     "n_normal": 7,
+     "n_pos": 46,
+     "val_dice": 0.8235361174039342,
+     "val_hd95_px": 22.755351338060276
+    },
+    "3407": {
+     "benign_dice": 0.7775526249684958,
+     "best_epoch": 262,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1145351,
+     "malignant_dice": 0.7309856174264049,
+     "n_normal": 7,
+     "n_pos": 46,
+     "val_dice": 0.7613554049538556,
+     "val_hd95_px": 36.99168732485364
+    },
+    "42": {
+     "benign_dice": 0.7328523310221634,
+     "best_epoch": 210,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1145350,
+     "malignant_dice": 0.7512666348103746,
+     "n_normal": 7,
+     "n_pos": 46,
+     "val_dice": 0.7392573062528456,
+     "val_hd95_px": 38.49770623498165
+    }
+   }
+  }
+ },
+ "pending": [],
+ "synapse": {
+  "val": {
+   "fractaldb1k": {
+    "2026": {
+     "best_epoch": 242,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1228688,
+     "val_dice": 0.7460532579197687,
+     "val_hd95_vox": 10.890008934253386
+    },
+    "3407": {
+     "best_epoch": 191,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1228683,
+     "val_dice": 0.7545551756232107,
+     "val_hd95_vox": 11.494136629567489
+    },
+    "42": {
+     "best_epoch": 202,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1228678,
+     "val_dice": 0.7652988875433253,
+     "val_hd95_vox": 8.74824391137263
+    }
+   },
+   "fractaldb60": {
+    "2026": {
+     "best_epoch": 233,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1107926,
+     "val_dice": 0.75447625469486,
+     "val_hd95_vox": 17.364345421756205
+    },
+    "3407": {
+     "best_epoch": 191,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1107923,
+     "val_dice": 0.7694366910663832,
+     "val_hd95_vox": 12.078669336008275
+    },
+    "42": {
+     "best_epoch": 189,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 903186,
+     "val_dice": 0.7649205460945256,
+     "val_hd95_vox": 13.946326560335795
+    }
+   },
+   "imagenet": {
+    "2026": {
+     "best_epoch": 258,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1107925,
+     "val_dice": 0.7657001572073558,
+     "val_hd95_vox": 11.34458935396944
+    },
+    "3407": {
+     "best_epoch": 211,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1107922,
+     "val_dice": 0.7856466701677376,
+     "val_hd95_vox": 11.793879485148937
+    },
+    "42": {
+     "best_epoch": 270,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 903185,
+     "val_dice": 0.808426255565034,
+     "val_hd95_vox": 8.352722314444481
+    }
+   },
+   "scratch": {
+    "2026": {
+     "best_epoch": 257,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1107924,
+     "val_dice": 0.7416562321937713,
+     "val_hd95_vox": 14.88539619317855
+    },
+    "3407": {
+     "best_epoch": 273,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 1107921,
+     "val_dice": 0.7079096829902543,
+     "val_hd95_vox": 14.628294401892779
+    },
+    "42": {
+     "best_epoch": 262,
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "job": 903184,
+     "val_dice": 0.7960094217532465,
+     "val_hd95_vox": 5.9090975785321
+    }
+   }
+  }
+ }
+}

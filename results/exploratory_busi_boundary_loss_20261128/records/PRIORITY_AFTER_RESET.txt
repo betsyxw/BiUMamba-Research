@@ -1,0 +1,10 @@
+AFTER RESET 2026-11-29 09:26:12 JST
+     JOBID                   NAME    STATE   PRIORITY   NICE     NODELIST(REASON)           START_TIME
+   1082046  biu-p2-g4-paired-3407  PENDING      26477      0               (None)  2026-12-01T03:41:38
+   1082047  biu-p2-g4-paired-2026  PENDING      26477      0               (None)  2026-12-01T03:41:38
+   1107921  syn-xfer-scratch-3407  PENDING      26210      0               (None)  2026-12-01T03:41:38
+   1107922 syn-xfer-imagenet-3407  PENDING      26210      0               (None)  2026-12-01T03:41:38
+   1107923 syn-xfer-fractaldb60-3  PENDING      26210      0               (None)  2026-12-01T03:41:38
+   1107924  syn-xfer-scratch-2026  PENDING      26210      0               (None)  2026-12-01T03:41:38
+   1107925 syn-xfer-imagenet-2026  PENDING      26210      0               (None)  2026-12-01T03:41:38
+   1107926 syn-xfer-fractaldb60-2  PENDING      26210      0               (None)  2026-12-01T03:41:38

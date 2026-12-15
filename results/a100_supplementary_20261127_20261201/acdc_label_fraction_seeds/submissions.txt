@@ -1,0 +1,21 @@
+# submitted 2026-11-27 11:14:16 JST from /home/s2530007/BiUMamba/acdc_label_fraction_seeds_20261127/run_acdc_label_fraction.slurm (approval pt16u)
+fraction=50 condition=scratch seed=3407 job_id=1108378
+fraction=50 condition=imagenet seed=3407 job_id=1108379
+fraction=50 condition=fractaldb60 seed=3407 job_id=1108380
+fraction=50 condition=scratch seed=2026 job_id=1108381
+fraction=50 condition=imagenet seed=2026 job_id=1108382
+fraction=50 condition=fractaldb60 seed=2026 job_id=1108383
+# STOPPED: 7th sbatch (fraction=50 done; next fraction=100 condition=scratch seed=3407) failed: sbatch: error: QOSMaxSubmitJobPerUserLimit at 2026-11-27 11:14:27 JST. Remaining 6 jobs (100%) NOT submitted.
+fraction=100 condition=scratch seed=3407 job_id=1144973
+fraction=100 condition=imagenet seed=3407 job_id=1144974
+fraction=100 condition=fractaldb60 seed=3407 job_id=1144975
+fraction=100 condition=scratch seed=2026 job_id=1144976
+fraction=100 condition=imagenet seed=2026 job_id=1144977
+fraction=100 condition=fractaldb60 seed=2026 job_id=1144978
+# Recorded 2026-11-29 09:28 JST. Ran submit_remaining_100pct.sh once (approval 09:27 JST). Pre-check: 8/20 GPU-1A (2 RUNNING: 1082046/1082047 started 09:26; 6 PENDING synapse). No --nice. Post-check: 14/20 GPU-1A (2 running, 12 pending). ImageNet A100 rerun and stage-1 PA/PC/B0/BA/BC were not submitted. Existing jobs untouched.
+# fraction=100 condition=scratch     seed=3407 job_id=1144973 submitted=2026-11-29 09:28:44 JST TimeLimit=04:00:00 Nice=0 StartTime=Unknown (squeue --start N/A, Reason=QOSMaxJobsPerUserLimit) Priority=16477
+# fraction=100 condition=imagenet    seed=3407 job_id=1144974 submitted=2026-11-29 09:28:45 JST TimeLimit=04:00:00 Nice=0 StartTime=Unknown (squeue --start N/A, Reason=QOSMaxJobsPerUserLimit) Priority=16477
+# fraction=100 condition=fractaldb60 seed=3407 job_id=1144975 submitted=2026-11-29 09:28:45 JST TimeLimit=04:00:00 Nice=0 StartTime=Unknown (squeue --start N/A, Reason=QOSMaxJobsPerUserLimit) Priority=16477
+# fraction=100 condition=scratch     seed=2026 job_id=1144976 submitted=2026-11-29 09:28:45 JST TimeLimit=04:00:00 Nice=0 StartTime=Unknown (squeue --start N/A, Reason=QOSMaxJobsPerUserLimit) Priority=16477
+# fraction=100 condition=imagenet    seed=2026 job_id=1144977 submitted=2026-11-29 09:28:45 JST TimeLimit=04:00:00 Nice=0 StartTime=Unknown (squeue --start N/A, Reason=QOSMaxJobsPerUserLimit) Priority=16477
+# fraction=100 condition=fractaldb60 seed=2026 job_id=1144978 submitted=2026-11-29 09:28:45 JST TimeLimit=04:00:00 Nice=0 StartTime=Unknown (squeue --start N/A, Reason=QOSMaxJobsPerUserLimit) Priority=16477

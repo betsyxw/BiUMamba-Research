@@ -1,0 +1,16 @@
+{
+  "checkpoint": "/home/s2530007/BiUMamba/repos/E2_modify_2_synapse_v2_exec/pre_trained_weights/vmamba_small_e238_ema.pth",
+  "checkpoint_sha256": "d73b47f4e1ef6d21b103a6555d04363ba0939b775770ae659956cd4d2503ad39",
+  "condition": "imagenet",
+  "matched_encoder_parameters": 13752480,
+  "matched_encoder_stage_tensors": {
+    "0": 29,
+    "1": 29,
+    "2": 29,
+    "3": 26
+  },
+  "matched_encoder_tensors": 117,
+  "mirrored_decoder_parameters": 12088512,
+  "mirrored_decoder_tensors": 91,
+  "source_tensor_count": 446
+}

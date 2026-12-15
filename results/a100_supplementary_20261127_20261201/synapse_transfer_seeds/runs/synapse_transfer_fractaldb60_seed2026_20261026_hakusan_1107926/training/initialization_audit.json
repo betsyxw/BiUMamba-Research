@@ -1,0 +1,16 @@
+{
+  "checkpoint": "/home/s2530007/BiUMamba/checkpoints/fractaldb60_vmamba_encoder_epoch90.pth",
+  "checkpoint_sha256": "ba5d60a0b4f260b28f3acc5726c31706b2ce4c67f7adcfc48a209fc807a07c37",
+  "condition": "fractaldb60",
+  "matched_encoder_parameters": 13752480,
+  "matched_encoder_stage_tensors": {
+    "0": 29,
+    "1": 29,
+    "2": 29,
+    "3": 26
+  },
+  "matched_encoder_tensors": 117,
+  "mirrored_decoder_parameters": 12088512,
+  "mirrored_decoder_tensors": 91,
+  "source_tensor_count": 117
+}

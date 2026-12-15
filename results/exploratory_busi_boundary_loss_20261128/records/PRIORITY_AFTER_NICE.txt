@@ -1,0 +1,21 @@
+AFTER2 2026-11-28 11:48:42
+     JOBID                   NAME    STATE   PRIORITY   NICE     NODELIST(REASON)          SUBMIT_TIME
+   1082045    biu-p2-g4-paired-42  RUNNING      26628      0         spcc-a100g01  2026-11-25T19:38:45
+   1082044  biu-p2-g4-single-2026  RUNNING      26628      0         spcc-a100g06  2026-11-25T19:38:45
+   1128383          busi-bl-e2-42  PENDING      16553      0 (QOSMaxJobsPerUserLi  2026-11-28T11:45:51
+   1082047  biu-p2-g4-paired-2026  PENDING      14553  12000               (None)  2026-11-25T19:38:45
+   1082046  biu-p2-g4-paired-3407  PENDING      14553  12000               (None)  2026-11-25T19:38:45
+   1107489            biu-profile  PENDING       9894  12000               (None)  2026-11-27T10:10:17
+   1107875         biu-short-eval  PENDING       9787  12000               (None)  2026-11-27T10:41:07
+   1107926 syn-xfer-fractaldb60-2  PENDING       9780  12000               (None)  2026-11-27T10:43:15
+   1107925 syn-xfer-imagenet-2026  PENDING       9780  12000               (None)  2026-11-27T10:43:15
+   1107924  syn-xfer-scratch-2026  PENDING       9780  12000               (None)  2026-11-27T10:43:15
+   1107923 syn-xfer-fractaldb60-3  PENDING       9780  12000               (None)  2026-11-27T10:43:15
+   1107922 syn-xfer-imagenet-3407  PENDING       9780  12000               (None)  2026-11-27T10:43:15
+   1107921  syn-xfer-scratch-3407  PENDING       9780  12000               (None)  2026-11-27T10:43:15
+   1108383        acdc50-fra-2026  PENDING       9672  12000               (None)  2026-11-27T11:14:17
+   1108382        acdc50-ima-2026  PENDING       9672  12000               (None)  2026-11-27T11:14:17
+   1108381        acdc50-scr-2026  PENDING       9672  12000               (None)  2026-11-27T11:14:17
+   1108380        acdc50-fra-3407  PENDING       9672  12000               (None)  2026-11-27T11:14:17
+   1108379        acdc50-ima-3407  PENDING       9672  12000               (None)  2026-11-27T11:14:17
+   1108378        acdc50-scr-3407  PENDING       9672  12000               (None)  2026-11-27T11:14:17

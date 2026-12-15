@@ -1,0 +1,28 @@
+{
+  "checkpoint": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/runs/pretrain_B_sub300_90ep_seed42_job1185067/pretrain/fractaldb1k_vmamba_encoder_epoch90.pth",
+  "checkpoint_sha256": "fbfb77ff54e0159c37b4cb33abdbe980f7e55f3c5e40e8c2e4ab119f41f262a0",
+  "classes": 1000,
+  "config": {
+    "arch": "vmamba",
+    "batch_size": 64,
+    "crop": 224,
+    "epochs": 90,
+    "num_classes": 1000,
+    "per_class": 300,
+    "seed": 42,
+    "select_seed": 42,
+    "selection_sha256": "40141644e39eee27c38a4d5e2bd6c31194229c9fedf8868083cb132552b59624",
+    "used_samples": 300000
+  },
+  "cuda_device": "NVIDIA A100-PCIE-40GB",
+  "epochs": 90,
+  "final_accuracy": 0.9892133333333333,
+  "final_loss": 0.052915256519195,
+  "full_dataset_sample_count": 1000000,
+  "peak_gpu_allocated_bytes": 13755398144,
+  "protocol": "fractaldb1k_official_v1",
+  "seed": 42,
+  "sum_epoch_seconds": 273050.55627951503,
+  "torch_version": "1.13.0+cu117",
+  "used_sample_count": 300000
+}

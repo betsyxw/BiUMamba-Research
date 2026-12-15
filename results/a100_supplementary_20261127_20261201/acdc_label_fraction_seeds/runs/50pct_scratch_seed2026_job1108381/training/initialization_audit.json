@@ -1,0 +1,7 @@
+{
+  "checkpoint": null,
+  "condition": "scratch",
+  "matched_encoder_parameters": 0,
+  "matched_encoder_tensors": 0,
+  "mirrored_decoder_tensors": 0
+}

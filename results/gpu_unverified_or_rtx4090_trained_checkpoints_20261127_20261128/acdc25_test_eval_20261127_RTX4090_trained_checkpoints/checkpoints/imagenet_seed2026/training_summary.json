@@ -1,0 +1,48 @@
+{
+  "best_validation_dice": 0.8776567849672051,
+  "best_validation_epoch": 271,
+  "best_validation_hd95_mm": 4.57185237172968,
+  "condition": "imagenet",
+  "cuda_device": "NVIDIA GeForce RTX 4090",
+  "epochs": 300,
+  "initialization_audit": {
+    "checkpoint": "/workspace/repos/VM-UNet_E2_modify_2_ACDC_v1/pre_trained_weights/vmamba_small_e238_ema.pth",
+    "checkpoint_sha256": "d73b47f4e1ef6d21b103a6555d04363ba0939b775770ae659956cd4d2503ad39",
+    "condition": "imagenet",
+    "matched_encoder_parameters": 13752480,
+    "matched_encoder_stage_tensors": {
+      "0": 29,
+      "1": 29,
+      "2": 29,
+      "3": 26
+    },
+    "matched_encoder_tensors": 117,
+    "mirrored_decoder_parameters": 12088512,
+    "mirrored_decoder_tensors": 91,
+    "source_tensor_count": 446
+  },
+  "isolated_test_patient_count": 20,
+  "label_fraction_percent": 25,
+  "mean_epoch_total_seconds": 3.649372891318053,
+  "model_reference": "E2_modify_2_grouped_2d_bidirectional_sum",
+  "parameter_count": 27427636,
+  "peak_gpu_allocated_bytes": 7211204096,
+  "peak_gpu_reserved_bytes": 7650410496,
+  "protocol": "acdc_fractaldb60_pilot_v1",
+  "protocol_hashes": {
+    "/workspace/repos/VM-UNet_E2_modify_2_ACDC_v1/research/protocols/acdc_fractaldb60_pilot_v1/PILOT_CONFIG.json": "60f8e799260a2a757cdd5fff0220b685a433ff66bbc220768182d8761c90890a",
+    "/workspace/repos/VM-UNet_E2_modify_2_ACDC_v1/research/protocols/acdc_fractaldb60_pilot_v1/README.md": "29ce57bc56642207d2437f0394e81c6d7ae5e6289dd6a03dbe6e70bd7e01dc8e",
+    "/workspace/repos/VM-UNet_E2_modify_2_ACDC_v1/research/protocols/acdc_fractaldb60_pilot_v1/splits/test_patients.txt": "043388a6f69f436e6a8084073b6a5216975912c2c3fc0a667bab2d195e4d1825",
+    "/workspace/repos/VM-UNet_E2_modify_2_ACDC_v1/research/protocols/acdc_fractaldb60_pilot_v1/splits/train_patients_25pct.txt": "f06c86379685d70d77173f46c86a463c38e201aa5b946bd88ffed30400ab16a1",
+    "/workspace/repos/VM-UNet_E2_modify_2_ACDC_v1/research/protocols/acdc_fractaldb60_pilot_v1/splits/validation_patients.txt": "f24ca9e3d37ff1aa52685df7e51088a5f8c2f1c5d9c07d9de9160f1663752671",
+    "research/protocols/acdc_v1/frozen_augmentation.py": "73033f8422f9c69528683b1f9aabec1a3b405f5c090c4ea6d679bf008be46279"
+  },
+  "run_started_unix": 1788529400.3334413,
+  "seed": 2026,
+  "test_access_during_training": false,
+  "total_training_and_validation_seconds": 1255.8262337315828,
+  "train_patient_count": 18,
+  "train_slice_count": 318,
+  "validation_patient_count": 10,
+  "validation_slice_count": 172
+}

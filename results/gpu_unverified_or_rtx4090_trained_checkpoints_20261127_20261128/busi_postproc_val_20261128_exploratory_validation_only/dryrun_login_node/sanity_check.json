@@ -1,0 +1,21 @@
+{
+  "tolerance": {
+    "dice": 0.001,
+    "hd95_px": 0.5
+  },
+  "runs": [
+    {
+      "method": "E1",
+      "seed": 42,
+      "checkpoint_epoch": 48,
+      "summary_best_epoch": 48,
+      "recorded_dice": 0.8091605165741641,
+      "recorded_hd95_px": 27.376467675686605,
+      "summary_dice": 0.8091605165741641,
+      "cpu_reinfer_dice": null,
+      "cpu_reinfer_hd95_px": null,
+      "inference_seconds_cpu": 67.20038298302097,
+      "load_state_dict": "<All keys matched successfully>"
+    }
+  ]
+}

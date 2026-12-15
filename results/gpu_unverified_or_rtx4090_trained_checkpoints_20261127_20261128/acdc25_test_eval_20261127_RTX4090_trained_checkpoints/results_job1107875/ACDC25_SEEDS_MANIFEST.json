@@ -1,0 +1,231 @@
+{
+  "checkpoint_selection": "Maximum validation Dice; minimum validation HD95 tie-breaker; test never used.",
+  "evaluator": "/home/s2530007/BiUMamba/repos/ACDC_fractaldb60_25pct_exec/research/protocols/acdc_v1/offline_evaluate_and_visualize.py",
+  "evaluator_sha256": "d7d5e6b650c425d25c5d6cb526f754b087a423e3b027889c7adbaa3b98b6bdf8",
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "note": "seed-42 runs not re-evaluated here (checkpoints not on HAKUSAN); seed-42 values come from the RunPod isolated-test CSV.",
+  "nsd_tolerance_mm": 1.0,
+  "protocol": "acdc_fractaldb60_25pct_additional_seeds_isolated_test",
+  "runs": {
+    "25pct_fractaldb60_seed2026": {
+      "checkpoint": "/home/s2530007/BiUMamba/acdc25_test_eval_20261127/checkpoints/fractaldb60_seed2026/best_validation.pth",
+      "checkpoint_sha256": "e63d4422d59cfdcf685fb1ce2c5391c1788bf9af6cfc96384a8656ddd602aa42",
+      "inference": {
+        "milliseconds_per_slice": 2.668757669929135,
+        "slice_count": 346,
+        "total_forward_seconds": 0.9233901537954807
+      },
+      "overall": {
+        "mean_dice": 0.8706927804608894,
+        "mean_hd95_mm": 6.067425234137706,
+        "mean_nsd": 0.8508669302719262
+      },
+      "per_organ": {
+        "left_ventricle": {
+          "dice": 0.9243517142726703,
+          "hd95_mm": 3.0074397995038664,
+          "nsd": 0.8929040904097546,
+          "volume_count": 40
+        },
+        "myocardium": {
+          "dice": 0.8608276509778093,
+          "hd95_mm": 2.7570947438400055,
+          "nsd": 0.8807862945483063,
+          "volume_count": 40
+        },
+        "right_ventricle": {
+          "dice": 0.8268989761321885,
+          "hd95_mm": 12.437741159069246,
+          "nsd": 0.7789104058577176,
+          "volume_count": 40
+        }
+      },
+      "strict_checkpoint_load": true,
+      "training_summary_sha256": "a8f50df80f4c586347334ad10f4c21edf1684dd51970a00d4bea47b1886d18ee"
+    },
+    "25pct_fractaldb60_seed3407": {
+      "checkpoint": "/home/s2530007/BiUMamba/acdc25_test_eval_20261127/checkpoints/fractaldb60_seed3407/best_validation.pth",
+      "checkpoint_sha256": "127db3999aeacac1eba790cfcd7b06f1fa1336c9e4d56bcaf4558c7453848090",
+      "inference": {
+        "milliseconds_per_slice": 2.6790281122475,
+        "slice_count": 346,
+        "total_forward_seconds": 0.926943726837635
+      },
+      "overall": {
+        "mean_dice": 0.8683676248184456,
+        "mean_hd95_mm": 6.594991075889276,
+        "mean_nsd": 0.8480619389402732
+      },
+      "per_organ": {
+        "left_ventricle": {
+          "dice": 0.9235028205785696,
+          "hd95_mm": 3.0140407150056885,
+          "nsd": 0.8881623319796997,
+          "volume_count": 40
+        },
+        "myocardium": {
+          "dice": 0.8610340144706129,
+          "hd95_mm": 2.8191232927779595,
+          "nsd": 0.8801798587807618,
+          "volume_count": 40
+        },
+        "right_ventricle": {
+          "dice": 0.8205660394061546,
+          "hd95_mm": 13.95180921988418,
+          "nsd": 0.7758436260603581,
+          "volume_count": 40
+        }
+      },
+      "strict_checkpoint_load": true,
+      "training_summary_sha256": "f34c54f8b528efcc0e06835df913368ae4287f9bb026f0198216ee453e95933f"
+    },
+    "25pct_imagenet_seed2026": {
+      "checkpoint": "/home/s2530007/BiUMamba/acdc25_test_eval_20261127/checkpoints/imagenet_seed2026/best_validation.pth",
+      "checkpoint_sha256": "ab593113da1d716bdb6afc8bd4ca5b596e4bbb74e0008864d7b032b3c9cc996a",
+      "inference": {
+        "milliseconds_per_slice": 2.631213505230198,
+        "slice_count": 346,
+        "total_forward_seconds": 0.9103998728096485
+      },
+      "overall": {
+        "mean_dice": 0.8897156546068435,
+        "mean_hd95_mm": 5.235816751970888,
+        "mean_nsd": 0.8746636757654548
+      },
+      "per_organ": {
+        "left_ventricle": {
+          "dice": 0.9331983633718387,
+          "hd95_mm": 2.711356041298938,
+          "nsd": 0.9041285937043744,
+          "volume_count": 40
+        },
+        "myocardium": {
+          "dice": 0.8790281469323069,
+          "hd95_mm": 2.6655931680430216,
+          "nsd": 0.9004037096515924,
+          "volume_count": 40
+        },
+        "right_ventricle": {
+          "dice": 0.8569204535163847,
+          "hd95_mm": 10.330501046570706,
+          "nsd": 0.8194587239403976,
+          "volume_count": 40
+        }
+      },
+      "strict_checkpoint_load": true,
+      "training_summary_sha256": "fbe894589d61a5040ec9c07efe1f01a2837dfccf815e5b08f5384f4b5be7c4a7"
+    },
+    "25pct_imagenet_seed3407": {
+      "checkpoint": "/home/s2530007/BiUMamba/acdc25_test_eval_20261127/checkpoints/imagenet_seed3407/best_validation.pth",
+      "checkpoint_sha256": "8976fd43671acac8085c279eec16180de4eff7fcaa50079c1019f304ba2e612f",
+      "inference": {
+        "milliseconds_per_slice": 2.599748325227313,
+        "slice_count": 346,
+        "total_forward_seconds": 0.8995129205286503
+      },
+      "overall": {
+        "mean_dice": 0.8945991980124316,
+        "mean_hd95_mm": 3.9349436930276016,
+        "mean_nsd": 0.8832568808918039
+      },
+      "per_organ": {
+        "left_ventricle": {
+          "dice": 0.9340049278420709,
+          "hd95_mm": 2.7053128188838564,
+          "nsd": 0.9085884896366301,
+          "volume_count": 40
+        },
+        "myocardium": {
+          "dice": 0.883478295128203,
+          "hd95_mm": 2.327014876382634,
+          "nsd": 0.908161029346694,
+          "volume_count": 40
+        },
+        "right_ventricle": {
+          "dice": 0.8663143710670207,
+          "hd95_mm": 6.772503383816314,
+          "nsd": 0.8330211236920875,
+          "volume_count": 40
+        }
+      },
+      "strict_checkpoint_load": true,
+      "training_summary_sha256": "781d8795756717fe3a41fde027936ca5f274a19effcca9faf2c536556eba108e"
+    },
+    "25pct_scratch_seed2026": {
+      "checkpoint": "/home/s2530007/BiUMamba/acdc25_test_eval_20261127/checkpoints/scratch_seed2026/best_validation.pth",
+      "checkpoint_sha256": "bb6964ba481dddae3b85cab5f0985b103cd8cab7066a1d3ed5a6fbcd9c1af32d",
+      "inference": {
+        "milliseconds_per_slice": 2.6346976960325517,
+        "slice_count": 346,
+        "total_forward_seconds": 0.9116054028272629
+      },
+      "overall": {
+        "mean_dice": 0.8816159171404733,
+        "mean_hd95_mm": 5.086162249669414,
+        "mean_nsd": 0.86320387811729
+      },
+      "per_organ": {
+        "left_ventricle": {
+          "dice": 0.9268764252911879,
+          "hd95_mm": 3.191428450605007,
+          "nsd": 0.8955579711089456,
+          "volume_count": 40
+        },
+        "myocardium": {
+          "dice": 0.8721784485378613,
+          "hd95_mm": 2.8075648929559636,
+          "nsd": 0.8938510872551102,
+          "volume_count": 40
+        },
+        "right_ventricle": {
+          "dice": 0.8457928775923709,
+          "hd95_mm": 9.259493405447273,
+          "nsd": 0.8002025759878147,
+          "volume_count": 40
+        }
+      },
+      "strict_checkpoint_load": true,
+      "training_summary_sha256": "407d7cd4c9cb6b51dd0f299d6a9b5ad445be14e5c1ee2d267b1c0d6d417f81e2"
+    },
+    "25pct_scratch_seed3407": {
+      "checkpoint": "/home/s2530007/BiUMamba/acdc25_test_eval_20261127/checkpoints/scratch_seed3407/best_validation.pth",
+      "checkpoint_sha256": "c367f7d1f90fdf569e9ec289eab50d106fdcc941112a6c1489b10b1ff646c4df",
+      "inference": {
+        "milliseconds_per_slice": 2.549479537874977,
+        "slice_count": 346,
+        "total_forward_seconds": 0.882119920104742
+      },
+      "overall": {
+        "mean_dice": 0.8737518529436054,
+        "mean_hd95_mm": 5.747359289278495,
+        "mean_nsd": 0.8506493105129853
+      },
+      "per_organ": {
+        "left_ventricle": {
+          "dice": 0.9249816436454144,
+          "hd95_mm": 3.212732429064907,
+          "nsd": 0.8929334095855967,
+          "volume_count": 40
+        },
+        "myocardium": {
+          "dice": 0.8696455630216731,
+          "hd95_mm": 2.63903824409713,
+          "nsd": 0.8889309007542525,
+          "volume_count": 40
+        },
+        "right_ventricle": {
+          "dice": 0.8266283521637285,
+          "hd95_mm": 11.390307194673449,
+          "nsd": 0.7700836211991067,
+          "volume_count": 40
+        }
+      },
+      "strict_checkpoint_load": true,
+      "training_summary_sha256": "8ff31609f95714aab27996388913a2fff08bc0a5256dc6de9ebef19ff8c03a16"
+    }
+  },
+  "test_list": "/home/s2530007/BiUMamba/repos/ACDC_fractaldb60_25pct_exec/research/protocols/acdc_fractaldb60_pilot_v1/splits/test_patients.txt",
+  "test_list_sha256": "043388a6f69f436e6a8084073b6a5216975912c2c3fc0a667bab2d195e4d1825",
+  "test_patient_count": 20,
+  "test_volume_count": 40
+}

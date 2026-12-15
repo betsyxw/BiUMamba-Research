@@ -1,0 +1,14 @@
+tag=B_sub300_90ep
+epochs=90
+per_class=300
+segment=0 job=1185067 first_job=1185067
+node=spcc-a100g07
+script_sha256=b6278a1538ac26f1c16cf73d0a900745dd148d761844556829c6e6a380f2cb3a
+classes=1000
+tag=B_sub300_90ep
+epochs=90
+per_class=300
+segment=1 job=1225389 first_job=1185067 (resume script pretrain_fractaldb1k_B_sub300_resume_seg1_20261206.slurm)
+node=spcc-a100g02
+script_sha256=b6278a1538ac26f1c16cf73d0a900745dd148d761844556829c6e6a380f2cb3a
+classes=1000

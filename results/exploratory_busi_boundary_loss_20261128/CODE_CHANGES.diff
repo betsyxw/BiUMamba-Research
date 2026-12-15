@@ -1,0 +1,415 @@
+# CODE_CHANGES.diff generated 2026-11-28 10:22:53 JST : repos/BUSI_v1_clean_exec (original, untouched) vs busi_boundary_loss_20261128/repo
+# excluded from comparison: .git, __pycache__, pre_trained_weights (new repo has a symlink to the same d73b47f4 file)
+# (1) new files in the extension package, (2) the trainer copy diffed against the original trainer
+diff -ruN -x .git -x __pycache__ -x pre_trained_weights repos/BUSI_v1_clean_exec/experiments/BUSI_v1_clean_boundary/boundary_loss.py busi_boundary_loss_20261128/repo/experiments/BUSI_v1_clean_boundary/boundary_loss.py
+--- repos/BUSI_v1_clean_exec/experiments/BUSI_v1_clean_boundary/boundary_loss.py	1970-01-01 09:00:00.000000000 +0900
++++ busi_boundary_loss_20261128/repo/experiments/BUSI_v1_clean_boundary/boundary_loss.py	2026-11-28 10:19:30.918916000 +0900
+@@ -0,0 +1,67 @@
++"""Kervadec et al. 2019 boundary (surface) loss for binary BUSI segmentation.
++
++EXTENSION EXPERIMENT ONLY (not the main table). Created 2026-11-28 (JST) for xuwen.
++Reference: H. Kervadec et al., "Boundary loss for highly unbalanced segmentation", MIDL 2019 / MedIA 2021.
++
++- The model already outputs sigmoid probabilities (VMUNet final layer), so the surface term is
++  mean(prob * SDM) over pixels, with SDM the signed distance map of the ground truth
++  (negative inside the lesion, positive outside, as in the authors' one_hot2dist):
++      SDM = edt(~gt) * ~gt - (edt(gt) - 1) * gt          (pixel units, 224x224 padded frame)
++- The SDM is computed from the mask AFTER the frozen augmentation (it is computed in the training
++  loop from the batch returned by the dataset).
++- Normal images (empty GT mask): SDM is all zeros and the sample is SKIPPED in the surface term
++  (the surface term is averaged over lesion-positive samples only; 0 if the batch has none).
++- Total loss: (1 - alpha) * (BCE + soft Dice) + alpha * surface, with the paper's "rebalance"
++  schedule alpha_e = min(alpha_start + alpha_step * (e - 1), alpha_max), alpha_start = alpha_step = 0.01.
++"""
++from __future__ import annotations
++
++import numpy as np
++import torch
++import torch.nn as nn
++from scipy.ndimage import distance_transform_edt
++
++from utils import BceDiceLoss
++
++
++def signed_distance_map(mask: np.ndarray) -> np.ndarray:
++    pos = np.asarray(mask) >= 0.5
++    if not pos.any() or pos.all():  # empty (normal image) or degenerate full mask: zero map
++        return np.zeros(pos.shape, dtype=np.float32)
++    neg = ~pos
++    return (distance_transform_edt(neg) * neg - (distance_transform_edt(pos) - 1.0) * pos).astype(np.float32)
++
++
++def signed_distance_maps(masks: torch.Tensor) -> torch.Tensor:
++    """masks: (B, 1, H, W) CPU tensor in {0, 1} -> (B, 1, H, W) float32 SDM tensor."""
++    arr = masks.detach().cpu().numpy()
++    out = np.stack([signed_distance_map(arr[b, 0])[None] for b in range(arr.shape[0])])
++    return torch.from_numpy(out)
++
++
++def kervadec_alpha(epoch: int, start: float = 0.01, step: float = 0.01, maximum: float = 0.99) -> float:
++    return float(min(start + step * (int(epoch) - 1), maximum))
++
++
++class SurfaceLoss(nn.Module):
++    def forward(self, probabilities: torch.Tensor, sdm: torch.Tensor) -> torch.Tensor:
++        b = probabilities.shape[0]
++        per_sample = (probabilities * sdm).view(b, -1).mean(1)
++        positive = (sdm.view(b, -1) != 0).any(1)
++        if not bool(positive.any()):
++            return probabilities.sum() * 0.0
++        return per_sample[positive].mean()
++
++
++class BceDiceSurfaceLoss(nn.Module):
++    def __init__(self, wb: float = 1.0, wd: float = 1.0):
++        super().__init__()
++        self.region = BceDiceLoss(wb=wb, wd=wd)
++        self.surface = SurfaceLoss()
++        self.last_terms = {}
++
++    def forward(self, probabilities, target, sdm, alpha: float):
++        region = self.region(probabilities, target)
++        surface = self.surface(probabilities, sdm)
++        self.last_terms = {"region": float(region.detach()), "surface": float(surface.detach()), "alpha": float(alpha)}
++        return (1.0 - alpha) * region + alpha * surface
+diff -ruN -x .git -x __pycache__ -x pre_trained_weights repos/BUSI_v1_clean_exec/experiments/BUSI_v1_clean_boundary/config_busi_v1_clean_bl.py busi_boundary_loss_20261128/repo/experiments/BUSI_v1_clean_boundary/config_busi_v1_clean_bl.py
+--- repos/BUSI_v1_clean_exec/experiments/BUSI_v1_clean_boundary/config_busi_v1_clean_bl.py	1970-01-01 09:00:00.000000000 +0900
++++ busi_boundary_loss_20261128/repo/experiments/BUSI_v1_clean_boundary/config_busi_v1_clean_bl.py	2026-11-28 10:19:31.212716000 +0900
+@@ -0,0 +1,19 @@
++"""BUSI v1 clean config + Kervadec-2019 surface loss. EXTENSION ONLY. Created 2026-11-28 (JST) for xuwen.
++Everything except the criterion is inherited unchanged from the frozen BUSIV1CleanConfig."""
++
++from experiments.BUSI_v1_clean.config_busi_v1_clean import BUSIV1CleanConfig
++from experiments.BUSI_v1_clean_boundary.boundary_loss import BceDiceSurfaceLoss
++
++
++class BUSIV1CleanBLConfig(BUSIV1CleanConfig):
++    criterion = BceDiceSurfaceLoss(wb=1, wd=1)
++    # Primary (pre-declared) schedule = paper "rebalance": start 0.01, +0.01 per epoch, cap 0.99.
++    alpha_start = 0.01
++    alpha_step = 0.01
++    alpha_max = 0.99
++    loss_name = "(1-alpha)*(BCE+softDice) + alpha*Kervadec2019_surface; SDM after augmentation; empty-GT samples skipped"
++
++    @classmethod
++    def loss_config(cls) -> dict:
++        return {"loss_name": cls.loss_name, "alpha_start": cls.alpha_start, "alpha_step": cls.alpha_step,
++                "alpha_max": cls.alpha_max, "region_weights": {"bce": 1, "dice": 1}}
+diff -ruN -x .git -x __pycache__ -x pre_trained_weights repos/BUSI_v1_clean_exec/experiments/BUSI_v1_clean_boundary/train_busi_v1_clean_bl.py busi_boundary_loss_20261128/repo/experiments/BUSI_v1_clean_boundary/train_busi_v1_clean_bl.py
+--- repos/BUSI_v1_clean_exec/experiments/BUSI_v1_clean_boundary/train_busi_v1_clean_bl.py	1970-01-01 09:00:00.000000000 +0900
++++ busi_boundary_loss_20261128/repo/experiments/BUSI_v1_clean_boundary/train_busi_v1_clean_bl.py	2026-11-28 10:19:49.343299000 +0900
+@@ -0,0 +1,240 @@
++#!/usr/bin/env python3
++"""EXTENSION (not main table): BUSI v1 clean trainer + Kervadec-2019 surface loss.
++Copied 2026-11-28 (JST) for xuwen from experiments/BUSI_v1_clean/train_busi_v1_clean.py;
++only the criterion call, the alpha schedule and extra records differ. See CODE_CHANGES.diff."""
++
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++import os
++import sys
++import time
++from pathlib import Path
++
++import numpy as np
++import torch
++from torch.utils.data import DataLoader
++
++
++METHOD_TO_SCAN = {
++    "E1": "original",
++    "E2_modify_2": "grouped_2d_bidirectional_sum",
++}
++
++
++def sha256(path: Path) -> str:
++    digest = hashlib.sha256()
++    with Path(path).open("rb") as handle:
++        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
++            digest.update(chunk)
++    return digest.hexdigest()
++
++
++def controlled_hashes(protocol_dir: Path) -> dict:
++    files = [
++        protocol_dir / "TRAINING_CONFIG.json",
++        protocol_dir / "SEEDS.txt",
++        protocol_dir / "PREPROCESSING_POLICY.md",
++        protocol_dir / "frozen_augmentation.py",
++        protocol_dir / "clean_manifest.csv",
++        protocol_dir / "excluded_groups.csv",
++        protocol_dir / "dataset_comment_list.csv",
++        protocol_dir / "splits" / "train_groups.txt",
++        protocol_dir / "splits" / "validation_groups.txt",
++        protocol_dir / "splits" / "test_groups.txt",
++    ]
++    return {str(path): sha256(path) for path in files}
++
++
++def build_model(config, method: str):
++    from models.vmunet.vmunet import VMUNet
++
++    model_cfg = dict(config.model_config)
++    model = VMUNet(
++        num_classes=model_cfg["num_classes"],
++        input_channels=model_cfg["input_channels"],
++        depths=model_cfg["depths"],
++        depths_decoder=model_cfg["depths_decoder"],
++        drop_path_rate=model_cfg["drop_path_rate"],
++        load_ckpt_path=model_cfg["load_ckpt_path"],
++        scan_fusion=METHOD_TO_SCAN[method],
++    )
++    model.load_from()
++    return torch.nn.DataParallel(model.cuda(), device_ids=[0], output_device=0)
++
++
++def train_one_epoch(model, loader, criterion, optimizer, epoch: int, print_interval: int, alpha: float) -> float:
++    from experiments.BUSI_v1_clean_boundary.boundary_loss import signed_distance_maps
++
++    model.train()
++    losses = []
++    for iteration, batch in enumerate(loader):
++        images = batch["image"].cuda(non_blocking=True).float()
++        masks = batch["mask"].cuda(non_blocking=True).float()
++        sdm = signed_distance_maps(batch["mask"]).cuda(non_blocking=True).float()  # after augmentation
++        optimizer.zero_grad()
++        probabilities = model(images)
++        loss = criterion(probabilities, masks, sdm, alpha)
++        if not torch.isfinite(loss):
++            raise RuntimeError(f"Non-finite loss at epoch={epoch}, iteration={iteration}: {loss.item()}")
++        loss.backward()
++        optimizer.step()
++        losses.append(float(loss.item()))
++        if iteration % print_interval == 0:
++            print(
++                f"train epoch={epoch} iter={iteration}/{len(loader)} "
++                f"loss={np.mean(losses):.6f} lr={optimizer.param_groups[0]['lr']:.8g}",
++                flush=True,
++            )
++    return float(np.mean(losses))
++
++
++def main() -> None:
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--method", choices=sorted(METHOD_TO_SCAN), required=True)
++    parser.add_argument("--epochs", type=int, choices=[300], required=True)
++    parser.add_argument("--seed", type=int, choices=[42, 3407, 2026], required=True)
++    parser.add_argument("--work-dir", type=Path, required=True)
++    parser.add_argument("--data-root", type=Path, required=True)
++    parser.add_argument("--protocol-dir", type=Path, required=True)
++    args = parser.parse_args()
++
++    repo_root = Path.cwd().resolve()
++    sys.path.insert(0, str(repo_root))
++    from utils import get_optimizer, get_scheduler, set_seed
++    from experiments.BUSI_v1_clean.checkpointing import ValidationCheckpointSelector
++    from experiments.BUSI_v1_clean_boundary.config_busi_v1_clean_bl import BUSIV1CleanBLConfig as config
++    from experiments.BUSI_v1_clean_boundary.boundary_loss import kervadec_alpha
++    from experiments.BUSI_v1_clean.dataset_busi_v1_clean import BUSIV1CleanDataset
++    from experiments.BUSI_v1_clean.validation_busi_v1_clean import evaluate_validation
++
++    config.seed, config.epochs = args.seed, args.epochs
++    set_seed(args.seed)
++    args.work_dir.mkdir(parents=True, exist_ok=True)
++    checkpoint_dir = args.work_dir / "checkpoints"
++    if checkpoint_dir.exists():
++        raise FileExistsError(f"Refusing to reuse an existing training output: {args.work_dir}")
++    checkpoint_dir.mkdir()
++
++    train_dataset = BUSIV1CleanDataset(args.data_root, args.protocol_dir, "train")
++    validation_dataset = BUSIV1CleanDataset(args.data_root, args.protocol_dir, "validation")
++    train_generator = torch.Generator().manual_seed(args.seed)
++    train_loader = DataLoader(
++        train_dataset,
++        batch_size=config.batch_size,
++        shuffle=True,
++        generator=train_generator,
++        pin_memory=True,
++        num_workers=config.num_workers,
++    )
++    validation_loader = DataLoader(
++        validation_dataset,
++        batch_size=config.batch_size,
++        shuffle=False,
++        pin_memory=True,
++        num_workers=config.num_workers,
++    )
++
++    model = build_model(config, args.method)
++    parameter_count = sum(parameter.numel() for parameter in model.parameters())
++    trainable_parameter_count = sum(parameter.numel() for parameter in model.parameters() if parameter.requires_grad)
++    optimizer = get_optimizer(config, model)
++    scheduler = get_scheduler(config, optimizer)
++    hashes = controlled_hashes(args.protocol_dir)
++    (args.work_dir / "protocol_hashes.json").write_text(
++        json.dumps(hashes, indent=2, sort_keys=True) + "\n", encoding="utf-8"
++    )
++    selector = ValidationCheckpointSelector(checkpoint_dir / "best_validation.pth")
++    history = []
++    torch.cuda.reset_peak_memory_stats()
++    started_unix, started_perf = time.time(), time.perf_counter()
++
++    for epoch in range(1, args.epochs + 1):
++        epoch_started = time.perf_counter()
++        training_started = time.perf_counter()
++        alpha = kervadec_alpha(epoch, config.alpha_start, config.alpha_step, config.alpha_max)
++        training_loss = train_one_epoch(model, train_loader, config.criterion, optimizer, epoch, config.print_interval, alpha)
++        training_seconds = time.perf_counter() - training_started
++        scheduler.step()
++        validation_started = time.perf_counter()
++        metrics = evaluate_validation(model, validation_loader)
++        validation_seconds = time.perf_counter() - validation_started
++        improved = selector.update(
++            epoch=epoch,
++            metrics=metrics,
++            model=model,
++            optimizer=optimizer,
++            scheduler=scheduler,
++            protocol_hashes=hashes,
++        )
++        record = {
++            "epoch": epoch,
++            "training_loss": training_loss,
++            "surface_loss_alpha": alpha,
++            "last_batch_loss_terms": dict(config.criterion.last_terms),
++            "learning_rate": float(optimizer.param_groups[0]["lr"]),
++            "checkpoint_updated": improved,
++            "validation": metrics,
++            "training_seconds": training_seconds,
++            "validation_seconds": validation_seconds,
++            "epoch_total_seconds": time.perf_counter() - epoch_started,
++            "peak_gpu_allocated_bytes": torch.cuda.max_memory_allocated(),
++            "peak_gpu_reserved_bytes": torch.cuda.max_memory_reserved(),
++        }
++        history.append(record)
++        print("busi_v1_clean_validation " + json.dumps(record, sort_keys=True), flush=True)
++        (args.work_dir / "validation_history.json").write_text(
++            json.dumps(history, indent=2) + "\n", encoding="utf-8"
++        )
++        torch.save(
++            {
++                "epoch": epoch,
++                "method": args.method,
++                "model_state_dict": model.module.state_dict(),
++                "optimizer_state_dict": optimizer.state_dict(),
++                "scheduler_state_dict": scheduler.state_dict(),
++                "protocol_hashes": hashes,
++            },
++            checkpoint_dir / "latest_resume.pth",
++        )
++
++    os.replace(checkpoint_dir / "latest_resume.pth", checkpoint_dir / f"final_epoch_{args.epochs}.pth")
++    elapsed = time.perf_counter() - started_perf
++    summary = {
++        "protocol": "busi_v1_clean",
++        "extension": "kervadec2019_surface_loss (not main table)",
++        "loss_config": config.loss_config(),
++        "boundary_loss_sha256": sha256(repo_root / "experiments/BUSI_v1_clean_boundary/boundary_loss.py"),
++        "bl_config_sha256": sha256(repo_root / "experiments/BUSI_v1_clean_boundary/config_busi_v1_clean_bl.py"),
++        "method": args.method,
++        "scan_fusion": METHOD_TO_SCAN[args.method],
++        "seed": args.seed,
++        "epochs": args.epochs,
++        "train_group_count": len(train_dataset),
++        "validation_group_count": len(validation_dataset),
++        "test_group_count": 105,
++        "test_dataset_constructed": False,
++        "best_validation_epoch": selector.best_epoch,
++        "best_validation_lesion_positive_dice": selector.best_dice,
++        "best_validation_lesion_positive_hd95_px": selector.best_hd95,
++        "parameter_count": parameter_count,
++        "trainable_parameter_count": trainable_parameter_count,
++        "run_started_unix": started_unix,
++        "total_training_and_validation_seconds": elapsed,
++        "mean_epoch_total_seconds": float(np.mean([row["epoch_total_seconds"] for row in history])),
++        "mean_training_seconds_per_epoch": float(np.mean([row["training_seconds"] for row in history])),
++        "mean_validation_seconds_per_epoch": float(np.mean([row["validation_seconds"] for row in history])),
++        "peak_gpu_allocated_bytes": torch.cuda.max_memory_allocated(),
++        "peak_gpu_reserved_bytes": torch.cuda.max_memory_reserved(),
++        "protocol_hashes": hashes,
++    }
++    (args.work_dir / "training_summary.json").write_text(
++        json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8"
++    )
++    print(json.dumps(summary, indent=2, sort_keys=True))
++
++
++if __name__ == "__main__":
++    main()
+
+# ---- trainer copy vs original trainer ----
+--- repos/BUSI_v1_clean_exec/experiments/BUSI_v1_clean/train_busi_v1_clean.py	2026-09-02 20:39:52.000000000 +0900
++++ busi_boundary_loss_20261128/repo/experiments/BUSI_v1_clean_boundary/train_busi_v1_clean_bl.py	2026-11-28 10:19:49.343299000 +0900
+@@ -1,5 +1,7 @@
+ #!/usr/bin/env python3
+-"""Formal BUSI v1 clean trainer for E1 and E2_modify_2."""
++"""EXTENSION (not main table): BUSI v1 clean trainer + Kervadec-2019 surface loss.
++Copied 2026-11-28 (JST) for xuwen from experiments/BUSI_v1_clean/train_busi_v1_clean.py;
++only the criterion call, the alpha schedule and extra records differ. See CODE_CHANGES.diff."""
+ 
+ from __future__ import annotations
+ 
+@@ -63,15 +65,18 @@
+     return torch.nn.DataParallel(model.cuda(), device_ids=[0], output_device=0)
+ 
+ 
+-def train_one_epoch(model, loader, criterion, optimizer, epoch: int, print_interval: int) -> float:
++def train_one_epoch(model, loader, criterion, optimizer, epoch: int, print_interval: int, alpha: float) -> float:
++    from experiments.BUSI_v1_clean_boundary.boundary_loss import signed_distance_maps
++
+     model.train()
+     losses = []
+     for iteration, batch in enumerate(loader):
+         images = batch["image"].cuda(non_blocking=True).float()
+         masks = batch["mask"].cuda(non_blocking=True).float()
++        sdm = signed_distance_maps(batch["mask"]).cuda(non_blocking=True).float()  # after augmentation
+         optimizer.zero_grad()
+         probabilities = model(images)
+-        loss = criterion(probabilities, masks)
++        loss = criterion(probabilities, masks, sdm, alpha)
+         if not torch.isfinite(loss):
+             raise RuntimeError(f"Non-finite loss at epoch={epoch}, iteration={iteration}: {loss.item()}")
+         loss.backward()
+@@ -100,7 +105,8 @@
+     sys.path.insert(0, str(repo_root))
+     from utils import get_optimizer, get_scheduler, set_seed
+     from experiments.BUSI_v1_clean.checkpointing import ValidationCheckpointSelector
+-    from experiments.BUSI_v1_clean.config_busi_v1_clean import BUSIV1CleanConfig as config
++    from experiments.BUSI_v1_clean_boundary.config_busi_v1_clean_bl import BUSIV1CleanBLConfig as config
++    from experiments.BUSI_v1_clean_boundary.boundary_loss import kervadec_alpha
+     from experiments.BUSI_v1_clean.dataset_busi_v1_clean import BUSIV1CleanDataset
+     from experiments.BUSI_v1_clean.validation_busi_v1_clean import evaluate_validation
+ 
+@@ -148,7 +154,8 @@
+     for epoch in range(1, args.epochs + 1):
+         epoch_started = time.perf_counter()
+         training_started = time.perf_counter()
+-        training_loss = train_one_epoch(model, train_loader, config.criterion, optimizer, epoch, config.print_interval)
++        alpha = kervadec_alpha(epoch, config.alpha_start, config.alpha_step, config.alpha_max)
++        training_loss = train_one_epoch(model, train_loader, config.criterion, optimizer, epoch, config.print_interval, alpha)
+         training_seconds = time.perf_counter() - training_started
+         scheduler.step()
+         validation_started = time.perf_counter()
+@@ -165,6 +172,8 @@
+         record = {
+             "epoch": epoch,
+             "training_loss": training_loss,
++            "surface_loss_alpha": alpha,
++            "last_batch_loss_terms": dict(config.criterion.last_terms),
+             "learning_rate": float(optimizer.param_groups[0]["lr"]),
+             "checkpoint_updated": improved,
+             "validation": metrics,
+@@ -195,6 +204,10 @@
+     elapsed = time.perf_counter() - started_perf
+     summary = {
+         "protocol": "busi_v1_clean",
++        "extension": "kervadec2019_surface_loss (not main table)",
++        "loss_config": config.loss_config(),
++        "boundary_loss_sha256": sha256(repo_root / "experiments/BUSI_v1_clean_boundary/boundary_loss.py"),
++        "bl_config_sha256": sha256(repo_root / "experiments/BUSI_v1_clean_boundary/config_busi_v1_clean_bl.py"),
+         "method": args.method,
+         "scan_fusion": METHOD_TO_SCAN[args.method],
+         "seed": args.seed,

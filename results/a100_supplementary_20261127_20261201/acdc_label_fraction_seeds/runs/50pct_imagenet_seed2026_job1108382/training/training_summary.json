@@ -1,0 +1,48 @@
+{
+  "best_validation_dice": 0.8911160802447368,
+  "best_validation_epoch": 241,
+  "best_validation_hd95_mm": 2.8126650752871414,
+  "condition": "imagenet",
+  "cuda_device": "NVIDIA A100-PCIE-40GB",
+  "epochs": 300,
+  "initialization_audit": {
+    "checkpoint": "/home/s2530007/BiUMamba/repos/E2_modify_2_synapse_v2_exec/pre_trained_weights/vmamba_small_e238_ema.pth",
+    "checkpoint_sha256": "d73b47f4e1ef6d21b103a6555d04363ba0939b775770ae659956cd4d2503ad39",
+    "condition": "imagenet",
+    "matched_encoder_parameters": 13752480,
+    "matched_encoder_stage_tensors": {
+      "0": 29,
+      "1": 29,
+      "2": 29,
+      "3": 26
+    },
+    "matched_encoder_tensors": 117,
+    "mirrored_decoder_parameters": 12088512,
+    "mirrored_decoder_tensors": 91,
+    "source_tensor_count": 446
+  },
+  "isolated_test_patient_count": 20,
+  "label_fraction_percent": 50,
+  "mean_epoch_total_seconds": 8.609894171816608,
+  "model_reference": "E2_modify_2_grouped_2d_bidirectional_sum",
+  "parameter_count": 27427636,
+  "peak_gpu_allocated_bytes": 7338189824,
+  "peak_gpu_reserved_bytes": 7759462400,
+  "protocol": "acdc_fractaldb60_pilot_v1",
+  "protocol_hashes": {
+    "research/protocols/acdc_fractaldb60_pilot_v1/EXTENSION_CONFIG.json": "c625e6883b6ebea90d4428a3f66e50a0c55376749e1310b616f1ff3b9c675488",
+    "research/protocols/acdc_fractaldb60_pilot_v1/README.md": "29ce57bc56642207d2437f0394e81c6d7ae5e6289dd6a03dbe6e70bd7e01dc8e",
+    "research/protocols/acdc_fractaldb60_pilot_v1/splits/test_patients.txt": "043388a6f69f436e6a8084073b6a5216975912c2c3fc0a667bab2d195e4d1825",
+    "research/protocols/acdc_fractaldb60_pilot_v1/splits/train_patients_50pct.txt": "88bccd11e978827b8440f8445cfe35dac121fe801bb57208469121eed1027700",
+    "research/protocols/acdc_fractaldb60_pilot_v1/splits/validation_patients.txt": "f24ca9e3d37ff1aa52685df7e51088a5f8c2f1c5d9c07d9de9160f1663752671",
+    "research/protocols/acdc_v1/frozen_augmentation.py": "73033f8422f9c69528683b1f9aabec1a3b405f5c090c4ea6d679bf008be46279"
+  },
+  "run_started_unix": 1795900528.6015515,
+  "seed": 2026,
+  "test_access_during_training": false,
+  "total_training_and_validation_seconds": 3536.593426708132,
+  "train_patient_count": 35,
+  "train_slice_count": 596,
+  "validation_patient_count": 10,
+  "validation_slice_count": 172
+}

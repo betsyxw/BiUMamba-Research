@@ -1,0 +1,12 @@
+{
+  "arch": "vmamba",
+  "batch_size": 64,
+  "crop": 224,
+  "epochs": 90,
+  "num_classes": 1000,
+  "per_class": 300,
+  "seed": 42,
+  "select_seed": 42,
+  "selection_sha256": "40141644e39eee27c38a4d5e2bd6c31194229c9fedf8868083cb132552b59624",
+  "used_samples": 300000
+}

@@ -1,0 +1,11 @@
+split test_patients.txt: 043388a6f69f436e6a8084073b6a5216975912c2c3fc0a667bab2d195e4d1825 MATCH
+split train_patients_50pct.txt: 88bccd11e978827b8440f8445cfe35dac121fe801bb57208469121eed1027700 MATCH
+split train_patients_100pct.txt: d2bec93123b85ca4f7a7da3a86848a41b86f7f5a6717bc70828f6d5fb984f618 MATCH
+counts test=20 val=10 t50=35 t100=70; test isolated=True; 50 subset of 100=True
+imagenet {"matched_encoder_parameters": 13752480, "matched_encoder_stage_tensors": {"0": 29, "1": 29, "2": 29, "3": 26}, "matched_encoder_tensors": 117, "mirrored_decoder_parameters": 12088512, "mirrored_decoder_tensors": 91, "sha256": "d73b47f4e1ef6d21b103a6555d04363ba0939b775770ae659956cd4d2503ad39", "source_tensor_count": 446} PASS
+fractaldb60 {"matched_encoder_parameters": 13752480, "matched_encoder_stage_tensors": {"0": 29, "1": 29, "2": 29, "3": 26}, "matched_encoder_tensors": 117, "mirrored_decoder_parameters": 12088512, "mirrored_decoder_tensors": 91, "sha256": "ba5d60a0b4f260b28f3acc5726c31706b2ce4c67f7adcfc48a209fc807a07c37", "source_tensor_count": 117} PASS
+scratch 0 0
+train50: patients=35 slices=596
+train100: patients=70 slices=1194
+argparse --help rc 0 seed choices ok True
+OVERALL PASS

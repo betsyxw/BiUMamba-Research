@@ -1,0 +1,45 @@
+scontrol top 1128383 denied 11:48:28; fallback nice=12000 on other pending GPU-1A jobs
+11:48:39 1082047 rc=0 
+11:48:39 1082046 rc=0 
+11:48:39 1107489 rc=0 
+11:48:39 1107875 rc=0 
+11:48:39 1107926 rc=0 
+11:48:39 1107925 rc=0 
+11:48:39 1107924 rc=0 
+11:48:39 1107923 rc=0 
+11:48:39 1107922 rc=0 
+11:48:39 1107921 rc=0 
+11:48:39 1108383 rc=0 
+11:48:39 1108382 rc=0 
+11:48:39 1108381 rc=0 
+11:48:39 1108380 rc=0 
+11:48:39 1108379 rc=0 
+11:48:39 1108378 rc=0 
+
+==== BEFORE RESET 2026-11-29 09:26:12 JST ====
+1128383 already COMPLETED (started 2026-11-29 00:17:42 JST, ended 01:27:57 JST, exit 0). Resetting nice=0 only on still-PENDING members of the original 16.
+     JOBID                   NAME    STATE   PRIORITY   NICE     NODELIST(REASON)           START_TIME
+   1082046  biu-p2-g4-paired-3407  PENDING      14477  12000           (Priority)  2026-12-01T03:41:38
+   1082047  biu-p2-g4-paired-2026  PENDING      14477  12000           (Priority)  2026-12-01T03:41:38
+   1107921  syn-xfer-scratch-3407  PENDING      14119  12000           (Priority)  2026-12-01T03:41:38
+   1107922 syn-xfer-imagenet-3407  PENDING      14119  12000           (Priority)  2026-12-01T03:41:38
+   1107923 syn-xfer-fractaldb60-3  PENDING      14119  12000           (Priority)  2026-12-01T03:41:38
+   1107924  syn-xfer-scratch-2026  PENDING      14119  12000           (Priority)  2026-12-01T03:41:38
+   1107925 syn-xfer-imagenet-2026  PENDING      14119  12000           (Priority)  2026-12-01T03:41:38
+   1107926 syn-xfer-fractaldb60-2  PENDING      14119  12000           (Priority)  2026-12-01T03:41:38
+2026-11-29 09:26:12 JST 1082046 PENDING scontrol update JobId=1082046 Nice=0 rc=0 
+2026-11-29 09:26:12 JST 1082047 PENDING scontrol update JobId=1082047 Nice=0 rc=0 
+2026-11-29 09:26:12 JST 1107489 SKIP not PENDING (squeue_state=absent_or_finished)
+2026-11-29 09:26:12 JST 1107875 SKIP not PENDING (squeue_state=absent_or_finished)
+2026-11-29 09:26:12 JST 1107921 PENDING scontrol update JobId=1107921 Nice=0 rc=0 
+2026-11-29 09:26:12 JST 1107922 PENDING scontrol update JobId=1107922 Nice=0 rc=0 
+2026-11-29 09:26:12 JST 1107923 PENDING scontrol update JobId=1107923 Nice=0 rc=0 
+2026-11-29 09:26:12 JST 1107924 PENDING scontrol update JobId=1107924 Nice=0 rc=0 
+2026-11-29 09:26:12 JST 1107925 PENDING scontrol update JobId=1107925 Nice=0 rc=0 
+2026-11-29 09:26:12 JST 1107926 PENDING scontrol update JobId=1107926 Nice=0 rc=0 
+2026-11-29 09:26:12 JST 1108378 SKIP not PENDING (squeue_state=absent_or_finished)
+2026-11-29 09:26:12 JST 1108379 SKIP not PENDING (squeue_state=absent_or_finished)
+2026-11-29 09:26:12 JST 1108380 SKIP not PENDING (squeue_state=absent_or_finished)
+2026-11-29 09:26:12 JST 1108381 SKIP not PENDING (squeue_state=absent_or_finished)
+2026-11-29 09:26:12 JST 1108382 SKIP not PENDING (squeue_state=absent_or_finished)
+2026-11-29 09:26:12 JST 1108383 SKIP not PENDING (squeue_state=absent_or_finished)

@@ -1,0 +1,38 @@
+--- /home/s2530007/BiUMamba/plans/synapse_transfer_initialization_v1_20261026/train_synapse_transfer.py	2026-10-26 11:14:56.220008000 +0900
++++ train_synapse_transfer.py	2026-11-27 10:41:25.997172000 +0900
+@@ -101,7 +101,7 @@
+     parser = argparse.ArgumentParser()
+     parser.add_argument("--condition", choices=["scratch", "imagenet", "fractaldb60"], required=True)
+     parser.add_argument("--epochs", type=int, choices=[300], default=300)
+-    parser.add_argument("--seed", type=int, choices=[42], default=42)
++    parser.add_argument("--seed", type=int, choices=[42, 3407, 2026], default=42)
+     parser.add_argument("--work-dir", type=Path, required=True)
+     parser.add_argument("--train-npz", type=Path, default=Path("data/Synapse/train_npz"))
+     parser.add_argument("--protocol-dir", type=Path, default=Path("research/protocols/synapse_v2"))
+--- /home/s2530007/BiUMamba/plans/synapse_transfer_initialization_v1_20261026/run_condition.slurm	2026-10-26 11:14:56.346207000 +0900
++++ run_condition.slurm	2026-11-27 10:41:26.041572000 +0900
+@@ -14,18 +14,22 @@
+ 
+ ROOT=/home/s2530007/BiUMamba
+ SOURCE_REPO="$ROOT/repos/E2_modify_2_synapse_v2_exec"
+-PLAN_DIR="$ROOT/plans/synapse_transfer_initialization_v1_20261026"
++PLAN_DIR="$ROOT/synapse_transfer_seeds_20261127"
+ TRAINER="$PLAN_DIR/train_synapse_transfer.py"
+ SOURCE_DATA="$ROOT/datasets/Synapse/train_npz"
+ IMAGENET_CKPT="$SOURCE_REPO/pre_trained_weights/vmamba_small_e238_ema.pth"
+ FRACTAL_CKPT="$ROOT/checkpoints/fractaldb60_vmamba_encoder_epoch90.pth"
+ CONDITION=${CONDITION:?CONDITION required}
+-SEED=42
++SEED=${SEED:?SEED required}
+ 
+ case "$CONDITION" in
+   scratch|imagenet|fractaldb60) ;;
+   *) echo "Unsupported condition: $CONDITION"; exit 72 ;;
+ esac
++case "$SEED" in
++  42|3407|2026) ;;
++  *) echo "Unsupported seed: $SEED"; exit 72 ;;
++esac
+ 
+ OUTPUT="$ROOT/runs/synapse_transfer_${CONDITION}_seed${SEED}_20261026_hakusan_${SLURM_JOB_ID}"
+ [ ! -e "$OUTPUT" ] || { echo "Refusing to reuse $OUTPUT"; exit 73; }

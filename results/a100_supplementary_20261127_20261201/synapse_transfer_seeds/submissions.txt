@@ -1,0 +1,7 @@
+# submitted 2026-11-27 10:43:15 JST from /home/s2530007/BiUMamba/synapse_transfer_seeds_20261127/run_condition.slurm (sha256 844ea0d540439b6e29bf7a67ae9778019662dbd27f9f2cee1e124fbb79f35675); trainer sha256 3a2e2045ade84d0341a40f3fbbac6b2907c355a16ab1d28d3cbd23faeb8bd2eb
+scratch 3407 1107921
+imagenet 3407 1107922
+fractaldb60 3407 1107923
+scratch 2026 1107924
+imagenet 2026 1107925
+fractaldb60 2026 1107926

@@ -1,0 +1,4 @@
+job_id=1128019
+submitted_jst=2026-11-28 11:16:57 JST
+script=run_smoke_test_v2_cpu.slurm
+partition=VM-CPU cpus=16 mem=64G time=02:00:00 no-gres

@@ -1,0 +1,40 @@
+{
+  "checkpoint": "/home/s2530007/BiUMamba/acdc_label_fraction_seeds_20261127/runs/100pct_scratch_seed2026_job1144976/training/checkpoints/best_validation.pth",
+  "checkpoint_sha256": "252cbda0e011614b773551a0179bc1f445f50bcab597f968c717ea501fbdbe54",
+  "evaluator_sha256": "d7d5e6b650c425d25c5d6cb526f754b087a423e3b027889c7adbaa3b98b6bdf8",
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "inference": {
+    "milliseconds_per_slice": 2.641916910261777,
+    "slice_count": 346,
+    "total_forward_seconds": 0.9141032509505749
+  },
+  "nsd_tolerance_mm": 1.0,
+  "overall": {
+    "mean_dice": 0.9034027209695829,
+    "mean_hd95_mm": 3.5487501099830063,
+    "mean_nsd": 0.9067031451478771
+  },
+  "per_organ": {
+    "left_ventricle": {
+      "dice": 0.9428324360609188,
+      "hd95_mm": 1.8887819300461124,
+      "nsd": 0.9339991225046791,
+      "volume_count": 40
+    },
+    "myocardium": {
+      "dice": 0.887883108034264,
+      "hd95_mm": 1.8997175630047045,
+      "nsd": 0.9231836576732029,
+      "volume_count": 40
+    },
+    "right_ventricle": {
+      "dice": 0.8794926188135659,
+      "hd95_mm": 6.8577508368982025,
+      "nsd": 0.8629266552657491,
+      "volume_count": 40
+    }
+  },
+  "test_list_sha256": "043388a6f69f436e6a8084073b6a5216975912c2c3fc0a667bab2d195e4d1825",
+  "test_volume_count": 40,
+  "training_summary_sha256": "06a8f83607d95de05fd793fa1b7b4bca5ef11e64a37b4b6396b28e6a8f8b8a94"
+}

@@ -1,0 +1,11 @@
+--- /home/s2530007/BiUMamba/acdc_label_fraction_seeds_20261127/reference_originals/train_acdc25.HEAD_e5e5e88.py	2026-11-27 11:09:53.514131000 +0900
++++ /home/s2530007/BiUMamba/acdc_label_fraction_seeds_20261127/train_acdc25.py	2026-11-27 11:09:53.580656000 +0900
+@@ -114,7 +114,7 @@
+     parser.add_argument("--condition", choices=["scratch", "imagenet", "fractaldb60"], required=True)
+     parser.add_argument("--epochs", type=int, required=True)
+     parser.add_argument("--label-fraction", type=int, choices=[25, 50, 100], default=25)
+-    parser.add_argument("--seed", type=int, default=42, choices=[42])
++    parser.add_argument("--seed", type=int, default=42, choices=[42, 3407, 2026])
+     parser.add_argument("--work-dir", type=Path, required=True)
+     parser.add_argument("--data-root", type=Path, default=Path("/workspace/datasets/ACDC_hf_preprocessed_train100"))
+     parser.add_argument("--protocol-dir", type=Path, default=Path("research/protocols/acdc_fractaldb60_pilot_v1"))

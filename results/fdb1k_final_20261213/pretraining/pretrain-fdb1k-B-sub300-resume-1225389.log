@@ -1,0 +1,46 @@
+GUARD OK: /home/s2530007/BiUMamba/fractaldb1k_official_20261129/runs/pretrain_B_sub300_90ep_seed42_job1185067/pretrain/latest_resume.pth epoch=84/90; trainer will resume at epoch 85; last loss=0.0551 acc=0.9887
+backup: /home/s2530007/BiUMamba/fractaldb1k_official_20261129/runs/pretrain_B_sub300_90ep_seed42_job1185067/backup_before_seg1_job1225389_20261210T081259
+total 455952
+drwxr-xr-x 2 s2530007 student       182 Dec 10 08:13 .
+drwxr-xr-x 4 s2530007 student       306 Dec 10 08:12 ..
+-rw-r--r-- 1 s2530007 student 174448101 Dec  8 18:12 latest_resume.prev.pth
+-rw-r--r-- 1 s2530007 student 174448165 Dec  8 19:02 latest_resume.pth
+-rw-r--r-- 1 s2530007 student     17232 Dec  8 19:02 pretraining_history.json
+-rw-r--r-- 1 s2530007 student       268 Dec  5 20:15 run_config.json
+-rw-r--r-- 1 s2530007 student       930 Dec 10 08:13 SHA256SUMS.txt
+NVIDIA A100-PCIE-40GB, GPU-5bd1fc9b-fa65-898f-2b6c-a1f090ef9a86, 40960 MiB, 575.57.08
+RESUMED from /home/s2530007/BiUMamba/fractaldb1k_official_20261129/runs/pretrain_B_sub300_90ep_seed42_job1185067/pretrain/latest_resume.pth at epoch 85/90
+{"accuracy": 0.9883533333333333, "epoch": 85, "img_per_sec": 98.04814813403185, "learning_rate": 1.752016225895703e-05, "loss": 0.056243301016340654, "seconds": 3059.7212258399813}
+{"accuracy": 0.9889266666666666, "epoch": 86, "img_per_sec": 98.23679224119581, "learning_rate": 1.4817305972922728e-05, "loss": 0.053754500108842425, "seconds": 3053.8456433250103}
+{"accuracy": 0.9889466666666666, "epoch": 87, "img_per_sec": 98.23991889413169, "learning_rate": 1.2711661792704722e-05, "loss": 0.05454102113656234, "seconds": 3053.7484494800447}
+{"accuracy": 0.9888966666666666, "epoch": 88, "img_per_sec": 98.24619694892192, "learning_rate": 1.1205795121387023e-05, "loss": 0.05430970823886804, "seconds": 3053.553311137017}
+{"accuracy": 0.98906, "epoch": 89, "img_per_sec": 98.22948669144144, "learning_rate": 1.0301540625547598e-05, "loss": 0.0526292238031871, "seconds": 3054.072764753015}
+{"accuracy": 0.9892133333333333, "epoch": 90, "img_per_sec": 98.28293717209615, "learning_rate": 1e-05, "loss": 0.052915256519195, "seconds": 3052.411828868033}
+{
+  "checkpoint": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/runs/pretrain_B_sub300_90ep_seed42_job1185067/pretrain/fractaldb1k_vmamba_encoder_epoch90.pth",
+  "checkpoint_sha256": "fbfb77ff54e0159c37b4cb33abdbe980f7e55f3c5e40e8c2e4ab119f41f262a0",
+  "classes": 1000,
+  "config": {
+    "arch": "vmamba",
+    "batch_size": 64,
+    "crop": 224,
+    "epochs": 90,
+    "num_classes": 1000,
+    "per_class": 300,
+    "seed": 42,
+    "select_seed": 42,
+    "selection_sha256": "40141644e39eee27c38a4d5e2bd6c31194229c9fedf8868083cb132552b59624",
+    "used_samples": 300000
+  },
+  "cuda_device": "NVIDIA A100-PCIE-40GB",
+  "epochs": 90,
+  "final_accuracy": 0.9892133333333333,
+  "final_loss": 0.052915256519195,
+  "full_dataset_sample_count": 1000000,
+  "peak_gpu_allocated_bytes": 13755398144,
+  "protocol": "fractaldb1k_official_v1",
+  "seed": 42,
+  "sum_epoch_seconds": 273050.55627951503,
+  "torch_version": "1.13.0+cu117",
+  "used_sample_count": 300000
+}

@@ -1,0 +1,52 @@
+{
+  "best_validation_epoch": 163,
+  "best_validation_lesion_positive_dice": 0.7734160602696885,
+  "best_validation_lesion_positive_hd95_px": 34.957205834321265,
+  "epochs": 300,
+  "init_name": "fractaldb1k_B_sub300",
+  "initialization": {
+    "checkpoint": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/runs/pretrain_B_sub300_90ep_seed42_job1185067/pretrain/fractaldb1k_vmamba_encoder_epoch90.pth",
+    "checkpoint_sha256": "fbfb77ff54e0159c37b4cb33abdbe980f7e55f3c5e40e8c2e4ab119f41f262a0",
+    "condition": "fractaldb1k_B_sub300",
+    "matched_encoder_parameters": 13752480,
+    "matched_encoder_stage_tensors": {
+      "0": 29,
+      "1": 29,
+      "2": 29,
+      "3": 26
+    },
+    "matched_encoder_tensors": 117,
+    "mirrored_decoder_parameters": 12088512,
+    "mirrored_decoder_tensors": 91,
+    "source_tensor_count": 117
+  },
+  "mean_epoch_total_seconds": 9.050953259555001,
+  "mean_training_seconds_per_epoch": 7.981738481981059,
+  "mean_validation_seconds_per_epoch": 0.9338055196528633,
+  "method": "E2_modify_2",
+  "parameter_count": 27427561,
+  "peak_gpu_allocated_bytes": 9627368448,
+  "peak_gpu_reserved_bytes": 10297016320,
+  "protocol": "busi_v1_clean",
+  "protocol_hashes": {
+    "/JOBs/tmpdir/slurm_1228682_s2530007/repo/research/protocols/busi_v1_clean/PREPROCESSING_POLICY.md": "a71d8831357d1be26d1fe9c68aa3f780e4745c62caabcd48d74743b2b245db19",
+    "/JOBs/tmpdir/slurm_1228682_s2530007/repo/research/protocols/busi_v1_clean/SEEDS.txt": "88352672b27e6c1900baf26091c7a9ffe3f38248c6c065a620f4b845d5677279",
+    "/JOBs/tmpdir/slurm_1228682_s2530007/repo/research/protocols/busi_v1_clean/TRAINING_CONFIG.json": "1c99d2071ef20f7e2fa1266a1dd0de69a5cbbef4a65407dffafffc2e223c0ae5",
+    "/JOBs/tmpdir/slurm_1228682_s2530007/repo/research/protocols/busi_v1_clean/clean_manifest.csv": "33c4b57e8c48c86ba8ec9efdc5ee88cea07d6d6fa27c2c3bba8b3a1aa45fdd44",
+    "/JOBs/tmpdir/slurm_1228682_s2530007/repo/research/protocols/busi_v1_clean/dataset_comment_list.csv": "e3c2abc0ce027401dc717bf8a7ec76442e30c3cda2df32a0bc8aa197ff1c74a4",
+    "/JOBs/tmpdir/slurm_1228682_s2530007/repo/research/protocols/busi_v1_clean/excluded_groups.csv": "d8c594294bca6ee9d48bbd261d7c51796d471150a7ed61da694654ec6d854d30",
+    "/JOBs/tmpdir/slurm_1228682_s2530007/repo/research/protocols/busi_v1_clean/frozen_augmentation.py": "b472929fe808cc2ac9a0c42d8ebf51bc158b1f4ae1bc52c337ac3dc4e3283865",
+    "/JOBs/tmpdir/slurm_1228682_s2530007/repo/research/protocols/busi_v1_clean/splits/test_groups.txt": "59d938e73ed8e020c2e88e1e7412153203b63cac7d3ec659d14c730a1d8883dc",
+    "/JOBs/tmpdir/slurm_1228682_s2530007/repo/research/protocols/busi_v1_clean/splits/train_groups.txt": "bcd469e897e735c9abbb0643d9a4b1ef7bfc4d5752015ffe6c472bb440cb6eba",
+    "/JOBs/tmpdir/slurm_1228682_s2530007/repo/research/protocols/busi_v1_clean/splits/validation_groups.txt": "c8e7a2e1a026ef3129c69b04ff308a67773973d4c70efc4c182b2c012ca36fb9"
+  },
+  "run_started_unix": 1797114140.9744492,
+  "scan_fusion": "grouped_2d_bidirectional_sum",
+  "seed": 42,
+  "test_dataset_constructed": false,
+  "test_group_count": 105,
+  "total_training_and_validation_seconds": 3610.7946165427566,
+  "train_group_count": 371,
+  "trainable_parameter_count": 27427561,
+  "validation_group_count": 53
+}

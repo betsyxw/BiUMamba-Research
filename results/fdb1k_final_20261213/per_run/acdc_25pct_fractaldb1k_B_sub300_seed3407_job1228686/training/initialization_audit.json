@@ -1,0 +1,16 @@
+{
+  "checkpoint": "/home/s2530007/BiUMamba/fractaldb1k_official_20261129/runs/pretrain_B_sub300_90ep_seed42_job1185067/pretrain/fractaldb1k_vmamba_encoder_epoch90.pth",
+  "checkpoint_sha256": "fbfb77ff54e0159c37b4cb33abdbe980f7e55f3c5e40e8c2e4ab119f41f262a0",
+  "condition": "fractaldb1k_B_sub300",
+  "matched_encoder_parameters": 13752480,
+  "matched_encoder_stage_tensors": {
+    "0": 29,
+    "1": 29,
+    "2": 29,
+    "3": 26
+  },
+  "matched_encoder_tensors": 117,
+  "mirrored_decoder_parameters": 12088512,
+  "mirrored_decoder_tensors": 91,
+  "source_tensor_count": 117
+}

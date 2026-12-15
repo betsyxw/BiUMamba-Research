@@ -1,0 +1,2 @@
+label_fraction_percent,condition,seed,best_validation_epoch,best_validation_dice,best_validation_hd95_mm,test_mean_dice,test_mean_hd95_mm,test_mean_nsd_at_1mm,total_training_hours,mean_epoch_seconds,peak_gpu_allocated_gib,parameter_count,cuda_device_training,inference_ms_per_slice
+50,imagenet,3407,116,0.8928945046557638,2.759691698650132,0.9006507865848143,3.5678736981167103,0.8982926336125653,0.9521563101725445,8.480724547008673,6.834221839904785,27427636,NVIDIA A100-PCIE-40GB,2.8211710210135905

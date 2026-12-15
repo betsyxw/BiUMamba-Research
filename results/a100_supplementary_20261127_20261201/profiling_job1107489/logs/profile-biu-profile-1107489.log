@@ -1,0 +1,57 @@
+job_id=1107489 node=spcc-a100g01 start_utc=2026-11-28T17:43:22Z
+base_commit=d0bfe219269e6f64d115a5e0d6ead1a7762e839f
+NVIDIA A100-PCIE-40GB, GPU-343b242e-d8b4-48f8-fbe7-9a7ade16ae30, 40960 MiB, 575.57.08
+torch 1.13.0+cu117 cuda 11.7 avail True
+meta written; GPU: NVIDIA A100-PCIE-40GB
+=== VM-UNet(E1) (original)
+STAGE:2026-11-29 02:43:38 2924010:2924010 ActivityProfilerController.cpp:294] Completed Stage: Warm Up
+STAGE:2026-11-29 02:43:38 2924010:2924010 ActivityProfilerController.cpp:300] Completed Stage: Collection
+STAGE:2026-11-29 02:43:40 2924010:2924010 output_json.cpp:417] Completed Stage: Post Processing
+  fp32  latency mean 11.513 ms  median 11.382  std 0.246 | peak alloc 0.1711 GB | kernels/fwd 478.0
+STAGE:2026-11-29 02:43:47 2924010:2924010 ActivityProfilerController.cpp:294] Completed Stage: Warm Up
+STAGE:2026-11-29 02:43:47 2924010:2924010 ActivityProfilerController.cpp:300] Completed Stage: Collection
+STAGE:2026-11-29 02:43:50 2924010:2924010 output_json.cpp:417] Completed Stage: Post Processing
+  amp   latency mean 16.516 ms  median 16.488  std 0.248 | peak alloc 0.2203 GB | kernels/fwd 613.1
+  train mem peak alloc 12.7913 GB (bs 32)
+=== BiUMamba(E2_modify_2) (grouped_2d_bidirectional_sum)
+STAGE:2026-11-29 02:44:04 2924010:2924010 ActivityProfilerController.cpp:294] Completed Stage: Warm Up
+STAGE:2026-11-29 02:44:04 2924010:2924010 ActivityProfilerController.cpp:300] Completed Stage: Collection
+STAGE:2026-11-29 02:44:08 2924010:2924010 output_json.cpp:417] Completed Stage: Post Processing
+  fp32  latency mean 22.525 ms  median 22.487  std 0.358 | peak alloc 0.1578 GB | kernels/fwd 660.0
+STAGE:2026-11-29 02:44:18 2924010:2924010 ActivityProfilerController.cpp:294] Completed Stage: Warm Up
+STAGE:2026-11-29 02:44:19 2924010:2924010 ActivityProfilerController.cpp:300] Completed Stage: Collection
+STAGE:2026-11-29 02:44:23 2924010:2924010 output_json.cpp:417] Completed Stage: Post Processing
+  amp   latency mean 28.435 ms  median 28.367  std 0.223 | peak alloc 0.1973 GB | kernels/fwd 896.1
+  train mem peak alloc 9.6490 GB (bs 32)
+=== G4-Single (grouped_4_single)
+STAGE:2026-11-29 02:44:36 2924010:2924010 ActivityProfilerController.cpp:294] Completed Stage: Warm Up
+STAGE:2026-11-29 02:44:36 2924010:2924010 ActivityProfilerController.cpp:300] Completed Stage: Collection
+STAGE:2026-11-29 02:44:40 2924010:2924010 output_json.cpp:417] Completed Stage: Post Processing
+  fp32  latency mean 24.085 ms  median 24.090  std 0.086 | peak alloc 0.144 GB | kernels/fwd 765.0
+STAGE:2026-11-29 02:44:52 2924010:2924010 ActivityProfilerController.cpp:294] Completed Stage: Warm Up
+STAGE:2026-11-29 02:44:52 2924010:2924010 ActivityProfilerController.cpp:300] Completed Stage: Collection
+STAGE:2026-11-29 02:44:57 2924010:2924010 output_json.cpp:417] Completed Stage: Post Processing
+  amp   latency mean 30.244 ms  median 30.244  std 0.174 | peak alloc 0.1833 GB | kernels/fwd 985.1
+  train mem peak alloc 8.0911 GB (bs 32)
+=== G4-Paired (grouped_4_paired)
+STAGE:2026-11-29 02:45:12 2924010:2924010 ActivityProfilerController.cpp:294] Completed Stage: Warm Up
+STAGE:2026-11-29 02:45:13 2924010:2924010 ActivityProfilerController.cpp:300] Completed Stage: Collection
+STAGE:2026-11-29 02:45:19 2924010:2924010 output_json.cpp:417] Completed Stage: Post Processing
+  fp32  latency mean 35.739 ms  median 35.732  std 0.086 | peak alloc 0.1574 GB | kernels/fwd 1097.0
+STAGE:2026-11-29 02:45:36 2924010:2924010 ActivityProfilerController.cpp:294] Completed Stage: Warm Up
+STAGE:2026-11-29 02:45:37 2924010:2924010 ActivityProfilerController.cpp:300] Completed Stage: Collection
+STAGE:2026-11-29 02:45:44 2924010:2924010 output_json.cpp:417] Completed Stage: Post Processing
+  amp   latency mean 44.686 ms  median 44.683  std 0.319 | peak alloc 0.1936 GB | kernels/fwd 1405.1
+  train mem peak alloc 10.1713 GB (bs 32)
+=== VM-UNet-Narrow(E1-Narrow,expand=1.5) (original)
+STAGE:2026-11-29 02:45:58 2924010:2924010 ActivityProfilerController.cpp:294] Completed Stage: Warm Up
+STAGE:2026-11-29 02:45:58 2924010:2924010 ActivityProfilerController.cpp:300] Completed Stage: Collection
+STAGE:2026-11-29 02:46:00 2924010:2924010 output_json.cpp:417] Completed Stage: Post Processing
+  fp32  latency mean 14.057 ms  median 14.058  std 0.054 | peak alloc 0.1341 GB | kernels/fwd 482.0
+STAGE:2026-11-29 02:46:06 2924010:2924010 ActivityProfilerController.cpp:294] Completed Stage: Warm Up
+STAGE:2026-11-29 02:46:06 2924010:2924010 ActivityProfilerController.cpp:300] Completed Stage: Collection
+STAGE:2026-11-29 02:46:08 2924010:2924010 output_json.cpp:417] Completed Stage: Post Processing
+  amp   latency mean 16.963 ms  median 16.962  std 0.058 | peak alloc 0.1716 GB | kernels/fwd 609.1
+  train mem peak alloc 10.1067 GB (bs 32)
+DONE -> /home/s2530007/BiUMamba/profiling_20261127/results_20261128T174328Z_job1107489
+end_utc=2026-11-28T17:46:14Z

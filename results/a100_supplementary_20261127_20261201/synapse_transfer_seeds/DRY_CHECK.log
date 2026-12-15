@@ -1,0 +1,28 @@
+## dry check 2026-11-27 10:41:45 JST
+2a3e8333e32ff8dafa0a0ebb88b5d940b4bfe5fffb4e2c6afdc124a5b08b283f  /home/s2530007/BiUMamba/plans/synapse_transfer_initialization_v1_20261026/train_synapse_transfer.py
+309f4a7a9b2d5df98305957177eab30cc4eb258b307486f8f9712ad31f2db281  /home/s2530007/BiUMamba/repos/E2_modify_2_synapse_v2_exec/models/vmunet/vmamba.py
+cd1a4055f75bceeed2f6947241a50b951c75e756cbe29d5ae26530e0943ae5b7  /home/s2530007/BiUMamba/repos/E2_modify_2_synapse_v2_exec/configs/config_setting_synapse.py
+d73b47f4e1ef6d21b103a6555d04363ba0939b775770ae659956cd4d2503ad39  /home/s2530007/BiUMamba/repos/E2_modify_2_synapse_v2_exec/pre_trained_weights/vmamba_small_e238_ema.pth
+ba5d60a0b4f260b28f3acc5726c31706b2ce4c67f7adcfc48a209fc807a07c37  /home/s2530007/BiUMamba/checkpoints/fractaldb60_vmamba_encoder_epoch90.pth
+2211
+/home/s2530007/BiUMamba/repos/E2_modify_2_synapse_v2_exec/research/protocols/synapse_v2
+                                 [--epochs {300}] [--seed {42,3407,2026}]
+                                 --work-dir WORK_DIR [--train-npz TRAIN_NPZ]
+--
+  --seed {42,3407,2026}
+  --work-dir WORK_DIR
+  "condition": "scratch",
+  "matched_encoder_tensors": 0,
+  "mirrored_decoder_tensors": 0
+audit_rc[scratch]=0
+  "checkpoint_sha256": "d73b47f4e1ef6d21b103a6555d04363ba0939b775770ae659956cd4d2503ad39",
+  "condition": "imagenet",
+  "matched_encoder_tensors": 117,
+  "mirrored_decoder_tensors": 91,
+audit_rc[imagenet]=0
+  "checkpoint_sha256": "ba5d60a0b4f260b28f3acc5726c31706b2ce4c67f7adcfc48a209fc807a07c37",
+  "condition": "fractaldb60",
+  "matched_encoder_tensors": 117,
+  "mirrored_decoder_tensors": 91,
+audit_rc[fractaldb60]=0
+train_synapse_transfer.py: error: argument --seed: invalid choice: 1234 (choose from 42, 3407, 2026)

@@ -1,0 +1,6 @@
+model,scan_fusion,batch,peak_alloc_GB,peak_reserved_GB,sec_per_iter,dp_wrapper,error
+VM-UNet(E1),original,32,12.7913,13.686,0.5584107935428619,True,
+BiUMamba(E2_modify_2),grouped_2d_bidirectional_sum,32,9.649,10.2677,0.29353800136595964,True,
+G4-Single,grouped_4_single,32,8.0911,8.6612,0.20953011140227318,True,
+G4-Paired,grouped_4_paired,32,10.1713,11.1107,0.31497685983777046,True,
+"VM-UNet-Narrow(E1-Narrow,expand=1.5)",original,32,10.1067,10.8129,0.47376137785613537,True,

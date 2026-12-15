@@ -1,0 +1,142 @@
+--- /home/s2530007/BiUMamba/acdc_label_fraction_seeds_20261127/reference_originals/acdc_fractaldb60_25pct_additional_seeds.slurm	2026-09-04 17:48:06.113202000 +0900
++++ /home/s2530007/BiUMamba/acdc_label_fraction_seeds_20261127/run_acdc_label_fraction.slurm	2026-11-27 11:10:33.482165000 +0900
+@@ -1,86 +1,66 @@
+ #!/bin/bash
+-#SBATCH --job-name=acdc-fdb25
++#SBATCH --job-name=acdc-lf
+ #SBATCH --partition=GPU-1A
+ #SBATCH --nodes=1
+ #SBATCH --ntasks=1
+ #SBATCH --cpus-per-task=8
+ #SBATCH --mem=64G
+ #SBATCH --gres=gpu:nvidia_a100:1
+-#SBATCH --time=08:00:00
+-#SBATCH --output=/home/s2530007/BiUMamba/logs/acdc_fdb25-%j.log
+-#SBATCH --error=/home/s2530007/BiUMamba/logs/acdc_fdb25-%j.log
+-
++#SBATCH --time=04:00:00
++#SBATCH --output=/home/s2530007/BiUMamba/logs/acdc_label_fraction_seeds-%j.log
++#SBATCH --error=/home/s2530007/BiUMamba/logs/acdc_label_fraction_seeds-%j.log
++# Created 2026-11-27 for xuwen. One ACDC label-fraction run (50% or 100%) + isolated test evaluation.
++# Same protocol as the seed-42 RunPod extension (run_runpod_extension.sh): train_acdc25.py, 300 epochs,
++# --label-fraction, both init checkpoints passed (only the selected condition is used).
+ set -euo pipefail
+-
+ ROOT=/home/s2530007/BiUMamba
+ REPO="$ROOT/repos/ACDC_fractaldb60_25pct_exec"
+-PYTHON="$ROOT/envs/vmunet-py38/bin/python"
++NEW="$ROOT/acdc_label_fraction_seeds_20261127"
++TRAINER="$NEW/train_acdc25.py"
++EVALUATOR="$NEW/evaluate_single_run.py"
+ DATA="$ROOT/datasets/ACDC_hf_preprocessed_train100"
++IMAGENET="$ROOT/repos/E2_modify_2_synapse_v2_exec/pre_trained_weights/vmamba_small_e238_ema.pth"
+ PRETRAIN="$ROOT/checkpoints/fractaldb60_vmamba_encoder_epoch90.pth"
+-IMAGENET="$REPO/pre_trained_weights/vmamba_small_e238_ema.pth"
+-PROTOCOL="$REPO/research/protocols/acdc_fractaldb60_pilot_v1"
+-RUN_ROOT="$ROOT/runs/acdc_fractaldb60_25pct_additional_seeds_hakusan"
+-
+-test -x "$PYTHON"
+-test -d "$DATA"
+-test -d "$REPO"
+-test -f "$IMAGENET"
+-test -f "$PRETRAIN"
+-
+-mkdir -p "$ROOT/logs" "$RUN_ROOT"
++PROTOCOL_REL="research/protocols/acdc_fractaldb60_pilot_v1"
++CONDITION=${CONDITION:?CONDITION required}
++SEED=${SEED:?SEED required}
++FRACTION=${FRACTION:?FRACTION required}
++case "$CONDITION" in scratch|imagenet|fractaldb60) ;; *) echo "bad CONDITION"; exit 72 ;; esac
++case "$SEED" in 3407|2026) ;; *) echo "bad SEED"; exit 72 ;; esac
++case "$FRACTION" in 50|100) ;; *) echo "bad FRACTION"; exit 72 ;; esac
++OUTPUT="$NEW/runs/${FRACTION}pct_${CONDITION}_seed${SEED}_job${SLURM_JOB_ID}"
++[ ! -e "$OUTPUT" ] || { echo "Refusing to reuse $OUTPUT"; exit 73; }
++mkdir -p "$OUTPUT"
++finish() { code=$?; trap - EXIT; echo "$code" > "$OUTPUT/EXIT_CODE.txt"; date -u +%FT%TZ > "$OUTPUT/FINISHED_UTC.txt"; sync; exit "$code"; }
++trap finish EXIT
++source "$ROOT/envs/miniforge3/etc/profile.d/conda.sh"
++conda activate "$ROOT/envs/vmunet-py38"
++export PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
++export MPLCONFIGDIR="${JOBDIR:-/tmp}/mplconfig_${SLURM_JOB_ID}"; mkdir -p "$MPLCONFIGDIR"
++date -u +%FT%TZ > "$OUTPUT/STARTED_UTC.txt"
++{
++  echo "condition=$CONDITION seed=$SEED label_fraction=$FRACTION epochs=300"
++  echo "job_id=$SLURM_JOB_ID node=$(hostname)"
++  echo "repo_commit=$(git -C "$REPO" rev-parse HEAD)"
++  sha256sum "$TRAINER" "$EVALUATOR" "$IMAGENET" "$PRETRAIN" \
++    "$REPO/$PROTOCOL_REL/splits/train_patients_${FRACTION}pct.txt" \
++    "$REPO/$PROTOCOL_REL/splits/validation_patients.txt" \
++    "$REPO/$PROTOCOL_REL/splits/test_patients.txt" \
++    "$REPO/$PROTOCOL_REL/EXTENSION_CONFIG.json" "$REPO/$PROTOCOL_REL/README.md" \
++    "$REPO/research/protocols/acdc_v1/frozen_augmentation.py"
++  echo "test_access_during_training=false"
++} > "$OUTPUT/run_manifest.txt"
++nvidia-smi --query-gpu=name,uuid,memory.total,driver_version --format=csv,noheader > "$OUTPUT/gpu_info.txt"
+ cd "$REPO"
+-
+-for seed in 3407 2026; do
+-  for condition in scratch imagenet fractaldb60; do
+-    output="$RUN_ROOT/seed${seed}_${condition}"
+-    if [[ -f "$output/COMPLETED_UTC.txt" ]]; then
+-      echo "Already complete, verifying and skipping: $output"
+-      test -f "$output/checkpoints/best_validation.pth"
+-      test "$("$PYTHON" -c 'import json,sys; print(json.load(open(sys.argv[1]))["epochs"])' "$output/training_summary.json")" = 300
+-      continue
+-    fi
+-    if [[ -e "$output" ]]; then
+-      echo "Incomplete output already exists; refusing to overwrite: $output"
+-      exit 73
+-    fi
+-
+-    args=(
+-      --condition "$condition"
+-      --epochs 300
+-      --label-fraction 25
+-      --seed "$seed"
+-      --work-dir "$output"
+-      --data-root "$DATA"
+-      --protocol-dir "$PROTOCOL"
+-    )
+-
+-    if [[ "$condition" == imagenet ]]; then
+-      args+=(--imagenet-checkpoint "$IMAGENET")
+-    elif [[ "$condition" == fractaldb60 ]]; then
+-      args+=(--fractaldb60-checkpoint "$PRETRAIN")
+-    fi
+-
+-    {
+-      echo "job_id=$SLURM_JOB_ID"
+-      echo "node=$(hostname)"
+-      echo "condition=$condition"
+-      echo "seed=$seed"
+-      echo "source_commit=$(git rev-parse HEAD 2>/dev/null || true)"
+-      echo "fractaldb60_checkpoint_sha256=$(sha256sum "$PRETRAIN" | awk '{print $1}')"
+-    } > "$output.manifest.txt"
+-
+-    "$PYTHON" "$PROTOCOL/train_acdc25.py" "${args[@]}"
+-
+-    test -f "$output/checkpoints/best_validation.pth"
+-    test -f "$output/training_summary.json"
+-    test "$("$PYTHON" -c 'import json,sys; print(json.load(open(sys.argv[1]))["epochs"])' "$output/training_summary.json")" = 300
+-    sha256sum \
+-      "$output/checkpoints/best_validation.pth" \
+-      "$output/training_summary.json" \
+-      "$output/validation_history.json" \
+-      > "$output/SHA256SUMS.txt"
+-    date -u +%FT%TZ > "$output/COMPLETED_UTC.txt"
+-  done
+-done
+-
+-date -u +%FT%TZ > "$RUN_ROOT/ALL_ADDITIONAL_SEEDS_COMPLETED_UTC.txt"
++python "$TRAINER" \
++  --condition "$CONDITION" --label-fraction "$FRACTION" --epochs 300 --seed "$SEED" \
++  --work-dir "$OUTPUT/training" --data-root "$DATA" --protocol-dir "$PROTOCOL_REL" \
++  --imagenet-checkpoint "$IMAGENET" --fractaldb60-checkpoint "$PRETRAIN" \
++  2>&1 | tee "$OUTPUT/console.log"
++sha256sum "$OUTPUT/training/checkpoints/best_validation.pth" "$OUTPUT/training/training_summary.json" \
++  "$OUTPUT/training/validation_history.json" > "$OUTPUT/SHA256SUMS.txt"
++cd /tmp
++python "$EVALUATOR" --repo-root "$REPO" --run-dir "$OUTPUT/training" \
++  --condition "$CONDITION" --seed "$SEED" --fraction "$FRACTION" \
++  --data-root "$DATA" --test-list "$REPO/$PROTOCOL_REL/splits/test_patients.txt" \
++  --output-dir "$OUTPUT/isolated_test" 2>&1 | tee "$OUTPUT/isolated_test_console.log"

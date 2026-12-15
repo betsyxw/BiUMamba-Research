@@ -1,0 +1,8 @@
+{
+  "research/protocols/acdc_fractaldb60_pilot_v1/EXTENSION_CONFIG.json": "c625e6883b6ebea90d4428a3f66e50a0c55376749e1310b616f1ff3b9c675488",
+  "research/protocols/acdc_fractaldb60_pilot_v1/README.md": "29ce57bc56642207d2437f0394e81c6d7ae5e6289dd6a03dbe6e70bd7e01dc8e",
+  "research/protocols/acdc_fractaldb60_pilot_v1/splits/test_patients.txt": "043388a6f69f436e6a8084073b6a5216975912c2c3fc0a667bab2d195e4d1825",
+  "research/protocols/acdc_fractaldb60_pilot_v1/splits/train_patients_100pct.txt": "d2bec93123b85ca4f7a7da3a86848a41b86f7f5a6717bc70828f6d5fb984f618",
+  "research/protocols/acdc_fractaldb60_pilot_v1/splits/validation_patients.txt": "f24ca9e3d37ff1aa52685df7e51088a5f8c2f1c5d9c07d9de9160f1663752671",
+  "research/protocols/acdc_v1/frozen_augmentation.py": "73033f8422f9c69528683b1f9aabec1a3b405f5c090c4ea6d679bf008be46279"
+}
