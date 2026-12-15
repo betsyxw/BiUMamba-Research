@@ -21,6 +21,8 @@ Key result: with all three seeds, FractalDB-1k gives validation Dice of 89.09 ±
 
 - Thesis Figures 1.1 to 1.3 were added under `research/thesis_figures_20261215/` (folders `fig1_1_modalities_v2`, `fig1_2_challenges_v2`, `fig1_3_ss2d`). Each folder has the generating script and the source record. Figures 1.1 and 1.2 (and Figure 1.3 v2) show real Synapse, ACDC or BUSI images, so their finished PDF and PNG files are not uploaded. Figure 1.3 v1, a vector schematic without any medical image, is uploaded as PDF and PNG.
 
+- We made two small fixes in this README. The old "Update history" section no longer says that new entries go there; it now points to Latest updates. The link to the patient-level forest plot now points to the PDF file, because the PNG file does not exist.
+
 - We also updated the "Last updated" date at the top of this README to 20261215.
 
 ### 20261214
@@ -203,14 +205,12 @@ and [final paper evidence package](research/paper_evidence_20260912/).
   [method diagram](research/result_img/paper_evidence_20260912/Figure_method_E1_vs_BiUMamba.png),
   [Dice–memory Pareto figure](research/result_img/paper_evidence_20260912/Figure_pareto_Dice_vs_memory.png),
   [NSD–memory Pareto figure](research/result_img/paper_evidence_20260912/Figure_pareto_NSD_vs_memory.png),
-  and [patient-level forest plot](research/result_img/paper_evidence_20260912/Figure_patient_level_forest_plot.png).
+  and [patient-level forest plot](research/result_img/paper_evidence_20260912/Figure_patient_level_forest_plot.pdf).
   The corresponding PDF files remain in the same directory.
 
 - **20261201** — Marked the Synapse rows of the public Table 7 CSV as superseded. Added a corrected Table 7 file. The corrected Synapse statistics come from the 20260909 Step 20 correction report. The ACDC and BUSI rows are unchanged. Added a unit note. Corrected Synapse table headers that wrongly said "HD95 (mm)" or "NSD@1mm". Those Synapse values are protocol units. No experimental numbers in the header-only files were changed. `reproducibility/SOURCE_RECOVERY_AUDIT.md` was not edited.
 
-For every future README update, update the `Last updated` date and append a
-new entry here using `YYYYMMDD`. Preserve earlier entries; updates made on the
-same day may share the same date.
+New updates are now recorded at the top of this README, in [Latest updates](#latest-updates).
 
 ### Experimental status
 
