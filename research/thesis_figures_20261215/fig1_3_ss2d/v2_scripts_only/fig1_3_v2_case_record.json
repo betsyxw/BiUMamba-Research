@@ -1,0 +1,69 @@
+{
+  "figure": "Fig_1_3_SS2D_Scanning_v2",
+  "created": "2026-12-14T17:00:40+09:00",
+  "background": {
+    "dataset": "Synapse (TransUNet-style train_npz), same slice as Fig. 1.1 v2",
+    "case": "case0007",
+    "slice_index": 98,
+    "file": "case0007_slice098.npz",
+    "sha256": "812bff5468d9ac52e71a6032fdd22c2654303b4028af3ae5875fb47da398f636",
+    "orientation": "array.T = radiological axial view (as Fig. 1.1 v2)",
+    "windowing": "npz values already in [0,1] (standard window), unchanged",
+    "gt_mask_used": false,
+    "display": "blended toward white: displayed = 1 - 0.42 * (1 - image); no other pixel change"
+  },
+  "sequences": {
+    "a": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "b": [
+      1,
+      4,
+      7,
+      2,
+      5,
+      8,
+      3,
+      6,
+      9
+    ],
+    "c": [
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+    ],
+    "d": [
+      9,
+      6,
+      3,
+      8,
+      5,
+      2,
+      7,
+      4,
+      1
+    ]
+  },
+  "colors": {
+    "horizontal": "#8B1A1A",
+    "vertical": "#0B3D91",
+    "start": "#1B8A3A",
+    "end": "#111111"
+  },
+  "ct_alpha": 0.42,
+  "all_arrow_checks_passed": true
+}

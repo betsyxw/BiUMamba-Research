@@ -1,0 +1,904 @@
+{
+  "figure": "Fig_1_2_Challenges_v2",
+  "version": "v2",
+  "cases": {
+    "row_a": {
+      "dataset": "Synapse",
+      "file": "synapse/case0007_slice105.npz",
+      "sha256_image": "3129ca537f9cfabac9f943ab6775e17cfe0a059a4fa9a10d208f88616c3b0019",
+      "window_rows_cols_in_source_px": [
+        134,
+        353,
+        193,
+        412
+      ],
+      "enlarge_factor_rule": 1.45,
+      "magnification": 2.34,
+      "area_pct_of_image": 0.8991,
+      "gt_bbox_wh_px": [
+        151,
+        71
+      ],
+      "render_fidelity_dice_full": 0.9922,
+      "render_fidelity_dice_enlarged": 0.9896,
+      "case": "case0007",
+      "slice_index": 105,
+      "split": "train (Synapse train_npz; not a test case)",
+      "label_used": "6 = Pancreas (synapse_v1 frozen mapping)",
+      "orientation": "array.T (radiological view)",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Synapse/train_npz/case0007_slice105.npz",
+      "note": "same patient (case0007) as Fig. 1.1 v2, different slice"
+    },
+    "row_b": {
+      "dataset": "BUSI",
+      "file": "busi/benign/benign (75).png",
+      "sha256_image": "503515d92302a59f51810ed1f074f8913ccf85b19fae5da13d75eb95323f4484",
+      "window_rows_cols_in_source_px": [
+        163,
+        379,
+        199,
+        415
+      ],
+      "enlarge_factor_rule": 1.3,
+      "magnification": 3.17,
+      "area_pct_of_image": 3.567,
+      "gt_bbox_wh_px": [
+        166,
+        108
+      ],
+      "render_fidelity_dice_full": 0.9989,
+      "render_fidelity_dice_enlarged": 0.9961,
+      "group_id": "group_0075",
+      "sample_id": "benign (75)",
+      "class_name_from_dataset": "benign",
+      "split": "train",
+      "sha256_mask": "53246406fbb061c351358736c8c0c21f5a8048cc94782808cceb1804309f1afd",
+      "manifest_annotation": "(none)",
+      "image_size_wh": [
+        685,
+        578
+      ],
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/benign/benign (75).png",
+      "note": "class label is recorded here only; the figure makes no benign/malignant or diagnostic claim"
+    },
+    "row_c": {
+      "dataset": "BUSI",
+      "file": "busi/benign/benign (183).png",
+      "sha256_image": "41c33e7bb6fba618239c724a7038bf35cabf1f23c3e4a57cabad6abc3837c521",
+      "window_rows_cols_in_source_px": [
+        150,
+        354,
+        262,
+        466
+      ],
+      "enlarge_factor_rule": 2.4,
+      "magnification": 4.49,
+      "area_pct_of_image": 0.7528,
+      "gt_bbox_wh_px": [
+        85,
+        71
+      ],
+      "render_fidelity_dice_full": 0.9987,
+      "render_fidelity_dice_enlarged": 0.996,
+      "group_id": "group_0149",
+      "sample_id": "benign (183)",
+      "class_name_from_dataset": "benign",
+      "split": "train",
+      "sha256_mask": "bd045a38569696865d5ec1fe5a1b3d8259621f85ece95cc6788ac4e1ca45b87c",
+      "manifest_annotation": "(none)",
+      "image_size_wh": [
+        916,
+        683
+      ],
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/benign/benign (183).png",
+      "note": "class label is recorded here only; the figure makes no benign/malignant or diagnostic claim"
+    }
+  },
+  "selection": {
+    "synapse_row_a": {
+      "rule": "Hakusan read-only scan of all 18 Synapse TRAIN cases (train_npz, 373 slices with pancreas>=500 px). Pancreas (label 6) vs. a surrounding ring (8 px dilation minus 1 px dilation); dHU_soft = mean(pancreas) - mean(soft-tissue ring pixels, -65..195 HU-eq.); dHU_all = same vs. all body ring pixels. HU-eq = -125 + 400*I (standard window of the TransUNet npz data; assumption). Lowest |dHU_soft| among slices with >=1000 pancreas pixels, then checked visually (pancreas visibly merged with neighbours).",
+      "chosen": {
+        "slice": "case0007_slice105",
+        "pancreas_px": 2357,
+        "mean_HU_eq_pancreas": 49.6,
+        "mean_HU_eq_soft_ring": 49.2,
+        "dHU_soft": 0.4,
+        "dHU_all_ring": 11.9,
+        "sd_pancreas": 42.3,
+        "sd_ring": 59.5,
+        "soft_fraction_of_ring": 0.91
+      },
+      "top10_overall_by_abs_dHU_soft": [
+        {
+          "slice": "case0031_slice045",
+          "px": 637,
+          "HU_P": 62.9,
+          "HU_ring": 62.8,
+          "dHU_soft": 0.1,
+          "dHU_all": 52.3,
+          "sdP": 28.6,
+          "sdR": 66.1,
+          "softfrac": 0.62
+        },
+        {
+          "slice": "case0027_slice054",
+          "px": 754,
+          "HU_P": 45.1,
+          "HU_ring": 44.9,
+          "dHU_soft": 0.2,
+          "dHU_all": 11.6,
+          "sdP": 36.1,
+          "sdR": 65.4,
+          "softfrac": 0.89
+        },
+        {
+          "slice": "case0007_slice105",
+          "px": 2357,
+          "HU_P": 49.6,
+          "HU_ring": 49.2,
+          "dHU_soft": 0.4,
+          "dHU_all": 11.9,
+          "sdP": 42.3,
+          "sdR": 59.5,
+          "softfrac": 0.91
+        },
+        {
+          "slice": "case0033_slice062",
+          "px": 797,
+          "HU_P": 12,
+          "HU_ring": 11.5,
+          "dHU_soft": 0.4,
+          "dHU_all": 45.6,
+          "sdP": 51.5,
+          "sdR": 48.9,
+          "softfrac": 0.53
+        },
+        {
+          "slice": "case0027_slice056",
+          "px": 683,
+          "HU_P": 53.9,
+          "HU_ring": 53.4,
+          "dHU_soft": 0.5,
+          "dHU_all": 5.4,
+          "sdP": 35.3,
+          "sdR": 56.4,
+          "softfrac": 0.96
+        },
+        {
+          "slice": "case0033_slice069",
+          "px": 3189,
+          "HU_P": 7.8,
+          "HU_ring": 7.2,
+          "dHU_soft": 0.6,
+          "dHU_all": 51.6,
+          "sdP": 51.8,
+          "sdR": 57.6,
+          "softfrac": 0.44
+        },
+        {
+          "slice": "case0023_slice063",
+          "px": 1166,
+          "HU_P": 2.5,
+          "HU_ring": 3.2,
+          "dHU_soft": -0.7,
+          "dHU_all": 44.4,
+          "sdP": 28.6,
+          "sdR": 40.5,
+          "softfrac": 0.47
+        },
+        {
+          "slice": "case0033_slice065",
+          "px": 1156,
+          "HU_P": 1.4,
+          "HU_ring": 0.6,
+          "dHU_soft": 0.7,
+          "dHU_all": 31.6,
+          "sdP": 47.5,
+          "sdR": 55.3,
+          "softfrac": 0.62
+        },
+        {
+          "slice": "case0028_slice059",
+          "px": 1057,
+          "HU_P": 64.9,
+          "HU_ring": 64.2,
+          "dHU_soft": 0.8,
+          "dHU_all": 29.3,
+          "sdP": 33.7,
+          "sdR": 56.6,
+          "softfrac": 0.8
+        },
+        {
+          "slice": "case0031_slice036",
+          "px": 832,
+          "HU_P": 50.1,
+          "HU_ring": 49.3,
+          "dHU_soft": 0.8,
+          "dHU_all": 31.9,
+          "sdP": 32.6,
+          "sdR": 65.9,
+          "softfrac": 0.74
+        }
+      ],
+      "top10_with_ge1000_px": [
+        {
+          "slice": "case0007_slice105",
+          "px": 2357,
+          "HU_P": 49.6,
+          "HU_ring": 49.2,
+          "dHU_soft": 0.4,
+          "dHU_all": 11.9,
+          "sdP": 42.3,
+          "sdR": 59.5,
+          "softfrac": 0.91
+        },
+        {
+          "slice": "case0033_slice069",
+          "px": 3189,
+          "HU_P": 7.8,
+          "HU_ring": 7.2,
+          "dHU_soft": 0.6,
+          "dHU_all": 51.6,
+          "sdP": 51.8,
+          "sdR": 57.6,
+          "softfrac": 0.44
+        },
+        {
+          "slice": "case0023_slice063",
+          "px": 1166,
+          "HU_P": 2.5,
+          "HU_ring": 3.2,
+          "dHU_soft": -0.7,
+          "dHU_all": 44.4,
+          "sdP": 28.6,
+          "sdR": 40.5,
+          "softfrac": 0.47
+        },
+        {
+          "slice": "case0033_slice065",
+          "px": 1156,
+          "HU_P": 1.4,
+          "HU_ring": 0.6,
+          "dHU_soft": 0.7,
+          "dHU_all": 31.6,
+          "sdP": 47.5,
+          "sdR": 55.3,
+          "softfrac": 0.62
+        },
+        {
+          "slice": "case0028_slice059",
+          "px": 1057,
+          "HU_P": 64.9,
+          "HU_ring": 64.2,
+          "dHU_soft": 0.8,
+          "dHU_all": 29.3,
+          "sdP": 33.7,
+          "sdR": 56.6,
+          "softfrac": 0.8
+        },
+        {
+          "slice": "case0039_slice069",
+          "px": 2291,
+          "HU_P": 54.7,
+          "HU_ring": 53.8,
+          "dHU_soft": 0.9,
+          "dHU_all": 51.7,
+          "sdP": 43.2,
+          "sdR": 68.9,
+          "softfrac": 0.58
+        },
+        {
+          "slice": "case0023_slice064",
+          "px": 1053,
+          "HU_P": 5.8,
+          "HU_ring": 4.7,
+          "dHU_soft": 1.1,
+          "dHU_all": 57.8,
+          "sdP": 22.7,
+          "sdR": 37.5,
+          "softfrac": 0.39
+        },
+        {
+          "slice": "case0033_slice071",
+          "px": 3201,
+          "HU_P": 20,
+          "HU_ring": 21.3,
+          "dHU_soft": -1.3,
+          "dHU_all": 57.7,
+          "sdP": 53.6,
+          "sdR": 60.5,
+          "softfrac": 0.44
+        },
+        {
+          "slice": "case0031_slice040",
+          "px": 1131,
+          "HU_P": 53.8,
+          "HU_ring": 52.5,
+          "dHU_soft": 1.4,
+          "dHU_all": 48.8,
+          "sdP": 35.3,
+          "sdR": 71.3,
+          "softfrac": 0.65
+        },
+        {
+          "slice": "case0021_slice094",
+          "px": 1302,
+          "HU_P": 113,
+          "HU_ring": 114.5,
+          "dHU_soft": -1.5,
+          "dHU_all": -26.1,
+          "sdP": 21.6,
+          "sdR": 45.3,
+          "softfrac": 0.79
+        }
+      ],
+      "median_abs_dHU_soft_all_slices": 20.8,
+      "viewed_candidates": [
+        "case0007_slice105",
+        "case0027_slice054",
+        "case0027_slice056",
+        "case0039_slice069",
+        "case0031_slice045",
+        "case0028_slice059",
+        "case0023_slice063",
+        "case0033_slice062"
+      ]
+    },
+    "busi_row_b": {
+      "rule": "Pool = BUSI train+validation (busi_v1_clean manifest, test rows removed; non-normal, one mask), lesion area 2-30 %, inside/outside contrast >= 15 gray levels. sharpness index = mean Gaussian(sigma=2) gradient magnitude on the GT boundary / |mean inside - mean outside| (lower = blurrier); speckle CV = median 7x7 local std/mean of the tissue >=10 px outside the lesion (higher = noisier). rank_sum = rank(sharpness ascending) + rank(speckle descending). Chosen = best rank_sum among cases with empty annotation column, no burned-in glyph pixels (>235) in the image border, lesion not touching the image edge and an image of normal size (>=500 px).",
+      "chosen": {
+        "group_id": "group_0075",
+        "sharpness": 0.08220272133478795,
+        "speckle_cv": 0.1317090462055457,
+        "contrast": 113.38097430251926,
+        "area_pct": 3.5670446796150834,
+        "rank_sum": 83,
+        "pool_size": 240
+      },
+      "pool_median": {
+        "sharpness": 0.10115688240211865,
+        "speckle_cv": 0.1008051266702502
+      },
+      "top14": [
+        {
+          "group_id": "group_0482",
+          "cls": "malignant",
+          "split": "train",
+          "annotation": "doppler",
+          "area_pct": 10.24767861624293,
+          "sharp": 0.053108685929397124,
+          "speckle_cv": 0.12438210199956946,
+          "contrast": 67.85875930152888,
+          "rank_sum": 32
+        },
+        {
+          "group_id": "group_0423",
+          "cls": "malignant",
+          "split": "train",
+          "annotation": "",
+          "area_pct": 7.8098978790259235,
+          "sharp": 0.07880819177698732,
+          "speckle_cv": 0.13364250794889782,
+          "contrast": 60.25782259504986,
+          "rank_sum": 69
+        },
+        {
+          "group_id": "group_0474",
+          "cls": "malignant",
+          "split": "train",
+          "annotation": "pictogram",
+          "area_pct": 13.27047294219336,
+          "sharp": 0.06981411844220184,
+          "speckle_cv": 0.1206885881247951,
+          "contrast": 41.240296143096316,
+          "rank_sum": 69
+        },
+        {
+          "group_id": "group_0391",
+          "cls": "malignant",
+          "split": "train",
+          "annotation": "",
+          "area_pct": 19.513368307056158,
+          "sharp": 0.06901513306177219,
+          "speckle_cv": 0.11867092951841118,
+          "contrast": 49.16906533822749,
+          "rank_sum": 70
+        },
+        {
+          "group_id": "group_0075",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "",
+          "area_pct": 3.5670446796150834,
+          "sharp": 0.08220272133478795,
+          "speckle_cv": 0.1317090462055457,
+          "contrast": 113.38097430251926,
+          "rank_sum": 83
+        },
+        {
+          "group_id": "group_0026",
+          "cls": "benign",
+          "split": "validation",
+          "annotation": "",
+          "area_pct": 12.880651812335685,
+          "sharp": 0.08825886689739143,
+          "speckle_cv": 0.1417531087801276,
+          "contrast": 109.18125773022716,
+          "rank_sum": 86
+        },
+        {
+          "group_id": "group_0366",
+          "cls": "malignant",
+          "split": "train",
+          "annotation": "",
+          "area_pct": 19.00274769678358,
+          "sharp": 0.07844696145614137,
+          "speckle_cv": 0.11800555363458073,
+          "contrast": 48.7776503012837,
+          "rank_sum": 94
+        },
+        {
+          "group_id": "group_0285",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "pictogram",
+          "area_pct": 25.406849508099604,
+          "sharp": 0.09232810199405848,
+          "speckle_cv": 0.14123684300515954,
+          "contrast": 51.29668350841642,
+          "rank_sum": 100
+        },
+        {
+          "group_id": "group_0328",
+          "cls": "malignant",
+          "split": "train",
+          "annotation": "measurement",
+          "area_pct": 16.466029782612697,
+          "sharp": 0.09355853648831092,
+          "speckle_cv": 0.13853353855876624,
+          "contrast": 52.964419316149474,
+          "rank_sum": 109
+        },
+        {
+          "group_id": "group_0156",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "pictogram",
+          "area_pct": 8.907472896979534,
+          "sharp": 0.07935312716001638,
+          "speckle_cv": 0.11446528956042014,
+          "contrast": 66.04809464671177,
+          "rank_sum": 112
+        },
+        {
+          "group_id": "group_0150",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "",
+          "area_pct": 14.326059201120245,
+          "sharp": 0.07481447741178221,
+          "speckle_cv": 0.11101648578823509,
+          "contrast": 110.58685676690925,
+          "rank_sum": 114
+        },
+        {
+          "group_id": "group_0316",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "",
+          "area_pct": 16.40299040670711,
+          "sharp": 0.06791804018789117,
+          "speckle_cv": 0.10541275756520539,
+          "contrast": 89.96988309027242,
+          "rank_sum": 119
+        },
+        {
+          "group_id": "group_0369",
+          "cls": "malignant",
+          "split": "train",
+          "annotation": "",
+          "area_pct": 23.477922227275343,
+          "sharp": 0.06318885553375268,
+          "speckle_cv": 0.10341437306902157,
+          "contrast": 36.701870521318725,
+          "rank_sum": 122
+        },
+        {
+          "group_id": "group_0041",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "",
+          "area_pct": 8.904207362885048,
+          "sharp": 0.07046266650769525,
+          "speckle_cv": 0.10599196090977259,
+          "contrast": 63.23274976657329,
+          "rank_sum": 127
+        }
+      ],
+      "skipped_better_ranked": {
+        "group_0482": "annotation=doppler",
+        "group_0423": "annotation empty, rank_sum 69, but the image is only 190x335 px and the lesion is 9 px from the right edge",
+        "group_0474": "annotation=pictogram",
+        "group_0391": "burned-in glyph pixels in the border"
+      },
+      "viewed_candidates": [
+        "group_0423",
+        "group_0391",
+        "group_0075",
+        "group_0366",
+        "group_0150",
+        "group_0316",
+        "group_0369",
+        "group_0041"
+      ],
+      "rejected_after_viewing": {
+        "group_0366": "rank 6 and clean, but the lesion occupies 19 % of the image so the enlarged window would cover the whole image (x1.4)",
+        "group_0150": "clear boundary on visual check",
+        "group_0316": "clear boundary on visual check"
+      }
+    },
+    "busi_row_c": {
+      "rule": "BUSI train+validation, lesion area < 1 % of the image, bounding box >= 14 px both sides, contrast >= 10; smallest areas listed; chosen = smallest-area case with empty annotation, clean image border, zero near-white (>235) pixels in the whole image (no burned-in glyphs): group_0070 (val, 1.03 %), group_0071 (0.89 %), group_0149 (0.75 %) -> smallest = group_0149. Smaller cases were rejected: group_0122 (0.28 %, a second unlabeled dark spot), group_0124 (0.56 %, 82 glyph pixels), group_0047/0138/0136/0121/0029 (glyph pixels).",
+      "chosen": {
+        "group_id": "group_0149",
+        "area_pct": 0.7528435428081863,
+        "bbox_wh": [
+          85,
+          71
+        ],
+        "image_wh": [
+          916,
+          683
+        ]
+      },
+      "smallest25": [
+        {
+          "group_id": "group_0122",
+          "cls": "benign",
+          "split": "validation",
+          "annotation": "",
+          "area_pct": 0.2812360053739364,
+          "bbox_wh": [
+            47,
+            31
+          ],
+          "contrast": 119.1634941183992
+        },
+        {
+          "group_id": "group_0001",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "text",
+          "area_pct": 0.37173878550218736,
+          "bbox_wh": [
+            51,
+            26
+          ],
+          "contrast": 134.16250000000002
+        },
+        {
+          "group_id": "group_0011",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "measurement",
+          "area_pct": 0.4823918327180839,
+          "bbox_wh": [
+            72,
+            38
+          ],
+          "contrast": 148.8339717482184
+        },
+        {
+          "group_id": "group_0131",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "",
+          "area_pct": 0.48366469015230784,
+          "bbox_wh": [
+            46,
+            33
+          ],
+          "contrast": 101.67584415584416
+        },
+        {
+          "group_id": "group_0019",
+          "cls": "benign",
+          "split": "validation",
+          "annotation": "text",
+          "area_pct": 0.49837040787267034,
+          "bbox_wh": [
+            56,
+            42
+          ],
+          "contrast": 87.21341375622198
+        },
+        {
+          "group_id": "group_0047",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "",
+          "area_pct": 0.5117003282140897,
+          "bbox_wh": [
+            69,
+            41
+          ],
+          "contrast": 116.15924885757806
+        },
+        {
+          "group_id": "group_0138",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "",
+          "area_pct": 0.5224034374069862,
+          "bbox_wh": [
+            57,
+            30
+          ],
+          "contrast": 73.07803417971465
+        },
+        {
+          "group_id": "group_0136",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "",
+          "area_pct": 0.5305785815004428,
+          "bbox_wh": [
+            57,
+            31
+          ],
+          "contrast": 60.46035283692704
+        },
+        {
+          "group_id": "group_0121",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "",
+          "area_pct": 0.5380375544028634,
+          "bbox_wh": [
+            57,
+            31
+          ],
+          "contrast": 140.67250229516105
+        },
+        {
+          "group_id": "group_0029",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "",
+          "area_pct": 0.5459484069109738,
+          "bbox_wh": [
+            51,
+            32
+          ],
+          "contrast": 76.18917963692095
+        },
+        {
+          "group_id": "group_0267",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "measurement&text",
+          "area_pct": 0.5557912267471091,
+          "bbox_wh": [
+            66,
+            27
+          ],
+          "contrast": 78.75744078469991
+        },
+        {
+          "group_id": "group_0124",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "",
+          "area_pct": 0.5635418775730581,
+          "bbox_wh": [
+            46,
+            41
+          ],
+          "contrast": 99.32061711930166
+        },
+        {
+          "group_id": "group_0091",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "",
+          "area_pct": 0.6044862395668847,
+          "bbox_wh": [
+            94,
+            44
+          ],
+          "contrast": 81.36601708069799
+        },
+        {
+          "group_id": "group_0167",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "text",
+          "area_pct": 0.6056673155959333,
+          "bbox_wh": [
+            53,
+            35
+          ],
+          "contrast": 75.43171042519043
+        },
+        {
+          "group_id": "group_0007",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "",
+          "area_pct": 0.611081536687073,
+          "bbox_wh": [
+            58,
+            48
+          ],
+          "contrast": 110.24558864074993
+        },
+        {
+          "group_id": "group_0031",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "",
+          "area_pct": 0.6189474817295161,
+          "bbox_wh": [
+            51,
+            39
+          ],
+          "contrast": 96.54951327594105
+        },
+        {
+          "group_id": "group_0132",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "",
+          "area_pct": 0.6272401433691757,
+          "bbox_wh": [
+            63,
+            32
+          ],
+          "contrast": 75.92613046147068
+        },
+        {
+          "group_id": "group_0086",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "",
+          "area_pct": 0.6844709266854596,
+          "bbox_wh": [
+            96,
+            40
+          ],
+          "contrast": 82.3864376507077
+        },
+        {
+          "group_id": "group_0090",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "",
+          "area_pct": 0.741772129046235,
+          "bbox_wh": [
+            64,
+            61
+          ],
+          "contrast": 87.80607370403574
+        },
+        {
+          "group_id": "group_0151",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "",
+          "area_pct": 0.7491284502587694,
+          "bbox_wh": [
+            77,
+            52
+          ],
+          "contrast": 84.30430790228107
+        },
+        {
+          "group_id": "group_0149",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "",
+          "area_pct": 0.7528435428081863,
+          "bbox_wh": [
+            85,
+            71
+          ],
+          "contrast": 54.99260268364473
+        },
+        {
+          "group_id": "group_0074",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "",
+          "area_pct": 0.8046200765686847,
+          "bbox_wh": [
+            65,
+            40
+          ],
+          "contrast": 118.61517297210423
+        },
+        {
+          "group_id": "group_0015",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "",
+          "area_pct": 0.8317829499411487,
+          "bbox_wh": [
+            67,
+            62
+          ],
+          "contrast": 108.69772574722629
+        },
+        {
+          "group_id": "group_0128",
+          "cls": "benign",
+          "split": "train",
+          "annotation": "",
+          "area_pct": 0.843545997036325,
+          "bbox_wh": [
+            71,
+            59
+          ],
+          "contrast": 98.77404320847484
+        },
+        {
+          "group_id": "group_0043",
+          "cls": "benign",
+          "split": "validation",
+          "annotation": "",
+          "area_pct": 0.8500164095831967,
+          "bbox_wh": [
+            54,
+            53
+          ],
+          "contrast": 76.2322780004859
+        }
+      ]
+    }
+  },
+  "colors": {
+    "pancreas": "#e7298a",
+    "busi_lesion": "#F5D033",
+    "box": "#FFE600",
+    "box_style": "solid 1.6 pt with dark edging",
+    "boundary_style": "dashed (4,2.5) 0.9 pt in mask color",
+    "mask_alpha": {
+      "synapse": 0.55,
+      "busi": 0.7
+    }
+  },
+  "layout": {
+    "figure_in": [
+      9.0,
+      11.2
+    ],
+    "cell_in": 2.45,
+    "display_px_per_cell": 1000,
+    "embedded_image_dpi_pdf": 408,
+    "png_dpi": 600,
+    "aspect": "no stretching: Synapse square (uncropped); BUSI images shown in full, letter-boxed with white in the square cell; enlarged windows are square"
+  },
+  "created": "2026-12-14T14:44:43+09:00",
+  "v2_changes": {
+    "row_texts": {
+      "(a) Low Tissue Contrast": "Synapse CT · Pancreas and surrounding tissues",
+      "(b) Unclear Boundaries": "BUSI Ultrasound · Unclear lesion boundaries and speckle noise",
+      "(c) Small Lesion Size": "BUSI Ultrasound · Lesion area: 0.75% of the image"
+    },
+    "statistics_removed_from_figure": [
+      "0.4 HU-eq.",
+      "edge sharpness",
+      "pool median",
+      "speckle CV"
+    ],
+    "legend": [
+      "Pancreas",
+      "Breast Lesion",
+      "Region of Interest (ROI)",
+      "Ground Truth Boundary"
+    ],
+    "footnote": "removed",
+    "legend_fontsize": 12.5,
+    "dashed_boundary_linewidth_pt": 2.0,
+    "legend_dashed_sample": "two-colour (pancreas pink, lesion yellow), 2.4 pt"
+  }
+}

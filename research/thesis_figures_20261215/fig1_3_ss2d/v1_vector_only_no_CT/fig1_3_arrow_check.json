@@ -1,0 +1,450 @@
+{
+ "a": {
+  "name": "Horizontal Forward",
+  "sequence": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "checks": [
+   {
+    "step": 1,
+    "arrow": "1->2",
+    "style": "solid",
+    "same_row_or_col": true,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.45,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 2,
+    "arrow": "2->3",
+    "style": "solid",
+    "same_row_or_col": true,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.45,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 3,
+    "arrow": "3->4",
+    "style": "dashed",
+    "same_row_or_col": false,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.316,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 4,
+    "arrow": "4->5",
+    "style": "solid",
+    "same_row_or_col": true,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.45,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 5,
+    "arrow": "5->6",
+    "style": "solid",
+    "same_row_or_col": true,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.45,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 6,
+    "arrow": "6->7",
+    "style": "dashed",
+    "same_row_or_col": false,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.316,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 7,
+    "arrow": "7->8",
+    "style": "solid",
+    "same_row_or_col": true,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.45,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 8,
+    "arrow": "8->9",
+    "style": "solid",
+    "same_row_or_col": true,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.45,
+    "clear_of_numbers": true
+   }
+  ]
+ },
+ "b": {
+  "name": "Vertical Forward",
+  "sequence": [
+   1,
+   4,
+   7,
+   2,
+   5,
+   8,
+   3,
+   6,
+   9
+  ],
+  "checks": [
+   {
+    "step": 1,
+    "arrow": "1->4",
+    "style": "solid",
+    "same_row_or_col": true,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.45,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 2,
+    "arrow": "4->7",
+    "style": "solid",
+    "same_row_or_col": true,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.45,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 3,
+    "arrow": "7->2",
+    "style": "dashed",
+    "same_row_or_col": false,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.339,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 4,
+    "arrow": "2->5",
+    "style": "solid",
+    "same_row_or_col": true,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.45,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 5,
+    "arrow": "5->8",
+    "style": "solid",
+    "same_row_or_col": true,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.45,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 6,
+    "arrow": "8->3",
+    "style": "dashed",
+    "same_row_or_col": false,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.339,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 7,
+    "arrow": "3->6",
+    "style": "solid",
+    "same_row_or_col": true,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.45,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 8,
+    "arrow": "6->9",
+    "style": "solid",
+    "same_row_or_col": true,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.45,
+    "clear_of_numbers": true
+   }
+  ]
+ },
+ "c": {
+  "name": "Horizontal Backward",
+  "sequence": [
+   9,
+   8,
+   7,
+   6,
+   5,
+   4,
+   3,
+   2,
+   1
+  ],
+  "checks": [
+   {
+    "step": 1,
+    "arrow": "9->8",
+    "style": "solid",
+    "same_row_or_col": true,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.45,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 2,
+    "arrow": "8->7",
+    "style": "solid",
+    "same_row_or_col": true,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.45,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 3,
+    "arrow": "7->6",
+    "style": "dashed",
+    "same_row_or_col": false,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.31,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 4,
+    "arrow": "6->5",
+    "style": "solid",
+    "same_row_or_col": true,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.45,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 5,
+    "arrow": "5->4",
+    "style": "solid",
+    "same_row_or_col": true,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.45,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 6,
+    "arrow": "4->3",
+    "style": "dashed",
+    "same_row_or_col": false,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.31,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 7,
+    "arrow": "3->2",
+    "style": "solid",
+    "same_row_or_col": true,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.45,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 8,
+    "arrow": "2->1",
+    "style": "solid",
+    "same_row_or_col": true,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.45,
+    "clear_of_numbers": true
+   }
+  ]
+ },
+ "d": {
+  "name": "Vertical Backward",
+  "sequence": [
+   9,
+   6,
+   3,
+   8,
+   5,
+   2,
+   7,
+   4,
+   1
+  ],
+  "checks": [
+   {
+    "step": 1,
+    "arrow": "9->6",
+    "style": "solid",
+    "same_row_or_col": true,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.45,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 2,
+    "arrow": "6->3",
+    "style": "solid",
+    "same_row_or_col": true,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.45,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 3,
+    "arrow": "3->8",
+    "style": "dashed",
+    "same_row_or_col": false,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.339,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 4,
+    "arrow": "8->5",
+    "style": "solid",
+    "same_row_or_col": true,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.45,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 5,
+    "arrow": "5->2",
+    "style": "solid",
+    "same_row_or_col": true,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.45,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 6,
+    "arrow": "2->7",
+    "style": "dashed",
+    "same_row_or_col": false,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.339,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 7,
+    "arrow": "7->4",
+    "style": "solid",
+    "same_row_or_col": true,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.45,
+    "clear_of_numbers": true
+   },
+   {
+    "step": 8,
+    "arrow": "4->1",
+    "style": "solid",
+    "same_row_or_col": true,
+    "cells_match": true,
+    "direction_ok": true,
+    "ends_in_cells": true,
+    "style_ok": true,
+    "min_dist_to_number": 0.45,
+    "clear_of_numbers": true
+   }
+  ]
+ }
+}

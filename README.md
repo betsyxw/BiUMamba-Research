@@ -467,6 +467,8 @@ We uploaded the results, scripts and thesis figures that were on Hakusan or on t
 
 Key result: with all three seeds, FractalDB-1k gives validation Dice of 89.09 ± 0.17 (ACDC 100%), 87.96 ± 0.35 (ACDC 50%), 86.55 ± 0.18 (ACDC 25%), 77.71 ± 0.40 (BUSI) and 75.53 ± 0.96 (Synapse). See the 20261213 entry for the controls. The A100 tables contain Hakusan A100 runs only; results from RTX 4090-trained checkpoints are in a separate, labeled folder and are not mixed in. We did not upload any checkpoint, BUSI image, mask or prediction, and we did not use the BUSI test set. The 15 new ACDC A100 control jobs (1275903-1275908 and 1279705-1279713) are still pending, so there are no results for them yet.
 
+- Thesis Figures 1.1 to 1.3 were added under `research/thesis_figures_20261215/` (folders `fig1_1_modalities_v2`, `fig1_2_challenges_v2`, `fig1_3_ss2d`). Each folder has the generating script and the source record. Figures 1.1 and 1.2 (and Figure 1.3 v2) show real Synapse, ACDC or BUSI images, so their finished PDF and PNG files are not uploaded. Figure 1.3 v1, a vector schematic without any medical image, is uploaded as PDF and PNG.
+
 - We also updated the "Last updated" date at the top of this README to 20261215.
 
 ### 20261214

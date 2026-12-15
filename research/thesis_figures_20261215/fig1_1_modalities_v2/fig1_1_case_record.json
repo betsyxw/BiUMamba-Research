@@ -1,0 +1,113 @@
+{
+  "figure": "Fig_1_1_Modalities_v2",
+  "created": "2026-12-14T11:21:20+09:00",
+  "cases": {
+    "synapse": {
+      "dataset": "Synapse multi-organ CT (BTCV), TransUNet-style preprocessing",
+      "case": "case0007",
+      "slice_index": 98,
+      "split": "train (train_npz; not a test case)",
+      "hakusan_path": "/home/s2530007/BiUMamba/datasets/Synapse/train_npz/case0007_slice098.npz",
+      "file": "case0007_slice098.npz",
+      "sha256": "812bff5468d9ac52e71a6032fdd22c2654303b4028af3ae5875fb47da398f636",
+      "orientation": "array.T = radiological axial view (patient right on image left, anterior up)",
+      "crop_rows_cols": [
+        0,
+        512,
+        0,
+        512
+      ],
+      "labels_present": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "pixel_counts": {
+        "Aorta": 476,
+        "Gallbladder": 984,
+        "Left kidney": 2665,
+        "Right kidney": 2767,
+        "Liver": 19100,
+        "Pancreas": 1029,
+        "Spleen": 2053,
+        "Stomach": 5736
+      },
+      "render_fidelity_dice": {
+        "Aorta": 0.9904371584699454,
+        "Gallbladder": 0.994402370760619,
+        "Left kidney": 0.9914498817536839,
+        "Right kidney": 0.9940939126366879,
+        "Liver": 0.9973508476441164,
+        "Pancreas": 0.9949780288763339,
+        "Spleen": 0.9896793508232884,
+        "Stomach": 0.9966474151288914
+      }
+    },
+    "acdc": {
+      "dataset": "ACDC (HF derivative mathpluscode/ACDC, 1x1x10 mm, 192x192)",
+      "patient": "patient008",
+      "phase": "ED",
+      "slice_index": 1,
+      "split": "train (train_patients_100pct.txt; not val/test)",
+      "hakusan_paths": [
+        "/home/s2530007/BiUMamba/datasets/ACDC_hf_preprocessed_train100/train/patient008/patient008_sax_ed.nii.gz",
+        "/home/s2530007/BiUMamba/datasets/ACDC_hf_preprocessed_train100/train/patient008/patient008_sax_ed_gt.nii.gz"
+      ],
+      "sha256_image": "511a5ee5befdc963038bee36bbbb35fdbcdc04731ceea6b0724321e2436af409",
+      "sha256_mask": "6ecc181818805e2542edb5ed4aa80851b1dfd7894fbdc55d3d050a72c71104ee",
+      "crop_rows_cols": [
+        16,
+        178,
+        0,
+        162
+      ],
+      "pixel_counts": {
+        "Right ventricle": 3406,
+        "Myocardium": 1872,
+        "Left ventricle": 4016
+      },
+      "render_fidelity_dice": {
+        "Right ventricle": 0.990008137312416,
+        "Myocardium": 0.9705270966128156,
+        "Left ventricle": 0.994150592162275
+      }
+    },
+    "busi": {
+      "dataset": "BUSI (Dataset_BUSI_with_GT), frozen protocol busi_v1_clean",
+      "group_id": "group_0141",
+      "sample_id": "benign (174)",
+      "class_name": "benign",
+      "split": "validation (never test)",
+      "manifest": "/home/s2530007/BiUMamba/repos/BUSI_v1_clean_exec/research/protocols/busi_v1_clean/clean_manifest.csv (annotation column empty = no burned-in text/overlay)",
+      "hakusan_paths": [
+        "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/benign/benign (174).png",
+        "/home/s2530007/BiUMamba/datasets/Dataset_BUSI_with_GT/benign/benign (174)_mask.png"
+      ],
+      "sha256_image": "8f664df67786872b5cf32d518c8f73e85ea6a6dcaffff370f9fa27f8a6973953",
+      "sha256_mask": "4887a5393dd7cf78700a1b641c6059b8a8b8c514e514ccc3d7b1226e06a1da0a",
+      "image_size_wh": [
+        556,
+        490
+      ],
+      "lesion_area_fraction": 0.09419321685508736,
+      "render_fidelity_dice": {
+        "Breast lesion": 0.9988709629497579
+      }
+    }
+  },
+  "layout": {
+    "figure_in": [
+      9.0,
+      8.0
+    ],
+    "cell_in": 2.25,
+    "display_px_per_cell": 900,
+    "effective_dpi_of_embedded_images": 400,
+    "aspect": "every image keeps its own aspect ratio; BUSI (landscape) is letter-boxed with white in the square cell, Synapse/ACDC are square crops"
+  }
+}
