@@ -1,10 +1,137 @@
 # BiUMamba Research
 
-**Last updated: 20261215**
+**Last updated: 20261218**
 
 ## Latest updates
 
 Newest first. New dates are written as YYYYMMDD. Older entries keep their original headings. The 20261015 and 20261007 notes and the earlier dated project history ([Update history](#update-history)) are further down.
+
+### 20261218
+
+This note records checked results and audits from 2026-12-16 and 2026-12-17. No new training was run for this note. The numbers are copied from those records. Each result names the GPU, the split, and the number of seeds.
+
+**ACDC 100% and 50% A100 three-seed controls (jobs 1275903-1275908, completed 2026-12-16 JST).** The model is BiUMamba (E2_modify_2) on Hakusan NVIDIA A100-PCIE-40GB. The metrics below are isolated-test Dice, HD95 and NSD (20 patients, 40 ED/ES volumes). Jobs 1275903-1275908 are the seed-42 Scratch, ImageNet and FractalDB-60 runs at 100% and 50% labels. Seeds 3407 and 2026 for those three initializations were already finished on A100. FractalDB-1k was already three seeds on A100. RTX 4090 runs are kept in separate historical tables.
+
+Per-seed isolated-test metrics (Hakusan A100):
+
+| Labels | Initialization | Seed | Job | Test Dice (%) | Test HD95 (mm) | Test NSD@1mm (%) |
+|---|---|---:|---:|---:|---:|---:|
+| 100% | Scratch | 42 | 1275903 | 90.03 | 3.517 | 89.49 |
+| 100% | Scratch | 3407 | 1144973 | 90.02 | 3.560 | 90.01 |
+| 100% | Scratch | 2026 | 1144976 | 90.34 | 3.549 | 90.67 |
+| 100% | ImageNet | 42 | 1275904 | 90.43 | 3.482 | 90.53 |
+| 100% | ImageNet | 3407 | 1144974 | 90.58 | 2.950 | 90.62 |
+| 100% | ImageNet | 2026 | 1144977 | 90.69 | 3.351 | 90.78 |
+| 100% | FractalDB-60 | 42 | 1275905 | 90.17 | 3.184 | 90.13 |
+| 100% | FractalDB-60 | 3407 | 1144975 | 89.81 | 3.392 | 89.10 |
+| 100% | FractalDB-60 | 2026 | 1144978 | 90.48 | 2.796 | 90.41 |
+| 100% | FractalDB-1k | 42 | 1228679 | 90.21 | 3.297 | 90.05 |
+| 100% | FractalDB-1k | 3407 | 1228684 | 89.80 | 4.166 | 89.58 |
+| 100% | FractalDB-1k | 2026 | 1228689 | 90.49 | 2.853 | 90.62 |
+| 50% | Scratch | 42 | 1275906 | 88.27 | 4.892 | 86.73 |
+| 50% | Scratch | 3407 | 1108378 | 85.37 | 5.988 | 83.80 |
+| 50% | Scratch | 2026 | 1108381 | 88.08 | 4.970 | 86.56 |
+| 50% | ImageNet | 42 | 1275907 | 90.15 | 3.254 | 89.83 |
+| 50% | ImageNet | 3407 | 1108379 | 90.07 | 3.568 | 89.83 |
+| 50% | ImageNet | 2026 | 1108382 | 89.62 | 3.736 | 89.03 |
+| 50% | FractalDB-60 | 42 | 1275908 | 87.70 | 4.983 | 85.84 |
+| 50% | FractalDB-60 | 3407 | 1108380 | 88.76 | 4.133 | 87.57 |
+| 50% | FractalDB-60 | 2026 | 1108383 | 88.52 | 5.102 | 87.17 |
+| 50% | FractalDB-1k | 42 | 1228680 | 88.34 | 4.714 | 87.10 |
+| 50% | FractalDB-1k | 3407 | 1228685 | 89.19 | 3.503 | 88.42 |
+| 50% | FractalDB-1k | 2026 | 1228690 | 89.13 | 4.186 | 88.43 |
+
+Three-seed means on the same A100 isolated test (mean ± sample SD, n−1, n=3):
+
+| Labels | Initialization | n | Test Dice (%) | Test HD95 (mm) | Test NSD@1mm (%) |
+|---|---|---:|---:|---:|---:|
+| 100% | Scratch | 3 | 90.13 ± 0.18 | 3.542 ± 0.022 | 90.06 ± 0.59 |
+| 100% | ImageNet | 3 | 90.57 ± 0.13 | 3.261 ± 0.277 | 90.65 ± 0.13 |
+| 100% | FractalDB-60 | 3 | 90.15 ± 0.33 | 3.124 ± 0.302 | 89.88 ± 0.69 |
+| 100% | FractalDB-1k | 3 | 90.17 ± 0.35 | 3.439 ± 0.668 | 90.09 ± 0.52 |
+| 50% | Scratch | 3 | 87.24 ± 1.62 | 5.283 ± 0.611 | 85.69 ± 1.64 |
+| 50% | ImageNet | 3 | 89.95 ± 0.28 | 3.519 ± 0.245 | 89.56 ± 0.46 |
+| 50% | FractalDB-60 | 3 | 88.33 ± 0.56 | 4.739 ± 0.528 | 86.86 ± 0.91 |
+| 50% | FractalDB-1k | 3 | 88.89 ± 0.47 | 4.134 ± 0.607 | 87.98 ± 0.76 |
+
+**Correction (ACDC 50%, Hakusan A100, isolated test).** An earlier comparison used the three-seed FractalDB-1k mean (88.89) against the two-seed Scratch mean (86.73; seeds 3407 and 2026 only). That unmatched gap was +2.16 pp (2.1575 pp). Seed 42 Scratch is now included (job 1275906, test Dice 88.27). The matched n=3 gap is **+1.64 pp** (88.89 − 87.24). The paired per-seed deltas (FractalDB-1k minus Scratch) are +0.07 (seed 42), +3.82 (seed 3407) and +1.04 (seed 2026). Their mean is +1.64 and their sample SD is 1.99. No significance test was run, so this difference is not reported as significant. On validation Dice the same n=3 comparison is 87.96 − 86.23 = +1.73 pp (the earlier unmatched figure was +2.12 pp).
+
+**Hakusan job queue (squeue at 2026-12-17 19:52 JST).** 19 jobs were PENDING (Reason=Priority). Start-time estimates from that squeue are omitted here, because Slurm marks them as estimates that can change.
+
+| Item | Jobs | Status |
+|---|---|---|
+| ACDC 100% and 50% seed-42 controls (Scratch, ImageNet, FractalDB-60) | 1275903-1275908 | COMPLETED 2026-12-16 (Hakusan A100) |
+| ACDC 25% original nine control jobs | 1279705-1279713 | CANCELLED (recorded 2026-12-16); no results |
+| ACDC 25% seed 42, resubmitted 2026-12-16 (Scratch, ImageNet, FractalDB-60) | 1291375, 1291377, 1291378 | PENDING |
+| ACDC 25% seeds 3407 and 2026 (Scratch, ImageNet, FractalDB-60) | 6 jobs | Unsubmitted |
+| Synapse A100 reruns, training only (E1 seed 42; BiUMamba seeds 42, 3407, 2026) | 1289569-1289572 | PENDING. A later formal test needs separate approval |
+| ACDC A100 reruns (E1 and BiUMamba, seeds 42, 3407, 2026) | 1289666, 1289713-1289717 | PENDING |
+| BUSI A100 reruns (E1 and BiUMamba, seeds 42, 3407, 2026) | 1289718-1289721, 1291373-1291374 | PENDING. Under the current freeze these runs are validation only |
+| CPU numerical-equivalence test (E2_modify_1) | 1291305 | COMPLETED 2026-12-17 07:02 JST; output unread, so the match is not yet confirmed |
+
+**BUSI normal-image false positives (validation only).** The validation split has 46 lesion images and 7 normal images. The model is BiUMamba on Hakusan A100. Each cell is the predicted positive-pixel fraction on that normal image (false-positive area). Seeds 42 and 3407 are from CPU re-inference job 1272996. The BUSI test set was not used.
+
+| group_id | sample_id | ImageNet seed 42 | ImageNet seed 3407 | FractalDB-1k seed 42 | FractalDB-1k seed 3407 |
+|---|---|---:|---:|---:|---:|
+| group_0515 | normal (21) | 0.000% | 0.008% | 0.016% | 2.071% |
+| group_0519 | normal (25) | 0.432% | 0.680% | 0.500% | 0.423% |
+| group_0520 | normal (26) | 0.000% | 0.000% | 0.000% | 0.000% |
+| group_0552 | normal (82) | 1.142% | 1.461% | 0.193% | 2.176% |
+| group_0565 | normal (95) | 0.000% | 2.870% | 1.240% | 6.162% |
+| group_0566 | normal (96) | 0.000% | 0.000% | 0.853% | 0.000% |
+| group_0585 | normal (117) | 10.477% | 4.835% | 5.429% | 11.557% |
+
+Normal images with false-positive area equal to 0, out of 7: ImageNet seed 42 = 4/7, ImageNet seed 3407 = 2/7, FractalDB-1k seed 42 = 1/7, FractalDB-1k seed 3407 = 2/7. Seed 2026 per-case validation rows for these normal images are missing from this record.
+
+On 2026-12-15 an exploratory BUSI shape-complexity analysis (validation only, Hakusan A100, 46 lesion images; Simple n=23, Complex n=23) gave a null result. In the Complex group, ImageNet Dice was 75.25% and FractalDB-1k Dice was 73.66% (ΔDice −1.58 pp, 95% CI −4.97 to +1.54, Wilcoxon p = 0.94). The per-seed interactions were −5.69, +0.92 and −6.16, so the direction was not the same on every seed.
+
+**P0 parameter-count audit (Synapse, 9-class head, 2026-12-17).** E1, BiUMamba, E6 and E5 share one SS2D class. That class registers the full four-direction tensors, and the forward pass reads a channel slice. Registered totals below are logged counts. Forward-active totals are computed from the slicing. The trainable count equals the registered count.
+
+| Model | Registered | Trainable | Direction params unused in forward | Forward-active | Share of direction params used |
+|---|---:|---:|---:|---:|---:|
+| E1 | 27,427,761 | 27,427,761 | 0 | 27,427,761 | 100% |
+| BiUMamba | 27,427,761 | 27,427,761 | 2,694,912 | 24,732,849 | 50% |
+| E6 | 27,427,761 | 27,427,761 | 2,694,912 | 24,732,849 | 50% |
+| E5 | 27,427,761 | 27,427,761 | 4,042,368 | 23,385,393 | 25% |
+
+ACDC (4 classes) registers 27,427,636 parameters, and BUSI (1 class) registers 27,427,561. The difference is only the class head. Slices that the forward pass does not read are expected to have `.grad == 0` after backward. That expectation comes from static code reading. It was not checked at runtime. AdamW still applies weight decay to those slices, because the optimizer holds every registered parameter.
+
+**Stage 1 to Stage 2 weight transfer.** FractalDB-60 and FractalDB-1k encoders were pre-trained with the standard four-direction SS2D (`scan_fusion="original"`). The loader copies each matched encoder tensor whole, under the same name, after an equal-shape check, and without slicing. Channel grouping happens only in the BiUMamba forward pass. Loaded weights stay trainable.
+
+| Group | Treatment | Tensors | Parameters |
+|---|---|---:|---:|
+| Encoder (`patch_embed` and `layers.0` to `layers.3`) | Copied in full | 117 | 13,752,480 |
+| Decoder blocks | Mirrored from the encoder | 91 | 12,088,512 |
+| Upsample modules, `final_up`, `final_conv` | Random initialization | 14 | 1,586,644 |
+| Extra ImageNet tensors (25 blocks in stage 3, plus classification norm and head) | Dropped | 329 | — |
+
+FractalDB-60 and FractalDB-1k drop 0 tensors at load time, because those checkpoints are saved without the classification norm and head. The 117 and 91 counts match the initialization audits (encoder stage tensor counts 29/29/29/26).
+
+**P1: T_max=100 and the 50-epoch screening.** `T_max=100` is inherited from the official VM-UNet Synapse config (`JCruan519/VM-UNet`, `configs/config_setting_synapse.py` line 125; `eta_min=1e-5`; 300 epochs). The official non-Synapse default (`configs/config_setting.py` line 138) is `T_max=50`. The scheduler steps once per epoch, so 300 epochs cover 1.5 cosine cycles (the learning rate is back at 1e-3 at epoch 201). Synapse, ACDC and BUSI fine-tuning use `T_max=100`. FractalDB-60 and FractalDB-1k pre-training use `T_max` equal to the epoch count (90).
+
+The 2026-08-27 RunPod screening (50 epochs, seed 42) reported Dice 72.54% for E2_modify_1 and 75.07% for E2_modify_2 on the 12 official Synapse `test_vol_h5` cases (HD95 35.58 and 40.42). The Chapter 6 master lists that hardware as RunPod RTX 4090. The screening logs themselves do not store a GPU name. There was no validation split yet (the synapse_v2 14/4 split was frozen on 2026-08-30). The checkpoint was the one with the lowest training loss. These test-set scores were used to take E2_modify_2 forward to the 300-epoch run. The thesis should disclose this. ACDC and BUSI were not part of that screening.
+
+**Profiling latency (A100 job 1107489, completed).** On Hakusan A100, with random initialization, batch 1 and input 1×3×224×224, BiUMamba calls one fused `selective_scan` per SS2D block (15 blocks, 15 scan kernels), as E1 does. In the profiler that scan is shorter for BiUMamba (1.5268 ms) than for E1 (2.1387 ms), because each direction scans half the channels. The whole forward is slower: CUDA-event means are 22.525 ± 0.358 ms for BiUMamba and 11.513 ± 0.246 ms for E1 (fp32). The extra time comes from small surrounding ops. Profiler durations include profiler overhead, so the counts below are the stable part of that record.
+
+| Per forward (fp32 profiler, job 1107489) | E1 | BiUMamba |
+|---|---:|---:|
+| Kernels | 478 | 660 |
+| `aten::bmm` | 30 | 120 |
+| `aten::cat` | 33 | 123 |
+| `aten::flip` | not in the top list | 60 |
+| `selective_scan` kernels | 15 (2.1387 ms) | 15 (1.5268 ms) |
+
+**Other reporting points.**
+
+- The published Synapse E1 formal-test mean, 76.84 ± 1.15, mixes two GPUs. Seed 42 is 76.24 on RunPod RTX 4090. Seed 3407 is 76.12 on Hakusan A100. Seed 2026 is 78.17 on Hakusan A100. It should not be cited as a single-hardware average.
+- On the same A100 job 1107489, AMP (FP16 autocast) inference is slower than FP32 and uses more peak allocated memory. CUDA-event means: E1 16.516 ms (AMP) and 11.513 ms (FP32); BiUMamba 28.435 ms (AMP) and 22.525 ms (FP32). Peak allocated memory: E1 0.2203 GB (AMP) and 0.1711 GB (FP32); BiUMamba 0.1973 GB (AMP) and 0.1578 GB (FP32). The run uses random initialization, batch 1, and inference only.
+- For the MBEC BUSI 105-case test set, Hakusan already holds A100 `best_validation.pth` checkpoints for BiUMamba ImageNet (jobs 1145350-1145352) and FractalDB-1k (jobs 1228682, 1228687, 1228692). No test inference has been run on them. The BUSI test set stays frozen.
+
+**Status lines this entry replaces.** This entry updates the status. The files named below are unchanged.
+
+- The 20261214 and 20261215 notes below say that 15 ACDC A100 control jobs (1275903-1275908 and 1279705-1279713) are still pending. Jobs 1275903-1275908 completed on 2026-12-16. Jobs 1279705-1279713 were cancelled (recorded 2026-12-16) and have no results.
+- `results/a100_supplementary_20261127_20261201/profiling_job1107489/README.md` has the heading "NOT RUN, NOT SUBMITTED". Job 1107489 has finished. Its outputs are in that directory, under `results_20261128T174328Z_job1107489/`.
+- `research/thesis_figures_20261215/ch6/README.md` refers to captions that are "still running". The Chapter 6 FractalDB-1k tables are complete for three seeds, and the ACDC 100% and 50% controls in this entry are three-seed A100 results.
 
 ### 20261215
 
